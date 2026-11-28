@@ -124,6 +124,13 @@ func mapExtractPlaylistToDto(playlistItems []idto.ExtractPlaylistItem) (*idto.Pl
 			url = item.URL
 		}
 
+		var highThumbnail idto.ExtractPlaylistThumbnail
+		for _, tmb := range item.Thumbnails {
+			if tmb.Width > highThumbnail.Width {
+				highThumbnail = tmb
+			}
+		}
+
 		itemsOut = append(
 			itemsOut,
 			idto.PlaylistItem{
@@ -133,7 +140,8 @@ func mapExtractPlaylistToDto(playlistItems []idto.ExtractPlaylistItem) (*idto.Pl
 				URL:   url,
 				Title: item.Title,
 
-				Duration: duration,
+				Duration:     duration,
+				ThumbnailURL: highThumbnail.URL,
 			},
 		)
 	}

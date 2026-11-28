@@ -17,6 +17,8 @@ type PlaylistItem struct {
 	Title string
 
 	Duration time.Duration
+
+	ThumbnailURL string
 }
 
 // Count returns the number of items in the playlist. If the playlist is nil, it returns 0.
