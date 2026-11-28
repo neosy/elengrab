@@ -53,6 +53,7 @@ func (uc *downloader) ScheduleDownloadList(
 					DownloadID:    downloadID,
 					SourceType:    dtypes.MediaDownloadSourceTypeURL,
 					UserID:        &authCtx.UserID,
+					MediaTitle:    item.Title,
 					FileNameNoExt: uniqueFileNameNoExt,
 					MediaURL:      &item.URL,
 					Visibility:    mediaVisibility,
