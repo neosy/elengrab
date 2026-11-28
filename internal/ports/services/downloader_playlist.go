@@ -16,6 +16,8 @@ type DownloaderPlaylistItem struct {
 	Title string
 
 	Duration time.Duration
+
+	ThumbnailURL string
 }
 
 func (p *DownloaderPlaylist) Count() int {

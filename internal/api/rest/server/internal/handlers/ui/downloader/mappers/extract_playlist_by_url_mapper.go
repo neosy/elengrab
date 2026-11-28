@@ -35,6 +35,8 @@ func (m *Mappers) MapPlaylistToExtractPlaylistByURLResponse(playlist *ucdto.Play
 
 				DurationSec:  int(item.Duration.Seconds()),
 				DurationText: item.DurationText(),
+
+				ThumbnailURL: item.ThumbnailURL,
 			},
 		)
 	}

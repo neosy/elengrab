@@ -13,6 +13,14 @@ type ExtractPlaylistItem struct {
 
 	DurationSec  int    `json:"duration"`
 	DurationText string `json:"duration_string"`
+
+	Thumbnails []ExtractPlaylistThumbnail `json:"thumbnails"`
+}
+
+type ExtractPlaylistThumbnail struct {
+	URL    string `json:"url"`
+	Height int    `json:"height"`
+	Width  int    `json:"width"`
 }
 
 type Playlist struct {
@@ -27,6 +35,8 @@ type PlaylistItem struct {
 	Title string
 
 	Duration time.Duration
+
+	ThumbnailURL string
 }
 
 func (p *Playlist) Count() int {

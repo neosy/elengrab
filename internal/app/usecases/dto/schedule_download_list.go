@@ -1,6 +1,7 @@
 package dto
 
 import (
+	"time"
 	"uuid"
 
 	ddownload "github.com/neosy/elengrab/internal/domain/download"
@@ -23,4 +24,8 @@ type ScheduleDownloadListResponseItem struct {
 type ScheduleDownloadListRequestItem struct {
 	URL   string
 	Title string
+
+	Duration time.Duration
+
+	ThumbnailURL string
 }

@@ -267,6 +267,19 @@
     display: none;
 }
 
+.download-list-dialog__item-thumbnail {
+    width: clamp(48px, 8.33vw, 80px);
+    aspect-ratio: 16 / 9;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 4px;
+    background-color: var(--color-background-secondary);
+}
+
+.download-list-dialog__item-thumbnail.is-placeholder {
+    visibility: hidden;
+}
+
 /* Footer */
 .download-list-dialog__footer {
     display: flex;

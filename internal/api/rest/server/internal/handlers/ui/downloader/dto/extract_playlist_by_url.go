@@ -25,6 +25,8 @@ type PlaylistItem struct {
 
 	DurationSec  int    `json:"durationSec"`
 	DurationText string `json:"durationText"`
+
+	ThumbnailURL string `json:"thumbnailUrl"`
 }
 
 func (req ExtractPlaylistByURLRequest) Validate() error {

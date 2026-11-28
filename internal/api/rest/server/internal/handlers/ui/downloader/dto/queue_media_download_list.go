@@ -35,6 +35,10 @@ type QueueMediaDownloadListResponse struct {
 type QueueMediaDownloadListRequestItem struct {
 	URL   string `json:"url" validate:"required,url,max_bytes=2048"`
 	Title string `json:"title" validate:"max=100"`
+
+	DurationSec int `json:"durationSec"`
+
+	ThumbnailURL string `json:"thumbnailUrl"`
 }
 
 type QueueMediaDownloadListResponseItem struct {
