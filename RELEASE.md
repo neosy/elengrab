@@ -8,6 +8,7 @@
 ### 🐛 Fix
 - Added automatic retry with cookies when yt-dlp reports that Instagram content isn't available to everyone. [L218]
 - Restricted the Uploads tab on user pages to the profile owner and administrators. [L219]
+- Improved playlist fetch error handling with user-friendly error messages and appropriate HTTP status codes. [L222]
 
 ---
 
