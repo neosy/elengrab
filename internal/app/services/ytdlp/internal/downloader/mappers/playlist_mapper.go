@@ -24,6 +24,8 @@ func (m *Mappers) MapPlaylistDtoToService(playlistDto *idto.Playlist) (*pservice
 				Title: item.Title,
 
 				Duration: item.Duration,
+
+				ThumbnailURL: item.ThumbnailURL,
 			},
 		)
 	}

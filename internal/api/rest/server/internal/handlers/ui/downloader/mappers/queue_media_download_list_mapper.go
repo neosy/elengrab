@@ -1,10 +1,13 @@
 package mappers
 
 import (
+	"time"
+
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/dto"
 	udto "github.com/neosy/elengrab/internal/app/usecases/dto"
 	ddownload "github.com/neosy/elengrab/internal/domain/download"
 	ierrors "github.com/neosy/elengrab/internal/errors"
+	"github.com/neosy/elengrab/internal/pkg/httpx"
 	"github.com/neosy/elengrab/internal/pkg/idcodec"
 )
 
@@ -14,10 +17,16 @@ func (m *Mappers) MapQueueMediaDownloadListRequestToScheduleDownloadListRequest(
 	resultItems := make([]udto.ScheduleDownloadListRequestItem, 0, len(req.Items))
 
 	for _, item := range req.Items {
+		thumbnailURL, _ := httpx.ParseURL(item.ThumbnailURL)
+
 		resultItems = append(resultItems,
 			udto.ScheduleDownloadListRequestItem{
 				URL:   item.URL,
 				Title: item.Title,
+
+				Duration: time.Duration(item.DurationSec) * time.Second,
+
+				ThumbnailURL: thumbnailURL,
 			},
 		)
 	}

@@ -12,7 +12,7 @@ func (d *Downloader) FetchPlaylistWithCookieFallback(
 	ctx context.Context,
 	playlistURL string,
 ) (*pservices.DownloaderPlaylist, error) {
-	playListDto, err := d.executor.FetchPlaylist(ctx, playlistURL)
+	playListFetched, err := d.executor.FetchPlaylist(ctx, playlistURL)
 	if err != nil {
 		if !d.serviceOptions.AllowCookies || !helper.CheckCookiesError(err) {
 			return nil, err
@@ -27,17 +27,17 @@ func (d *Downloader) FetchPlaylistWithCookieFallback(
 			return nil, err
 		}
 
-		playListDto, err = d.executor.FetchPlaylist(ctx, playlistURL, idto.WithUseCookies(cookieFilePath))
+		playListFetched, err = d.executor.FetchPlaylist(ctx, playlistURL, idto.WithUseCookies(cookieFilePath))
 		if err != nil {
 			return nil, err
 		}
 	}
 
-	if playListDto.Count() == 0 {
+	if playListFetched.Count() == 0 {
 		return nil, nil
 	}
 
-	playlist, err := d.mappers.MapPlaylistDtoToService(playListDto)
+	playlist, err := d.mappers.MapPlaylistDtoToService(playListFetched)
 	if err != nil {
 		return nil, err
 	}

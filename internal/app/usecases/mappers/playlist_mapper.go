@@ -23,6 +23,8 @@ func (m *Mappers) MapPlaylisServiceToDto(playlistIn *pservices.DownloaderPlaylis
 				Title: item.Title,
 
 				Duration: item.Duration,
+
+				ThumbnailURL: item.ThumbnailURL,
 			},
 		)
 	}

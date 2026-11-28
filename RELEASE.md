@@ -7,6 +7,7 @@
 
 ### 🖥️ UI / Frontend
 - Added an elapsed time counter to the media search loading indicator. [L220]
+- Added thumbnails to the playlist preview list for easier media selection before downloading. [L223]
 
 ### 🐛 Fix
 - Added automatic retry with cookies when yt-dlp reports that Instagram content isn't available to everyone. [L218]

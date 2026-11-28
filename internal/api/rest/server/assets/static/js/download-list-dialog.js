@@ -29,6 +29,8 @@ const CLASS_NAMES = {
     itemTitle: "download-list-dialog__item-title",
     itemDuration: "download-list-dialog__item-duration",
     itemUrl: "download-list-dialog__item-url",
+    itemThumbnail: "download-list-dialog__item-thumbnail",
+    itemThumbnailPlaceholder: "is-placeholder",
 };
 
 const DOM_IDS = {
@@ -152,6 +154,17 @@ function renderItems(ctx) {
         $(node, CLASS_NAMES.itemDuration).textContent = formatDuration(item.durationSec);
         $(node, CLASS_NAMES.itemLabel).title = item.url;
 
+        const thumbnail = $(node, CLASS_NAMES.itemThumbnail);
+
+        if (item.thumbnailUrl) {
+            thumbnail.src = item.thumbnailUrl;
+            thumbnail.addEventListener("error", () => {
+                thumbnail.classList.add(CLASS_NAMES.itemThumbnailPlaceholder);
+            }, { once: true });
+        } else {
+            thumbnail.classList.add(CLASS_NAMES.itemThumbnailPlaceholder);
+        }
+
         const link = $(node, CLASS_NAMES.itemUrl);
 
         link.textContent = item.url;
@@ -220,7 +233,13 @@ async function fetchList(ctx) {
             throw new Error(data.message || `Server responded with ${response.status}`);
         }
 
-        state.items = Array.isArray(data.items) ? data.items : [];
+        state.items = Array.isArray(data.items)
+            ? data.items.map(item => ({
+                ...item,
+                thumbnailUrl: item.thumbnailUrl ?? "",
+            }))
+            : [];
+
 
         if (state.items.length === 0) {
             console.error("No media found for URL:", pageUrl);
