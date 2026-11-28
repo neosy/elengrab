@@ -2,6 +2,9 @@
 
 ## v0.29.1 — 2026-11-28
 
+### ✨ Features
+- Displayed media titles immediately in In Progress lists during playlist downloads instead of URLs. [L221]
+
 ### 🖥️ UI / Frontend
 - Added an elapsed time counter to the media search loading indicator. [L220]
 
