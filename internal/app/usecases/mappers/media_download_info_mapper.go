@@ -53,6 +53,8 @@ func (m *Mappers) MapDownloadDomainToDownloadInfoResponse(
 		UserLastWatchPosition: mappingData.UserLastWatchPosition,
 		UserWatched:           mappingData.UserWatched,
 
+		ExternalThumbnailURL: mappingData.ExternalThumbnailURL,
+
 		HasSiteIcon:        mappingData.HasSiteIcon,
 		ThumbnalIsPortrait: mappingData.ThumbnailIsPortrait,
 

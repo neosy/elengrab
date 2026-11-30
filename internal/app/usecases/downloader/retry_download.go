@@ -51,9 +51,9 @@ func (uc *downloader) RetryDownload(
 	}
 
 	if download.HasRegisteredUser() {
-		uc.broadcastDownloadsInProgressForUser(ctx, *download.UserID)
+		uc.broadcastInProgressDownloadsCountForUser(ctx, *download.UserID)
 	} else {
-		uc.broadcastDownloadsInProgress(ctx, authCtx)
+		uc.broadcastInProgressDownloadsCount(ctx, authCtx)
 	}
 
 	downloadUpdate, err := uc.enqueueDownloadByID(ctx, downloadID)

@@ -68,15 +68,14 @@ func (uc *downloader) ScheduleUpload(
 			FileSize:                 uptr.NonZero(fileSize),
 			MediaInfo:                mediaInfo,
 		},
-		upload.FilePath(),
-		func() {
-			uc.broadcastDownloadsInProgress(ctx, authCtx)
-		},
+		upload.FilePath(), nil,
 	)
 	if err != nil {
 		uc.logger.Error("Insert record failed", "error", err)
 		return nil, broadcastError(err)
 	}
+
+	uc.broadcastInProgressDownloadsCount(ctx, authCtx)
 
 	download, err := uc.download.GetByDownloadIDNoCache(ctx, downloadID)
 	if err != nil {
