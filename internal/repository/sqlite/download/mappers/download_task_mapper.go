@@ -29,13 +29,14 @@ func (m *Mappers) MapDownloadTaskDomainToEntity(task *ddownload.DownloadTask) (*
 	}
 
 	return &edownload.DownloadTask{
-		TaskID:     sql.NullString{String: task.TaskID.String(), Valid: true},
-		DownloadID: sql.NullString{String: task.DownloadID.String(), Valid: true},
-		Status:     sql.NullString{String: task.Status.String(), Valid: true},
-		MediaUrl:   sql.NullString{String: task.MediaUrl, Valid: true},
-		Options:    sql.NullString{String: optionsJson, Valid: task.Options != nil},
-		WorkerID:   sql.NullInt64{Int64: int64(uptr.Deref(task.WorkerID)), Valid: task.WorkerID != nil},
-		JobID:      sql.NullString{String: jobID, Valid: task.JobID != nil},
+		TaskID:       sql.NullString{String: task.TaskID.String(), Valid: true},
+		DownloadID:   sql.NullString{String: task.DownloadID.String(), Valid: true},
+		Status:       sql.NullString{String: task.Status.String(), Valid: true},
+		MediaUrl:     sql.NullString{String: task.MediaUrl, Valid: true},
+		ThumbnailURL: sql.NullString{String: task.ThumbnailURL, Valid: task.ThumbnailURL != ""},
+		Options:      sql.NullString{String: optionsJson, Valid: task.Options != nil},
+		WorkerID:     sql.NullInt64{Int64: int64(uptr.Deref(task.WorkerID)), Valid: task.WorkerID != nil},
+		JobID:        sql.NullString{String: jobID, Valid: task.JobID != nil},
 	}, nil
 }
 
@@ -71,14 +72,15 @@ func (m *Mappers) MapDownloadTaskEntityToDomain(eTask *edownload.DownloadTask) (
 	}
 
 	return &ddownload.DownloadTask{
-		TaskID:     taskID,
-		DownloadID: downloadID,
-		Status:     dtypes.MustParseMediaTaskStatus(usql.String(eTask.Status)),
-		MediaUrl:   usql.String(eTask.MediaUrl),
-		Options:    options,
-		JobID:      jobID,
-		WorkerID:   uptr.NonZero(uint64(usql.Int64(eTask.WorkerID))),
-		CreatedAt:  usql.Time(eTask.CreatedAt),
-		UpdatedAt:  usql.Time(eTask.UpdatedAt),
+		TaskID:       taskID,
+		DownloadID:   downloadID,
+		Status:       dtypes.MustParseMediaTaskStatus(usql.String(eTask.Status)),
+		MediaUrl:     usql.String(eTask.MediaUrl),
+		ThumbnailURL: usql.String(eTask.ThumbnailURL),
+		Options:      options,
+		JobID:        jobID,
+		WorkerID:     uptr.NonZero(uint64(usql.Int64(eTask.WorkerID))),
+		CreatedAt:    usql.Time(eTask.CreatedAt),
+		UpdatedAt:    usql.Time(eTask.UpdatedAt),
 	}, nil
 }

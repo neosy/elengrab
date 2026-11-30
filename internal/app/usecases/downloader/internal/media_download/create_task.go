@@ -10,6 +10,7 @@ import (
 func (uc *MediaDownload) CreateDownloadTask(
 	ctx context.Context,
 	download *ddownload.MediaDownload,
+	thumbnailURL string,
 	dlOptions *ddownload.DownloadOptions,
 ) error {
 	if download.MediaURL == nil {
@@ -17,9 +18,10 @@ func (uc *MediaDownload) CreateDownloadTask(
 	}
 
 	task := &ddownload.DownloadTask{
-		DownloadID: download.DownloadID,
-		MediaUrl:   *download.MediaURL,
-		Options:    dlOptions,
+		DownloadID:   download.DownloadID,
+		MediaUrl:     *download.MediaURL,
+		ThumbnailURL: thumbnailURL,
+		Options:      dlOptions,
 	}
 
 	return uc.dlTask.Create(ctx, task)
