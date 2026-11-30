@@ -204,6 +204,7 @@ func NewDownloader(
 
 	download := mediadownload.NewMediaDownload(
 		logger,
+		mappers.NewMappers(),
 
 		downloadRepo,
 		mediaDownloadCacheRepo,
@@ -262,7 +263,7 @@ func NewDownloader(
 			MediaUpdated:            downloader.broadcastMediaDownloadUpdated,
 			DownloadProgressUpdated: downloader.broadcastDownloadProgressUpdated,
 			StartRefreshing:         downloader.broadcastMediaDownloadStartRefreshing,
-			DownloadsCountUpdated:   downloader.broadcastDownloadsInProgressForUser,
+			DownloadsCountUpdated:   downloader.broadcastInProgressDownloadsCountForUser,
 		},
 
 		// Options

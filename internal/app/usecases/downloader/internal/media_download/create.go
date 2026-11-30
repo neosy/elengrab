@@ -8,6 +8,7 @@ import (
 	"uuid"
 
 	apperrors "github.com/neosy/elengrab/internal/app/errors"
+	"github.com/neosy/elengrab/internal/app/usecases/dto"
 	ddownload "github.com/neosy/elengrab/internal/domain/download"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
 	"github.com/neosy/elengrab/internal/pkg/errorx"
@@ -19,14 +20,19 @@ const maxInsertAttempts = 3
 
 func (uc *MediaDownload) CreateDownload(
 	ctx context.Context,
-	download *ddownload.MediaDownload,
+	downloadReq *dto.CreateDownloadRequest,
 	dlOptions *ddownload.DownloadOptions,
 	onSuccess func(),
 ) (*ddownload.MediaDownload, error) {
+	download, err := uc.mapper.MapCreateDownloadRequestToMediaDownloadDomain(downloadReq)
+	if err != nil {
+		return nil, err
+	}
+
 	downloadCreated, err := uc.create(
 		ctx, download,
 		func(ctx context.Context, download *ddownload.MediaDownload) error {
-			err := uc.CreateDownloadTask(ctx, download, dlOptions)
+			err := uc.CreateDownloadTask(ctx, download, downloadReq.ExternalThumbnailURL, dlOptions)
 			if err != nil {
 				return errorx.Errorf("failed to create task: %w", err, exceptionx.ERROR)
 			}

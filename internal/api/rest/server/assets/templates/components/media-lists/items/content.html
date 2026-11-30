@@ -2,7 +2,11 @@
                     <div class="media-result__row-content">
                         <div class="media-result__content-main">
                             <span class="media-result__channel{{ if .Values.ChannelLinkURL }} channel--has-link{{ end }}" title="{{ .Values.ChannelTitle }}" data-channel-id="{{ .Values.Channel.EncodedChannelID }}">
-                                <img class="media-result__channel-image" {{ if .Values.LazyLoadImages }}data-src{{ else }}src{{ end }}="{{ .Values.ImageURL }}" alt="Channel avatar">
+                                {{ if and (not .Values.Thumbnail.HasThumbnail) .Values.Thumbnail.ExternalURL }}
+                                <img class="media-result__channel-image media-result__channel-image--thumbnail{{ if .Values.Thumbnail.IsPortrait }} media-result__channel-image--portrait{{ end }}" src="{{ .Values.Thumbnail.ExternalURL }}" alt="" loading="lazy" decoding="async">
+                                {{- else }}
+                                <img class="media-result__channel-image media-result__channel-image--thumbnail{{ if .Values.Thumbnail.IsPortrait }} media-result__channel-image--portrait{{ end }}" {{ if .Values.LazyLoadImages }}data-src{{ else }}src{{ end }}="{{ .Values.ImageURL }}" alt="Channel avatar">
+                                {{- end }}
                                 {{- if .Values.IsUploaded }}
                                 <span class="media-result__channel-image media-result__channel-image--avatar media-result__channel-image--initials" style="--avatar-hue: {{ .Values.UserHue }}" aria-hidden="true">{{ .Values.UserInitial }}</span>
                                 {{- else }}

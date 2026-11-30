@@ -75,7 +75,7 @@ func (h *SSEHandler) sendInitialEvents(
 	w *bufio.Writer,
 	authCtx dauth.AuthContext,
 ) {
-	event, err := h.downloader.GetDownloadsInProgressEvent(ctx, authCtx)
+	event, err := h.downloader.GetInProgressDownloadsCountEvent(ctx, authCtx)
 	if err == nil && !event.IsEmpty() {
 		h.handleDownloadsInProgress(w, event)
 	}

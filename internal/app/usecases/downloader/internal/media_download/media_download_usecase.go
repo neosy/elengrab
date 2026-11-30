@@ -8,12 +8,14 @@ import (
 	mediawatch "github.com/neosy/elengrab/internal/app/usecases/downloader/internal/media_watch"
 	processingtask "github.com/neosy/elengrab/internal/app/usecases/downloader/internal/processing_task"
 	searchindex "github.com/neosy/elengrab/internal/app/usecases/downloader/internal/search_index"
+	"github.com/neosy/elengrab/internal/app/usecases/mappers"
 	"github.com/neosy/elengrab/internal/app/usecases/thumbnail"
 	"github.com/neosy/elengrab/internal/ports/persistence"
 )
 
 type MediaDownload struct {
 	logger *slog.Logger
+	mapper *mappers.Mappers
 
 	// repositories
 	downloadRepo persistence.MediaDownloadRepositoryFactory
@@ -35,6 +37,7 @@ type MediaDownload struct {
 
 func NewMediaDownload(
 	logger *slog.Logger,
+	mapper *mappers.Mappers,
 
 	// repositories
 	downloadRepo persistence.MediaDownloadRepositoryFactory,
@@ -54,7 +57,10 @@ func NewMediaDownload(
 	thumbnail thumbnail.Thumbnail,
 ) *MediaDownload {
 	return &MediaDownload{
-		logger:       logger,
+		logger: logger,
+		mapper: mapper,
+
+		// Repositories
 		downloadRepo: downloadRepo,
 
 		// Caches in memory

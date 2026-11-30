@@ -345,8 +345,8 @@ func (uc *downloader) broadcastNotification(
 	uc.broadcaster.BroadcastByKey(eventKey, types.BroadcastEventTypeNotification, notification)
 }
 
-// GetDownloadsInProgressEvent returns the SSE event for in-progress downloads.
-func (uc *downloader) GetDownloadsInProgressEvent(
+// GetInProgressDownloadsCountEvent returns the SSE event for in-progress downloads.
+func (uc *downloader) GetInProgressDownloadsCountEvent(
 	ctx context.Context,
 	authCtx dauth.AuthContext,
 ) (dsse.BroadcastEvent, error) {
@@ -368,12 +368,12 @@ func (uc *downloader) GetDownloadsInProgressEvent(
 	return dsse.NewBroadcastEvent(eventType, downloadsCount), nil
 }
 
-// broadcastDownloadsInProgressToUser broadcasts in-progress downloads only to the specified user.
-func (uc *downloader) broadcastDownloadsInProgressToUser(
+// broadcastInProgressDownloadsCountToUser broadcasts in-progress downloads only to the specified user.
+func (uc *downloader) broadcastInProgressDownloadsCountToUser(
 	ctx context.Context,
 	authCtx dauth.AuthContext,
 ) {
-	event, _ := uc.GetDownloadsInProgressEvent(ctx, authCtx)
+	event, _ := uc.GetInProgressDownloadsCountEvent(ctx, authCtx)
 	if event.IsEmpty() {
 		return
 	}
@@ -381,9 +381,9 @@ func (uc *downloader) broadcastDownloadsInProgressToUser(
 	uc.broadcaster.BroadcastToAuthorized(authCtx, event.Type, event.Data)
 }
 
-// broadcastDownloadsInProgress broadcasts in-progress downloads to the specified user and users with extended access.
-func (uc *downloader) broadcastDownloadsInProgress(ctx context.Context, authCtx dauth.AuthContext) {
-	uc.broadcastDownloadsInProgressToUser(ctx, authCtx)
+// broadcastInProgressDownloadsCount broadcasts in-progress downloads to the specified user and users with extended access.
+func (uc *downloader) broadcastInProgressDownloadsCount(ctx context.Context, authCtx dauth.AuthContext) {
+	uc.broadcastInProgressDownloadsCountToUser(ctx, authCtx)
 
 	uc.broadcaster.BroadcastToViewAllAccessWithDataBuilder(
 		ctx, authCtx.EventKey(), types.BroadcastEventTypeDownloadsInProgress,
@@ -398,8 +398,8 @@ func (uc *downloader) broadcastDownloadsInProgress(ctx context.Context, authCtx 
 	)
 }
 
-// broadcastDownloadsInProgressForUser broadcasts in-progress downloads to the specified user and users with extended access.
-func (uc *downloader) broadcastDownloadsInProgressForUser(ctx context.Context, userID uuid.UUID) {
+// broadcastInProgressDownloadsCountForUser broadcasts in-progress downloads to the specified user and users with extended access.
+func (uc *downloader) broadcastInProgressDownloadsCountForUser(ctx context.Context, userID uuid.UUID) {
 	authCtx := dauth.AuthContext{
 		UserID: userID,
 	}
@@ -411,7 +411,7 @@ func (uc *downloader) broadcastDownloadsInProgressForUser(ctx context.Context, u
 		}
 	}
 
-	uc.broadcastDownloadsInProgress(ctx, authCtx)
+	uc.broadcastInProgressDownloadsCount(ctx, authCtx)
 }
 
 // NotifyDownloadUpdated notifies users about an updated media download.
@@ -430,10 +430,10 @@ func (uc *downloader) NotifyDownloadChanged(
 	uc.broadcastMediaDownloadChanged(ctx, req)
 }
 
-// NotifyUserDownloadsInProgress notifies the specified user about in-progress downloads.
-func (uc *downloader) NotifyUserDownloadsInProgress(
+// NotifyUserInProgressDownloadsCount notifies the specified user about in-progress downloads.
+func (uc *downloader) NotifyUserInProgressDownloadsCount(
 	ctx context.Context,
 	authCtx dauth.AuthContext,
 ) {
-	uc.broadcastDownloadsInProgressToUser(ctx, authCtx)
+	uc.broadcastInProgressDownloadsCountToUser(ctx, authCtx)
 }

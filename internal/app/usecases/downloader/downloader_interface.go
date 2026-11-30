@@ -63,10 +63,10 @@ type DownloaderAPI interface {
 	MigrateGuestData(ctx context.Context, guestID, userID uuid.UUID) error
 
 	Broadcaster() *broadcaster.Broadcaster
-	GetDownloadsInProgressEvent(ctx context.Context, authCtx dauth.AuthContext) (dsse.BroadcastEvent, error)
+	GetInProgressDownloadsCountEvent(ctx context.Context, authCtx dauth.AuthContext) (dsse.BroadcastEvent, error)
 	NotifyDownloadUpdated(ctx context.Context, downloadID uuid.UUID)
 	NotifyDownloadChanged(ctx context.Context, req dto.MediaDownloadChanged)
-	NotifyUserDownloadsInProgress(ctx context.Context, authCtx dauth.AuthContext)
+	NotifyUserInProgressDownloadsCount(ctx context.Context, authCtx dauth.AuthContext)
 
 	FindChannelInfo(ctx context.Context, externalID string, platform string) (*dmedia.Channel, error)
 	GetChannelInfo(ctx context.Context, externalID string, platform string) (*dmedia.Channel, error)

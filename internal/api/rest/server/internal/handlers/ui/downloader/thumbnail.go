@@ -11,12 +11,16 @@ import (
 )
 
 func (h *DownloaderHandlers) thumbnailURLWithFallback(mediaInfo *dtypes.MediaInfo) string {
-	if mediaInfo == nil || mediaInfo.FormatType == dtypes.FormatTypeNone {
+	if mediaInfo == nil {
 		return images.ThumbnailDefault().URL
 	}
 
 	if thumbID := mediaInfo.PreferredThumbnailID(); thumbID != uuid.Nil() {
 		return httppaths.BuildThumbnailPath(thumbID)
+	}
+
+	if mediaInfo.FormatType == dtypes.FormatTypeNone {
+		return images.ThumbnailDefault().URL
 	}
 
 	if mediaInfo.FormatType == dtypes.FormatTypeAudioOnly {

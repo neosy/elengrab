@@ -11,6 +11,9 @@ CREATE TABLE IF NOT EXISTS download_tasks (
     -- Media URL
     media_url TEXT NOT NULL,
 
+    -- Thumbnail URL
+    thumbnail_url TEXT NULL,
+    
 	-- Media download options
 	options TEXT NULL,
 

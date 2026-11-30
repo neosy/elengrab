@@ -175,9 +175,13 @@ func (h *DownloaderHandlers) renderMediaItemRow(
 
 		LazyLoadImages: params.lazyLoadImages,
 
-		ThumbnailID:         thumbnailID,
-		ThumbnailIsPortrait: isPortrait,
-		ThumbnailURL:        h.thumbnailURLWithFallback(params.downloadInfo.MediaInfo),
+		Thumbnail: pages.ThumbnailValues{
+			ThumbnailID:  thumbnailID,
+			HasThumbnail: thumbnailID != "",
+			IsPortrait:   isPortrait,
+			URL:          h.thumbnailURLWithFallback(params.downloadInfo.MediaInfo),
+			ExternalURL:  params.downloadInfo.ExternalThumbnailURL,
+		},
 
 		MediaTitle: params.downloadInfo.MediaTitle,
 		MediaURL:   params.downloadInfo.MediaURL,

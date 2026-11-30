@@ -49,24 +49,24 @@ func (uc *downloader) ScheduleDownloadList(
 
 			downloadCreated, err := uc.download.CreateDownload(
 				ctx,
-				&ddownload.MediaDownload{
-					DownloadID:    downloadID,
-					SourceType:    dtypes.MediaDownloadSourceTypeURL,
-					UserID:        &authCtx.UserID,
-					MediaTitle:    item.Title,
-					FileNameNoExt: uniqueFileNameNoExt,
-					MediaURL:      &item.URL,
-					Visibility:    mediaVisibility,
+				&dto.CreateDownloadRequest{
+					DownloadID:           downloadID,
+					SourceType:           dtypes.MediaDownloadSourceTypeURL,
+					UserID:               authCtx.UserID,
+					MediaTitle:           item.Title,
+					FileNameNoExt:        uniqueFileNameNoExt,
+					MediaURL:             item.URL,
+					Visibility:           mediaVisibility,
+					ExternalThumbnailURL: item.ThumbnailURL,
 				},
-				&options,
-				func() {
-					uc.broadcastDownloadsInProgress(ctx, authCtx)
-				},
+				&options, nil,
 			)
 			if err != nil {
 				uc.logger.Error("Insert record failed", "error", err)
 				return err
 			}
+
+			uc.broadcastInProgressDownloadsCount(ctx, authCtx)
 
 			downloadUpdated, err := uc.enqueueDownload(ctx, downloadCreated)
 			if err != nil {

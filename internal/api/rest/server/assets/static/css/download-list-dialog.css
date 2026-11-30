@@ -273,7 +273,7 @@
     flex-shrink: 0;
     object-fit: cover;
     border-radius: 4px;
-    background-color: var(--color-background-secondary);
+    background-color: #000;
 }
 
 .download-list-dialog__item-thumbnail.is-placeholder {

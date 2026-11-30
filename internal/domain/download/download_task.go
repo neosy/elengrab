@@ -23,6 +23,9 @@ type DownloadTask struct {
 	// Media URL
 	MediaUrl string
 
+	// Thumbnail URL
+	ThumbnailURL string
+
 	// Media download options
 	Options *DownloadOptions
 

@@ -22,9 +22,9 @@ func (uc *downloader) ExecuteUploadTask(
 		downloadInfo, _ := uc.findActualDownloadInfo(ctx, task.DownloadID)
 
 		if downloadInfo.HasRegisteredUser() {
-			uc.broadcastDownloadsInProgressForUser(ctx, downloadInfo.UserID)
+			uc.broadcastInProgressDownloadsCountForUser(ctx, downloadInfo.UserID)
 		} else {
-			uc.broadcastDownloadsInProgress(ctx, dauth.NewEmptyAuthContext())
+			uc.broadcastInProgressDownloadsCount(ctx, dauth.NewEmptyAuthContext())
 		}
 
 		return err
@@ -32,12 +32,12 @@ func (uc *downloader) ExecuteUploadTask(
 
 	downloadInfo, _ := uc.findActualDownloadInfo(ctx, task.DownloadID)
 	if downloadInfo == nil {
-		uc.broadcastDownloadsInProgress(ctx, dauth.NewEmptyAuthContext())
+		uc.broadcastInProgressDownloadsCount(ctx, dauth.NewEmptyAuthContext())
 		return nil
 	}
 
 	uc.broadcastMediaDownloadAdded(ctx, dauth.NewEmptyAuthContext(), downloadInfo)
-	uc.broadcastDownloadsInProgressForUser(ctx, downloadInfo.UserID)
+	uc.broadcastInProgressDownloadsCountForUser(ctx, downloadInfo.UserID)
 
 	return nil
 }
