@@ -8,110 +8,117 @@ import (
 )
 
 // Row fragment
-type (
-	RowFragmentData struct {
-		BasePaths     paths.HttpPaths
-		BaseValues    baseValues
-		Values        *RowFragmentValues
-		IconFileNames map[string]string
-		Extra         map[string]any
-	}
 
-	RowFragmentValues struct {
-		DownloadID        string
-		DownloadCreatedAt time.Time
+type RowFragmentData struct {
+	BasePaths     paths.HttpPaths
+	BaseValues    baseValues
+	Values        *RowFragmentValues
+	IconFileNames map[string]string
+	Extra         map[string]any
+}
 
-		DownloadStatus string
-		WorkingStatus  string
+type RowFragmentValues struct {
+	DownloadID        string
+	DownloadCreatedAt time.Time
 
-		Visibility      string
-		VisibilityLabel string
-		IsReady         bool
-		HasShareLink    bool
+	DownloadStatus string
+	WorkingStatus  string
 
-		ShowDownloadLink bool
-		ShowRepeatButton bool
+	Visibility      string
+	VisibilityLabel string
+	IsReady         bool
+	HasShareLink    bool
 
-		SourceType string
-		IsUploaded bool
+	ShowDownloadLink bool
+	ShowRepeatButton bool
 
-		LazyLoadImages bool
+	SourceType string
+	IsUploaded bool
 
-		DownloadRowPath    string
-		DownloadRepeatPath string
+	LazyLoadImages bool
 
-		Channel        Channel
-		ChannelTitle   string
-		ChannelLinkURL string
+	DownloadRowPath    string
+	DownloadRepeatPath string
 
-		ThumbnailID         string
-		ThumbnailIsPortrait bool
-		ThumbnailURL        string
+	Channel        Channel
+	ChannelTitle   string
+	ChannelLinkURL string
 
-		ImageURL       string
-		ImageAvatarURL string
-		ImageSiteURL   string
+	Thumbnail ThumbnailValues
 
-		UserDownloadsURL string
+	ImageURL       string
+	ImageAvatarURL string
+	ImageSiteURL   string
 
-		MediaTitle string
-		MediaURL   string
+	UserDownloadsURL string
 
-		Duration         string
-		ContentViewCount string
-		ContentTimeAgo   string
+	MediaTitle string
+	MediaURL   string
 
-		WatchIndicatorEnabled bool
-		WatchPercent          float64
-		Watched               bool
+	Duration         string
+	ContentViewCount string
+	ContentTimeAgo   string
 
-		UserName    string
-		UserInitial string
-		UserHue     int
+	WatchIndicatorEnabled bool
+	WatchPercent          float64
+	Watched               bool
 
-		FilePath string
-		FileSize string
+	UserName    string
+	UserInitial string
+	UserHue     int
 
-		Format        string
-		DataFormat    string
-		FormatTitle   string
-		FormatTooltip string
+	FilePath string
+	FileSize string
 
-		IsAudioOnly  bool
-		IsPortrait   bool
-		IsShorts     bool
-		LoopPlayback bool
+	Format        string
+	DataFormat    string
+	FormatTitle   string
+	FormatTooltip string
 
-		DownloadURL string
-		StreamURL   string
-		WatchURL    string
-		DeleteURL   string
+	IsAudioOnly  bool
+	IsPortrait   bool
+	IsShorts     bool
+	LoopPlayback bool
 
-		ItemID     string
-		RowID      string
-		ProgressID string
+	DownloadURL string
+	StreamURL   string
+	WatchURL    string
+	DeleteURL   string
 
-		DownloaderResultItemSourceLinkIcon   template.HTML
-		DownloaderResultItemStatusIcon       template.HTML
-		DownloaderResultItemDeleteIcon       template.HTML
-		DownloaderResultItemStatusFailedIcon template.HTML
+	ItemID     string
+	RowID      string
+	ProgressID string
 
-		RefreshingIcon template.HTML
+	DownloaderResultItemSourceLinkIcon   template.HTML
+	DownloaderResultItemStatusIcon       template.HTML
+	DownloaderResultItemDeleteIcon       template.HTML
+	DownloaderResultItemStatusFailedIcon template.HTML
 
-		MetaUserNameSeparatorIcon template.HTML
-		VisibilityIcon            template.HTML
+	RefreshingIcon template.HTML
 
-		AudioNoteIcon template.HTML
-		ShareLinkIcon template.HTML
-		WatchedIcon   template.HTML
+	MetaUserNameSeparatorIcon template.HTML
+	VisibilityIcon            template.HTML
 
-		IsItemHTMXOptionRepeat bool
-		ResultRowFade          string
-		ResultRowStatusTitle   string
-		ResultMediaUrlFade     string
-		ResultSizeFade         string
-		ResultFormatFade       string
-		IsDownloadEvent        bool
-		IsItemSpiner           bool
-	}
-)
+	AudioNoteIcon template.HTML
+	ShareLinkIcon template.HTML
+	WatchedIcon   template.HTML
+
+	IsItemHTMXOptionRepeat bool
+	ResultRowFade          string
+	ResultRowStatusTitle   string
+	ResultMediaUrlFade     string
+	ResultSizeFade         string
+	ResultFormatFade       string
+	IsDownloadEvent        bool
+	IsItemSpiner           bool
+}
+
+type ThumbnailValues struct {
+	ThumbnailID  string
+	HasThumbnail bool
+
+	IsPortrait bool
+	URL        string
+
+	ExternalURL string
+}

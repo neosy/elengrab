@@ -28,6 +28,8 @@ const CLASS_NAMES = {
     videoPlayer: "media-player__video-player",
     audioPlayer: "media-player__audio-player",
 
+    audioPlayerPortrait: "media-player__audio-player--portrait",
+
     videoPlayerOverlayTitle: "media-player__video-overlay-title",
     videoPlayerTitle: "media-player__info-title",
     audioPlayerTitle: "media-player__info-title",
@@ -119,6 +121,8 @@ const mediaPlayer = {
     isAudio: false,
     isOpen: false,
 
+    isPortrait: false,
+
     player: null,
     playerTitle: null,
 
@@ -133,6 +137,8 @@ const mediaPlayer = {
     clear() {
         this.isAudio = false;
         this.isOpen = false;
+
+        this.isPortrait = false;
 
         if (this.player) {
             if (this.player.paused) {
@@ -333,6 +339,7 @@ export function initPlayer(playerContainer, overlayTargetClassName) {
     async function openPlayer(row) {
         const itemId = row.dataset.itemId;
         const itemIsAudio = row.dataset.isAudio === "true";
+        const itemIsPortrait = row.dataset.thumbnailIsPortrait === "true";
 
         if (mediaPlayer.isOpen) {
             if (itemId === mediaPlayer.rowItemId) {
@@ -364,6 +371,7 @@ export function initPlayer(playerContainer, overlayTargetClassName) {
         const thumbnailURL = mediaPlayer.playingRow.dataset.thumbnail || "";
 
         mediaPlayer.isAudio = itemIsAudio;
+        mediaPlayer.isPortrait = itemIsPortrait;
 
         if (!mediaPlayer.isAudio) {
             mediaPlayer.player = videoPlayer;
@@ -405,6 +413,7 @@ export function initPlayer(playerContainer, overlayTargetClassName) {
             cleanupHandlers = initAudioHandlers();
 
             mediaPlayer.player.style.backgroundImage = `url("${thumbnailURL}")`;
+            mediaPlayer.player.classList.toggle(CLASS_NAMES.audioPlayerPortrait, mediaPlayer.isPortrait);
 
             mediaPlayer.player.focus({ preventScroll: true });
 
