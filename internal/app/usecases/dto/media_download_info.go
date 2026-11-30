@@ -28,11 +28,14 @@ type MediaDownloadInfo struct {
 	Channel      *dmedia.Channel
 	ChannelTitle string
 
-	ThumbnalIsPortrait bool
-
 	MediaURL         string
 	MediaTitle       string
 	MediaDescription string
+
+	ExternalThumbnailURL string
+
+	HasSiteIcon        bool
+	ThumbnalIsPortrait bool
 
 	CreatedTimeAgo string
 
@@ -41,7 +44,6 @@ type MediaDownloadInfo struct {
 	UserLastWatchPosition time.Duration
 	UserWatched           bool
 
-	HasSiteIcon      bool
 	FileNameNoExt    string
 	FileExtNoDot     string
 	FileName         string

@@ -474,8 +474,11 @@ body.media-player--audio .media-player__audio {
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
-    object-fit: contain;
     outline: none;
+}
+
+.media-player__audio-player--portrait {
+    background-size: contain;
 }
 
 .media-player__audio .media-player__control {
@@ -489,8 +492,6 @@ body.media-player--audio .media-player__audio {
     .media-player__audio-player {
         background-image: none !important;
         background: transparent;
-        
-        object-fit: contain;
         outline: none;
     }
 

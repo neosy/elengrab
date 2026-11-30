@@ -1,5 +1,12 @@
 # Releases
 
+## v0.30.0 — 2026-12-15
+
+### 🖥️ UI / Frontend
+- Added external thumbnail support for In Progress downloads in list view when available. [L224]
+
+---
+
 ## v0.29.3 — 2026-12-08
 
 ### 🐛 Fix
