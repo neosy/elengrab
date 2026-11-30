@@ -170,6 +170,11 @@ func (uc *downloader) resolveActualDownloadInfoByDownload(
 		dlProgress = state.Progress
 	}
 
+	var externalThumbnailURL string
+	if download.DownloadTask != nil {
+		externalThumbnailURL = download.DownloadTask.ThumbnailURL
+	}
+
 	var (
 		userType dtypes.UserType
 		login    string
@@ -234,6 +239,8 @@ func (uc *downloader) resolveActualDownloadInfoByDownload(
 		UserLogin: login,
 
 		ViewCount: viewCount,
+
+		ExternalThumbnailURL: externalThumbnailURL,
 
 		UserLastWatchPosition: lastWatchPosition,
 		UserWatched:           watched,

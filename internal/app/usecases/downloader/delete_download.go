@@ -85,19 +85,16 @@ func (uc *downloader) DeleteDownload(
 			return responseNil, err
 		}
 
-		err = uc.download.HardDeleteWithOnSuccess(
-			ctx, download.DownloadID,
-			func() {
-				if download.HasRegisteredUser() {
-					uc.broadcastDownloadsInProgressForUser(ctx, *download.UserID)
-				} else {
-					uc.broadcastDownloadsInProgress(ctx, authCtx)
-				}
-			},
-		)
+		err = uc.download.HardDeleteWithOnSuccess(ctx, download.DownloadID, nil)
 		if err != nil {
 			uc.logger.Error("Failed to delete download", "downloadID", download.DownloadID, "error", err)
 			return responseNil, err
+		}
+
+		if download.HasRegisteredUser() {
+			uc.broadcastInProgressDownloadsCountForUser(ctx, *download.UserID)
+		} else {
+			uc.broadcastInProgressDownloadsCount(ctx, authCtx)
 		}
 
 		uc.broadcastMediaDownloadDeleted(ctx, download)

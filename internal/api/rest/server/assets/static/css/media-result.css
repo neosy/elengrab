@@ -61,14 +61,17 @@
     --media-result-row-meta-display: flex;
     --media-result-row-meta-justify-content: center;
 
-    --media-result-avatar-image-display: none;
-    --media-result-avatar-image-avatar-display: inline-flex;
+    --media-result-channel-thumbnail-display: none;
+    --media-result-channel-avatar-display: inline-flex;
 
     --media-result-channel-button-top: 0;
     --media-result-channel-button-left: 50%;
     --media-result-channel-button-transform: translateX(-50%);
     --media-result-channel-play-button_svg-opacity: 0;
     --media-result-channel-play-button-hover_svg-opacity: 0;
+    --media-result-channel-width: 30px;
+    --media-result-channel-height: 30px;
+    --media-result-channel-aspect-ratio: auto;
 
     --media-result-title-info-display: flex;
     --media-result-title-info-margin-top: 0;
@@ -79,6 +82,10 @@
     --media-result-size-value-padding: 2px 0px;
     --media-result-format-width: auto;
     --media-result-status-width: auto;
+}
+
+body:is(.grid-view) .media-result {
+    --result-bg: var(--main-bg);
 }
 
 @media (min-width: 581px) {
@@ -112,13 +119,16 @@
 
         --media-result-row-meta-justify-content: flex-start;
 
-        --media-result-avatar-image-display: block;
-        --media-result-avatar-image-avatar-display: none;
+        --media-result-channel-thumbnail-display: block;
+        --media-result-channel-avatar-display: none;
 
         --media-result-channel-button-top: 50%;
         --media-result-channel-button-transform: translate(-50%, -50%) scale(1);
         --media-result-channel-play-button_svg-opacity: 0.6;
         --media-result-channel-play-button-hover_svg-opacity: 0.6;
+        --media-result-channel-width: clamp(48px, 8.33vw, 64px);
+        --media-result-channel-height: auto;
+        --media-result-channel-aspect-ratio: 16 / 9;
 
         --media-result-title-info-display: none;
         --media-result-title-link-margin-right: 0;
@@ -137,10 +147,6 @@
         --media-result-thumbnail-image-width: var(--thumbnail-image-width);
         --media-result-thumbnail-image-object-fit: contain;
     }
-}
-
-body:is(.grid-view) .media-result {
-    --result-bg: var(--main-bg);
 }
 
 @media (max-width: 1650px) {
@@ -212,6 +218,12 @@ body:is(.grid-view) .media-result {
     body:is(.list-view):has(.content-type-tab--in-progress.active) .media-result {
         --media-result-row-thumbnail-display: none;
         --result-delete-display: inline-flex;
+
+        --media-result-channel-thumbnail-display: block;
+        --media-result-channel-avatar-display: none;
+        --media-result-channel-width: clamp(48px, 8.33vw, 64px);
+        --media-result-channel-height: auto;
+        --media-result-channel-aspect-ratio: 16 / 9;
     }
 
     .media-result__row-thumbnail.full-bleed {
@@ -797,16 +809,17 @@ img[data-src] {
     display: inline-block;
     position: relative;
 
-    width: 30px;
-    height: 30px;
+    width: var(--media-result-channel-width);
+    height: var(--media-result-channel-height);
+    aspect-ratio: var(--media-result-channel-aspect-ratio);
 }
 
 .media-result__channel-image {
-    /* Prevent inline image gaps */
-    display: var(--media-result-avatar-image-display);
+    display: none;
 
-    width: 30px;
-    height: 30px;
+    width: var(--media-result-channel-width);
+    height: var(--media-result-channel-height);
+    aspect-ratio: var(--media-result-channel-aspect-ratio);
 
     /* Make the image circular */
     border-radius: 50%;
@@ -817,12 +830,26 @@ img[data-src] {
     transition: transform 0.5s ease, filter 0.3s ease;
 }
 
+.media-result__channel-image--thumbnail {
+    display: var(--media-result-channel-thumbnail-display);
+
+    border-radius: 4px;
+    background-color: #000;
+
+    flex-shrink: 0;
+    object-fit: cover;
+}
+
+.media-result__channel-image--portrait {
+    object-fit: contain;
+}
+
 .media-result__channel-image--avatar {
-    display: var(--media-result-avatar-image-avatar-display);
+    display: var(--media-result-channel-avatar-display);
 }
 
 .media-result__channel-image--initials {
-    display: var(--media-result-avatar-image-avatar-display);
+    display: var(--media-result-channel-avatar-display);
 
     align-items: center;
     justify-content: center;
@@ -890,8 +917,9 @@ body:is(.grid-view) .media-result__channel.channel--has-link {
     display: none;
     position: absolute;
 
-    width: 32px;
-    height: 32px;
+    width: calc(var(--media-result-channel-width) + 2px);
+    height: calc(var(--media-result-channel-height) + 2px);
+    aspect-ratio: var(--media-result-channel-aspect-ratio);
 
     top: var(--media-result-channel-button-top);
     left: var(--media-result-channel-button-left);

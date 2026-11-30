@@ -16,6 +16,8 @@ type MediaDownloadInfoMappingData struct {
 	UserLastWatchPosition time.Duration
 	UserWatched           bool
 
+	ExternalThumbnailURL string
+
 	HasSiteIcon         bool
 	ThumbnailIsPortrait bool
 

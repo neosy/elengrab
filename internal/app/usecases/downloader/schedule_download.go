@@ -42,23 +42,22 @@ func (uc *downloader) ScheduleDownload(
 
 	downloadCreated, err := uc.download.CreateDownload(
 		ctx,
-		&ddownload.MediaDownload{
+		&dto.CreateDownloadRequest{
 			DownloadID:    downloadID,
 			SourceType:    dtypes.MediaDownloadSourceTypeURL,
-			UserID:        &authCtx.UserID,
+			UserID:        authCtx.UserID,
 			FileNameNoExt: uniqueFileNameNoExt,
-			MediaURL:      &url,
+			MediaURL:      url,
 			Visibility:    mediaVisibility,
 		},
-		options,
-		func() {
-			uc.broadcastDownloadsInProgress(ctx, authCtx)
-		},
+		options, nil,
 	)
 	if err != nil {
 		uc.logger.Error("Insert record failed", "error", err)
 		return nil, broadcastError(err)
 	}
+
+	uc.broadcastInProgressDownloadsCount(ctx, authCtx)
 
 	download, err := uc.enqueueDownload(ctx, downloadCreated)
 	if err != nil {
