@@ -30,7 +30,7 @@ var uploadMenuActions = []uploadMenuAction{
 		menuAction: menuAction{
 			RenderType: renderTypeLink,
 			Action:     uploadMenuActionUploadListURL,
-			Title:      "Add download list",
+			Title:      "Download list",
 			Link: linkOptions{
 				DataAttributes: []dataAttribute{
 					{

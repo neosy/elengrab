@@ -1,6 +1,6 @@
 # Releases
 
-## v0.29.1 — 2026-11-28
+## v0.29.1 — 2026-11-30
 
 ### ✨ Features
 - Displayed media titles immediately in In Progress lists during playlist downloads instead of URLs. [L221]
