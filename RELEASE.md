@@ -1,5 +1,12 @@
 # Releases
 
+## v0.29.2 — 2026-12-03
+
+### 🐛 Fix
+- Fixed API endpoint configuration in the download list dialog on the user page.
+
+---
+
 ## v0.29.1 — 2026-11-30
 
 ### ✨ Features

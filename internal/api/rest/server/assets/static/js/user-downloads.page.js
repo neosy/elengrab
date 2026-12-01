@@ -52,7 +52,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Init dialogs
     dialog.initDialogs();
     initUploadFileDialog(API_PATHS.downloaderUpload);
-    initDownloadListDialog();
+    initDownloadListDialog({
+        fetchUrl: API_PATHS.downloaderExtract,
+        submitUrl: API_PATHS.downloaderGrabList,
+    });
 
     // Init tooltips
     tooltip.initTooltips();
