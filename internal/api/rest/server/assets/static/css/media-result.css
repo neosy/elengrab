@@ -841,7 +841,7 @@ img[data-src] {
 }
 
 .media-result__channel-image--portrait {
-    object-fit: contain;
+    object-fit: cover;
 }
 
 .media-result__channel-image--avatar {
