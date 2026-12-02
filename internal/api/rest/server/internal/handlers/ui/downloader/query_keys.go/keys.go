@@ -9,9 +9,13 @@ var keys = NewQueryKeys()
 var Keys QueryKeysRegistry = keys
 
 var (
-	UrlKey    = keys.add("url", "u")
-	TextKey   = keys.add("text", "t")
-	SourceKey = keys.add("source", "src")
+	UrlKey              = keys.add("url", "u")
+	TextKey             = keys.add("text", "t")
+	SourceKey           = keys.add("source", "src")
+	FileKey             = keys.add("file", "file")
+	UploadedFileIdKey   = keys.add("uploadedFileId", "ufi")
+	UploadedFileNameKey = keys.add("uploadedFileName", "ufn")
+	ErrorKey            = keys.add("error", "err")
 
 	UserIDKey    = keys.addWithName("userId", "ui", dtypes.QueryFilterNameUserID)
 	UserLoginKey = keys.add("login", "ul")
