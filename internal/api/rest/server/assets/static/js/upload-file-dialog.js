@@ -41,7 +41,7 @@ const DOM_IDS = {
 // (H.264/VP9/AV1 video; AAC/Opus/MP3/FLAC/Vorbis/PCM audio).
 // Codecs themselves are validated on the server.
 const MEDIA_EXTENSIONS =
-    /\.(mp4|m4v|m4a|m4b|mov|3gp|3gpp|3g2|webm|weba|mkv|ogg|oga|ogv|opus|mp3|mpga|aac|flac|wav)$/i;
+    /\.(mp4|m4v|m4a|m4b|mov|3gp|3gpp|3g2|webm|weba|ogg|oga|ogv|opus|mp3|mpga|aac|flac|wav)$/i;
 
 /* ------------------------------------------------------------------ */
 /* Helpers                                                             */
@@ -543,6 +543,25 @@ export function initUploadFileDialog(uploadUrl, { onDone, mock = false, mockFail
 
     /* ---------- Upload flow ---------- */
 
+    const setUploadedFile = (fileId, name) => {
+        fileName.textContent = name;
+        fileSize.textContent = "";
+
+        titleField.value = fitFileName(name, getMaxLength(titleField));
+
+        form.classList.add(CLASS_NAMES.formFileSelected);
+
+        setUploadResult(fileId);
+
+        setProgress(100);
+        setUploading(false);
+
+        form.classList.remove(CLASS_NAMES.formUploadFailed);
+        form.classList.add(CLASS_NAMES.formUploaded);
+
+        updateDone();
+    }
+
     const uploadFile = (file) => {
         if (uploading || !file) {
             return;
@@ -761,4 +780,8 @@ export function initUploadFileDialog(uploadUrl, { onDone, mock = false, mockFail
 
     // Initial state.
     resetState();
+
+    return {
+        setUploadedFile,
+    }
 }

@@ -6,6 +6,7 @@ import (
 	"io"
 	"mime/multipart"
 	"os"
+	"uuid"
 
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/policy"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/dto"
@@ -26,21 +27,11 @@ func (h *DownloaderHandlers) UploadFileHandler(ctx *fasthttp.RequestCtx) {
 		return
 	}
 
-	boundary := ctx.Request.Header.MultipartFormBoundary()
-	if len(boundary) == 0 {
-		fasthttpx.WriteErrorx(ctx, errorx.NewMessage("Expected a multipart/form-data request.", exceptions.INVALID_REQUEST))
+	reader, err := h.newMultipartReader(ctx)
+	if err != nil {
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
-
-	// With StreamRequestBody enabled the body is read as a stream and is never buffered in memory.
-	var body io.Reader
-	if ctx.Request.IsBodyStream() {
-		body = ctx.RequestBodyStream()
-	} else {
-		body = bytes.NewReader(ctx.Request.Body())
-	}
-
-	reader := multipart.NewReader(body, string(boundary))
 
 	// Find the "file" part; the dialog sends nothing else in this request.
 	var part *multipart.Part
@@ -64,7 +55,47 @@ func (h *DownloaderHandlers) UploadFileHandler(ctx *fasthttp.RequestCtx) {
 		return
 	}
 
-	upload := h.uploadFiles.NewUpload(authCtx.UserID, part.FileName())
+	fileID, err := h.saveUploadedFile(ctx, authCtx.UserID, part.FileName(), part)
+	if err != nil {
+		fasthttpx.WriteErrorx(ctx, err)
+		return
+	}
+
+	dataResponse := dto.UploadFileResponse{
+		FileID: idcodec.EncodeUUIDBase64URL(fileID),
+	}
+
+	ctx.SetStatusCode(fasthttp.StatusCreated)
+	fasthttpx.WriteResponse(ctx, dataResponse)
+}
+
+// newMultipartReader creates a multipart reader using the request body stream when available.
+func (h *DownloaderHandlers) newMultipartReader(ctx *fasthttp.RequestCtx) (*multipart.Reader, error) {
+	boundary := ctx.Request.Header.MultipartFormBoundary()
+	if len(boundary) == 0 {
+		return nil, errorx.NewMessage("Expected a multipart/form-data request.", exceptions.INVALID_REQUEST)
+	}
+
+	// With StreamRequestBody enabled the body is read as a stream and is never buffered in memory.
+	var body io.Reader
+	if ctx.Request.IsBodyStream() {
+		body = ctx.RequestBodyStream()
+	} else {
+		body = bytes.NewReader(ctx.Request.Body())
+	}
+
+	return multipart.NewReader(body, string(boundary)), nil
+}
+
+// saveUploadedFile saves and validates a media file and keeps it in the cache
+// until the user confirms the upload or the entry expires.
+func (h *DownloaderHandlers) saveUploadedFile(
+	ctx *fasthttp.RequestCtx,
+	userID uuid.UUID,
+	fileName string,
+	file io.Reader,
+) (uuid.UUID, error) {
+	upload := h.uploadFiles.NewUpload(userID, fileName)
 
 	// The temporary uploaded file must outlive this handler: it stays in the cache until
 	// the user confirms the upload or the entry expires. Remove it only if the request fails.
@@ -75,35 +106,27 @@ func (h *DownloaderHandlers) UploadFileHandler(ctx *fasthttp.RequestCtx) {
 		}
 	}()
 
-	err = h.writePartUploadFile(upload.PartPath(), part, h.maxUploadSize)
+	err := h.writePartUploadFile(upload.PartPath(), file, h.maxUploadSize)
 	if err != nil {
 		h.logger.Error("Failed to save the uploaded file", "path", upload.PartPath(), "error", err)
-		fasthttpx.WriteErrorx(ctx, err)
-		return
+		return uuid.Nil(), err
 	}
 
 	err = upload.Complete(ctx)
 	if err != nil {
-		h.logger.Warn("Uploaded file was rejected", "name", part.FileName(), "error", err)
-		fasthttpx.WriteErrorx(ctx, err)
-		return
+		h.logger.Warn("Uploaded file was rejected", "name", fileName, "error", err)
+		return uuid.Nil(), err
 	}
 
 	err = h.uploadedFileCacheRepo.Save(ctx, upload)
 	if err != nil {
-		h.logger.Error("Failed to save the uploaded file to the cache", "name", part.FileName(), "error", err)
-		fasthttpx.WriteErrorx(ctx, err)
-		return
+		h.logger.Error("Failed to save the uploaded file to the cache", "name", fileName, "error", err)
+		return uuid.Nil(), err
 	}
 
 	uploaded = true
 
-	dataResponse := dto.UploadFileResponse{
-		FileID: idcodec.EncodeUUIDBase64URL(upload.FileID()),
-	}
-
-	ctx.SetStatusCode(fasthttp.StatusCreated)
-	fasthttpx.WriteResponse(ctx, dataResponse)
+	return upload.FileID(), nil
 }
 
 // writePartUploadFile streams the part to a new file and fails if it is larger than maxSize.

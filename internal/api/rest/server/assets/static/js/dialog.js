@@ -12,12 +12,8 @@ export function initDialogs() {
             event.preventDefault();
 
             const dialogId = openButton.dataset.dialogOpen;
-            const dialog = document.getElementById(dialogId);
 
-            if (dialog instanceof HTMLDialogElement) {
-                dialog.showModal();
-                dialog.focus();
-            }
+            openDialog(dialogId)
 
             return;
         }
@@ -43,4 +39,13 @@ export function initDialogs() {
             event.target.close();
         }
     });
+}
+
+export function openDialog(dialogId) {
+    const dialog = document.getElementById(dialogId);
+
+    if (dialog instanceof HTMLDialogElement) {
+        dialog.showModal();
+        dialog.focus();
+    }
 }

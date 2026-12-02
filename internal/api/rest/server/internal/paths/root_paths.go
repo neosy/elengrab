@@ -6,8 +6,9 @@ import "strings"
 const (
 	IndexPath = "/"
 
-	RootFaviconICOPath = "/favicon.ico"
-	RootRobotsTxtPath  = "/robots.txt"
+	RootFaviconICOPath    = "/favicon.ico"
+	RootRobotsTxtPath     = "/robots.txt"
+	RootServiceWorkerPath = "/service-worker.js"
 
 	RootUserLoginPath = "/@{login}"
 )
