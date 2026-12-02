@@ -71,6 +71,7 @@ func (r *routes) registerUIDownloader(handlers *downloader.DownloaderHandlers, s
 			g.POST(httppaths.ExtractPath, handlers.ExtractPlaylistByURLHandler)
 
 			g.GET(httppaths.ShareTargetPath, handlers.ImportFromShareHandler)
+			g.POST(httppaths.ShareTargetPath, handlers.ImportFromShareHandler)
 
 			g.HEAD(httppaths.MediaItemEditPath, handlers.EditMediaPageByDownloadIDHandler)
 			g.GET(httppaths.MediaItemEditPath, handlers.EditMediaPageByDownloadIDHandler)
