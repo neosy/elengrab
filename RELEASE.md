@@ -2,6 +2,11 @@
 
 ## v0.30.0 — 2026-12-15
 
+### ✨ Features
+- Added support for sharing media files with Elengrab PWA on Android. [L225]
+  - Extended Web Share Target API to accept media files.
+  - Added POST-based share request handling while preserving GET compatibility.
+
 ### 🖥️ UI / Frontend
 - Added external thumbnail support for In Progress downloads in list view when available. [L224]
 

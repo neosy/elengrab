@@ -13,3 +13,7 @@ func (h *DownloaderHandlers) AssetRobotsHandler(ctx *fasthttp.RequestCtx) {
 func (h *DownloaderHandlers) AssetFaviconHandler(ctx *fasthttp.RequestCtx) {
 	fasthttp.ServeFileUncompressed(ctx, filepath.Join(h.assets.FolderPaths().Img(), "favicon.ico"))
 }
+
+func (h *DownloaderHandlers) AssetServiceWorkerHandler(ctx *fasthttp.RequestCtx) {
+	fasthttp.ServeFileUncompressed(ctx, filepath.Join(h.assets.FolderPaths().Js(), "service-worker.js"))
+}

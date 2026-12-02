@@ -5,6 +5,7 @@ import * as tooltip from './tooltip.js';
 import { initPlayer } from './player.js';
 import * as videoPreview from './video-preview.js';
 import { API_PATHS } from './constants.js';
+import * as notify from "./notifications.js";
 
 import * as sseClient from "./sse.js";
 import * as rowEventHandlers from './pages-list.sse.events.js';
@@ -32,6 +33,12 @@ if ('scrollRestoration' in history) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/service-worker.js', {
+            scope: '/',
+        });
+    }
+
     initDomElements();
 
     // Apply persisted grid/list layout state on initial page load 
@@ -51,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Init dialogs
     dialog.initDialogs();
-    initUploadFileDialog(API_PATHS.downloaderUpload);
+    const uploadFileDialog = initUploadFileDialog(API_PATHS.downloaderUpload);
     initDownloadListDialog({
         fetchUrl: API_PATHS.downloaderExtract,
         submitUrl: API_PATHS.downloaderGrabList,
@@ -158,7 +165,36 @@ document.addEventListener('DOMContentLoaded', () => {
         "notification": commonEventHandlers.handleNotification,
     };    
     sseClient.initSSE(sseEventHandlers);
+
+    handleUrlParameters(uploadFileDialog);
 });
+
+function handleUrlParameters(uploadFileDialog) {
+    const url = new URL(window.location.href);
+    const uploadedFileId = url.searchParams.get('uploadedFileId');
+    const uploadedFileName = url.searchParams.get('uploadedFileName');
+
+    if (uploadedFileId && uploadedFileName) {
+        url.searchParams.delete('uploadedFileId');
+        url.searchParams.delete('uploadedFileName');
+
+        dialog.openDialog("upload-file-dialog");
+        uploadFileDialog.setUploadedFile(uploadedFileId, uploadedFileName);
+    }
+
+    const errorMessage = url.searchParams.get('error');
+
+    if (errorMessage) {
+        url.searchParams.delete('error');
+
+        console.error('URL error:', errorMessage);
+        notify.show(errorMessage, notify.notifyType.ERROR);
+    }
+
+    if (url.href !== window.location.href) {
+        history.replaceState(history.state, '', url);
+    }
+}
 
 // Force scroll to top after full page load
 window.addEventListener('load', () => {

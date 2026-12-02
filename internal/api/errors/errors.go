@@ -39,8 +39,9 @@ var (
 	ErrChannelIsIncorrect        = errorx.NewMessage("channelId is incorrect", exceptions.INVALID_REQUEST)
 	ErrChannelPlatformIsRequired = errorx.NewMessage("platform for channel is required", exceptions.INVALID_REQUEST)
 
-	ErrURLIsRequired = errorx.New("url is required", exceptions.INVALID_REQUEST, errorx.WithErrorMessage("URL is required"))
-	ErrInvalidURL    = errorx.NewMessage("invalid URL", exceptions.INVALID_REQUEST)
+	ErrURLIsRequired             = errorx.New("url is required", exceptions.INVALID_REQUEST, errorx.WithErrorMessage("URL is required"))
+	ErrInvalidURL                = errorx.NewMessage("invalid URL", exceptions.INVALID_REQUEST)
+	ErrMultipleFilesNotSupported = errorx.NewHTTPMessage("Only one file can be shared at a time", fasthttp.StatusBadRequest)
 
 	ErrUserIDIsRequired  = errorx.NewMessage("userId is required", exceptions.INVALID_REQUEST)
 	ErrUserIDIsIncorrect = errorx.NewMessage("uerId is incorrect", exceptions.INVALID_REQUEST)
