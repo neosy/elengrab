@@ -25,7 +25,7 @@ func (uc *Executor) needPostProcessing(download *ddownload.MediaDownload) bool {
 	if download == nil {
 		return false
 	}
-	return download.IsVideo()
+	return true
 }
 
 // postProcessing handles additional processing after a file has been uploaded,
@@ -51,11 +51,16 @@ func (uc *Executor) postProcessing(
 
 	filePath := uc.storage.Path(download.FileName)
 
+	var imageData *dtypes.ImageData
+
 	if download.IsVideo() {
-		imageData := uc.extractThumbnailFromFile(ctx, filePath)
-		if imageData != nil {
-			processingData.thumbnailID, _ = uc.CreateThumbnail(ctx, imageData, dtypes.ThumbnailSourceTypeVideoFrame)
-		}
+		imageData = uc.extractThumbnailFromFile(ctx, filePath)
+	} else {
+		imageData = uc.extractThumbnailFromAudioFile(ctx, filePath)
+	}
+
+	if imageData != nil {
+		processingData.thumbnailID, _ = uc.CreateThumbnail(ctx, imageData, dtypes.ThumbnailSourceTypeVideoFrame)
 	}
 
 	var patch func(*ddownload.MediaDownload) error
