@@ -10,6 +10,9 @@
 ### 🖥️ UI / Frontend
 - Added external thumbnail support for In Progress downloads in list view when available. [L224]
 
+### 🐛 Fix
+- Fixed video codec detection by ignoring embedded images in media files. [L226]
+
 ---
 
 ## v0.29.2 — 2026-12-03

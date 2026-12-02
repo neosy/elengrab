@@ -23,4 +23,12 @@ type ffprobeStream struct {
 	BitRate    string `json:"bit_rate"`
 
 	Duration string `json:"duration"`
+
+	Disposition ffprobeStreamDisposition `json:"disposition"`
+}
+
+type ffprobeStreamDisposition struct {
+	AttachedPic     int `json:"attached_pic"`
+	TimedThumbnails int `json:"timed_thumbnails"`
+	StillImage      int `json:"still_image"`
 }
