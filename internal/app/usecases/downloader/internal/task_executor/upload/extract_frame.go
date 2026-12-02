@@ -8,6 +8,15 @@ import (
 	pservices "github.com/neosy/elengrab/internal/ports/services"
 )
 
+func (uc *Executor) extractThumbnailFromAudioFile(ctx context.Context, filePath string) *dtypes.ImageData {
+	imgData, err := uc.ffmpeg.ExtractBestFrame(ctx, filePath)
+	if err != nil {
+		return nil
+	}
+
+	return imgData
+}
+
 func (uc *Executor) extractThumbnailFromFile(ctx context.Context, filePath string) *dtypes.ImageData {
 	extractBestFrame := func(ctx context.Context, filePath string) (*dtypes.ImageData, error) {
 		imgData, err := uc.ffmpeg.ExtractBestFrame(
