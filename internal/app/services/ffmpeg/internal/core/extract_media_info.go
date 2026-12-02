@@ -102,6 +102,12 @@ func (c *FFmpegCore) ExtractMediaInfoWithFFprobe(
 	for _, s := range probe.Streams {
 		switch s.CodecType {
 		case "video":
+			if s.Disposition.AttachedPic == 1 ||
+				s.Disposition.TimedThumbnails == 1 ||
+				s.Disposition.StillImage == 1 {
+				continue
+			}
+
 			if videoInfo == nil {
 				var baseInfo *dtypes.VideoInfo
 				if baseMediaInfo != nil {
