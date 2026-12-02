@@ -20,6 +20,10 @@ func (r *routes) registerUIRoot(handlers *downloader.DownloaderHandlers) {
 		// /robots.txt
 		g.HEAD(httppaths.RootRobotsTxtPath, handlers.AssetRobotsHandler)
 		g.GET(httppaths.RootRobotsTxtPath, handlers.AssetRobotsHandler)
+
+		// /service-worker.js
+		g.HEAD(httppaths.RootServiceWorkerPath, handlers.AssetServiceWorkerHandler)
+		g.GET(httppaths.RootServiceWorkerPath, handlers.AssetServiceWorkerHandler)
 	}
 
 	// With middleware (error, auth or anonym)
