@@ -143,10 +143,12 @@ func (m *MediaInfo) IsShort() bool {
 	}
 
 	duration := m.Duration()
+	aspectRatio := m.VideoInfo.AspectRatio()
 
 	return duration > 0 &&
 		duration <= 180*time.Second &&
-		m.VideoInfo.AspectRatio() <= 1.0
+		aspectRatio > 0 &&
+		aspectRatio <= 1.0
 }
 
 // IsAudioOnly returns true if the media is audio-only (no video).

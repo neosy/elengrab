@@ -13,6 +13,7 @@
 
 ### 🐛 Fix
 - Fixed video codec detection by ignoring embedded images in media files. [L226]
+- Fixed Shorts detection to include square videos and videos up to 3 minutes long.
 
 ---
 
