@@ -54,6 +54,7 @@ type VideoInfo struct {
 	Resolution VideoResolution `json:"resolution"`
 	Width      int             `json:"width"`
 	Height     int             `json:"height"`
+	Rotation   int             `json:"rotation"`
 }
 
 type AudioInfo struct {
@@ -119,10 +120,6 @@ func (m *MediaInfo) FormatDuration() string {
 	return humanize.DurationClock(m.DurationMs / 1000)
 }
 
-func (m *MediaInfo) IsPortrait() bool {
-	return m.VideoInfo.IsPortrait()
-}
-
 // Duration returns the duration of the media as a time.Duration.
 func (m *MediaInfo) Duration() time.Duration {
 	return time.Duration(m.DurationMs) * time.Millisecond
@@ -130,20 +127,12 @@ func (m *MediaInfo) Duration() time.Duration {
 
 // IsShort returns true if the media is a video and its duration is less than or equal to 3 minutes (180 seconds).
 func (m *MediaInfo) IsShort() bool {
-	if m == nil {
-		return false
-	}
-
-	if m.VideoInfo == nil {
-		return false
-	}
-
-	if !m.IsVideo() {
+	if m == nil || m.VideoInfo == nil || !m.IsVideo() {
 		return false
 	}
 
 	duration := m.Duration()
-	aspectRatio := m.VideoInfo.AspectRatio()
+	aspectRatio := m.VideoInfo.AspectRatioWithRotation()
 
 	return duration > 0 &&
 		duration <= 180*time.Second &&
@@ -178,6 +167,19 @@ func (v *VideoInfo) AspectRatio() float64 {
 		return 0
 	}
 	return float64(v.Width) / float64(v.Height)
+}
+
+// AspectRatioWithRotation returns the video aspect ratio adjusted for rotation.
+func (v *VideoInfo) AspectRatioWithRotation() float64 {
+	if v == nil || v.Width == 0 || v.Height == 0 {
+		return 0
+	}
+
+	if v.Rotation%180 != 0 {
+		return float64(v.Height) / float64(v.Width)
+	}
+
+	return v.AspectRatio()
 }
 
 func (vi *VideoInfo) Clone() *VideoInfo {
@@ -253,5 +255,8 @@ func (vi *VideoInfo) IsPortrait() bool {
 		return false
 	}
 
-	return vi.Width < vi.Height
+	aspectRatio := vi.AspectRatioWithRotation()
+
+	return aspectRatio > 0 &&
+		aspectRatio < 1.0
 }

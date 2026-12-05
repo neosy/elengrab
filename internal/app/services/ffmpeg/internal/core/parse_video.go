@@ -38,6 +38,13 @@ func (info *info) parseVideoFromFFprobe(stream ffprobeStream, baseInfo *dtypes.V
 
 	videoInfo.Resolution = dtypes.ParseVideoResolutionWH(uint16(videoInfo.Width), uint16(videoInfo.Height))
 
+	for _, sideData := range stream.SideDataList {
+		if sideData.Rotation != nil {
+			videoInfo.Rotation = *sideData.Rotation
+			break
+		}
+	}
+
 	bitrate, err := strconv.Atoi(stream.BitRate)
 	if err == nil && bitrate != 0 {
 		videoInfo.Bitrate = int(bitrate / 1000)
