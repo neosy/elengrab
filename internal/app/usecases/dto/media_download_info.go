@@ -178,7 +178,7 @@ func (info *MediaDownloadInfo) UserWatchDisplayPercent() float64 {
 }
 
 func (info *MediaDownloadInfo) IsShort() bool {
-	if info.MediaInfo == nil {
+	if info == nil || info.MediaInfo == nil {
 		return false
 	}
 
