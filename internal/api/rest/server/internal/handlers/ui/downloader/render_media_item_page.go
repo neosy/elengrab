@@ -280,10 +280,13 @@ func (h *DownloaderHandlers) renderMediaItemPage(
 	}
 
 	if downloadInfo.MediaInfo != nil {
-		pageData.Values.MediaIsPortrait = downloadInfo.MediaInfo.IsPortrait()
 		pageData.Values.MediaIsAudioOnly = downloadInfo.MediaInfo.IsAudioOnly()
 		pageData.Values.MediaIsShort = downloadInfo.MediaInfo.IsShort()
 		pageData.Values.MediaLoopPlayback = pageData.Values.MediaIsShort || pageData.Values.MediaIsAudioOnly
+
+		if downloadInfo.MediaInfo.IsVideo() {
+			pageData.Values.MediaIsPortrait = downloadInfo.MediaInfo.VideoInfo.IsPortrait()
+		}
 	}
 
 	// Set content type so browser renders HTML properly
