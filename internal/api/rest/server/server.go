@@ -158,10 +158,11 @@ func (s *httpServer) ListenAndServe(ctx context.Context, port string, ready chan
 		// Let handlers parse multipart bodies on demand.
 		DisablePreParseMultipartForm: true,
 
-		// Per-request overrides: only the upload route gets the long read timeout and the large
-		// body limit; every other route keeps the strict server defaults below.
+		// Per-request overrides: only upload and share target routes get the long read timeout
+		// and the large body limit; every other route keeps the strict server defaults below.
 		HeaderReceived: func(header *fasthttp.RequestHeader) fasthttp.RequestConfig {
-			if string(header.Method()) == fasthttp.MethodPost && isUploadPath(header.RequestURI()) {
+			if string(header.Method()) == fasthttp.MethodPost &&
+				(isUploadPath(header.RequestURI()) || isShareTargetPath(header.RequestURI())) {
 				return fasthttp.RequestConfig{
 					ReadTimeout:        time.Hour,
 					MaxRequestBodySize: int(s.maxUploadSize) + uploadMultipartOverhead,
@@ -250,4 +251,13 @@ func isUploadPath(uri []byte) bool {
 	}
 
 	return string(uri) == httppaths.DownloaderUploadPath
+}
+
+// isShareTargetPath reports whether the request URI points to the share target endpoint (query string ignored).
+func isShareTargetPath(uri []byte) bool {
+	if i := bytes.IndexByte(uri, '?'); i >= 0 {
+		uri = uri[:i]
+	}
+
+	return string(uri) == httppaths.DownloaderShareTargetPath
 }
