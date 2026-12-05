@@ -105,6 +105,12 @@ func (h *DownloaderHandlers) importFromSharePost(ctx *fasthttp.RequestCtx, ctxUs
 
 	reader, err := h.newMultipartReader(ctx)
 	if err != nil {
+		h.logger.Warn(
+			"Failed to create multipart reader",
+			"anonSessionID", ctxUser.AnonSessionID,
+			"login", ctxUser.Login,
+			"error", err,
+		)
 		writeError(err)
 		return
 	}
@@ -124,6 +130,12 @@ func (h *DownloaderHandlers) importFromSharePost(ctx *fasthttp.RequestCtx, ctxUs
 			break
 		}
 		if err != nil {
+			h.logger.Warn(
+				"Failed to read multipart part",
+				"anonSessionID", ctxUser.AnonSessionID,
+				"login", ctxUser.Login,
+				"error", err,
+			)
 			writeError(errorx.NewMessage("The share request is malformed.", exceptions.INVALID_REQUEST, err))
 			return
 		}
@@ -135,12 +147,24 @@ func (h *DownloaderHandlers) importFromSharePost(ctx *fasthttp.RequestCtx, ctxUs
 			}
 
 			if fileUploaded {
+				h.logger.Warn(
+					"Multiple files received in share request",
+					"anonSessionID", ctxUser.AnonSessionID,
+					"login", ctxUser.Login,
+				)
 				writeError(apierrors.ErrMultipleFilesNotSupported)
 				return
 			}
 
 			uploadedFileID, err = h.saveUploadedFile(ctx, ctxUser.UserID, part.FileName(), part)
 			if err != nil {
+				h.logger.Warn(
+					"Failed to save uploaded file",
+					"fileName", part.FileName(),
+					"anonSessionID", ctxUser.AnonSessionID,
+					"login", ctxUser.Login,
+					"error", err,
+				)
 				writeError(err)
 				return
 			}
@@ -151,6 +175,12 @@ func (h *DownloaderHandlers) importFromSharePost(ctx *fasthttp.RequestCtx, ctxUs
 		case qkeys.UrlKey.String():
 			value, err := io.ReadAll(part)
 			if err != nil {
+				h.logger.Warn(
+					"Failed to read shared URL",
+					"anonSessionID", ctxUser.AnonSessionID,
+					"login", ctxUser.Login,
+					"error", err,
+				)
 				writeError(err)
 				return
 			}
@@ -159,6 +189,12 @@ func (h *DownloaderHandlers) importFromSharePost(ctx *fasthttp.RequestCtx, ctxUs
 		case qkeys.TextKey.String():
 			value, err := io.ReadAll(part)
 			if err != nil {
+				h.logger.Warn(
+					"Failed to read shared text",
+					"anonSessionID", ctxUser.AnonSessionID,
+					"login", ctxUser.Login,
+					"error", err,
+				)
 				writeError(err)
 				return
 			}
@@ -185,12 +221,24 @@ func (h *DownloaderHandlers) importFromSharePost(ctx *fasthttp.RequestCtx, ctxUs
 	}
 
 	if url == "" {
+		h.logger.Warn(
+			"Shared URL is empty",
+			"anonSessionID", ctxUser.AnonSessionID,
+			"login", ctxUser.Login,
+		)
 		writeError(apierrors.ErrURLIsRequired)
 		return
 	}
 
 	err = h.validators.Validate.Var(url, "url")
 	if err != nil {
+		h.logger.Warn(
+			"Invalid shared URL",
+			"url", url,
+			"anonSessionID", ctxUser.AnonSessionID,
+			"login", ctxUser.Login,
+			"error", err,
+		)
 		writeError(apierrors.ErrInvalidURL.Wrap(err))
 		return
 	}
@@ -207,11 +255,23 @@ func (h *DownloaderHandlers) importFromSharePost(ctx *fasthttp.RequestCtx, ctxUs
 		},
 	)
 	if err != nil {
+		h.logger.Warn(
+			"Failed to schedule shared URL download",
+			"anonSessionID", ctxUser.AnonSessionID,
+			"login", ctxUser.Login,
+			"url", url,
+		)
 		writeError(err)
 		return
 	}
 
 	if resp == nil {
+		h.logger.Warn(
+			"Empty response when scheduling shared URL download",
+			"anonSessionID", ctxUser.AnonSessionID,
+			"login", ctxUser.Login,
+			"url", url,
+		)
 		writeError(apierrors.ErrEmptyResponse)
 		return
 	}
