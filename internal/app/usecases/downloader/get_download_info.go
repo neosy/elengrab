@@ -204,10 +204,10 @@ func (uc *downloader) resolveActualDownloadInfoByDownload(
 		}
 	}
 
-	var isPortrait bool
+	var thumbnailIsPortrait bool
 	thumbnail, _ := uc.thumbnail.FindByThumbID(ctx, download.MediaInfo.PreferredThumbnailID())
 	if thumbnail != nil {
-		isPortrait = thumbnail.IsPortrait()
+		thumbnailIsPortrait = thumbnail.IsPortrait()
 	}
 
 	viewCount, _ := uc.mediaWatch.GetViews(ctx, download.DownloadID)
@@ -246,7 +246,7 @@ func (uc *downloader) resolveActualDownloadInfoByDownload(
 		UserWatched:           watched,
 
 		HasSiteIcon:         hasSiteIcon,
-		ThumbnailIsPortrait: isPortrait,
+		ThumbnailIsPortrait: thumbnailIsPortrait,
 
 		Channel:      channel,
 		ChannelTitle: channelTitle,

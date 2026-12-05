@@ -24,11 +24,17 @@ type ffprobeStream struct {
 
 	Duration string `json:"duration"`
 
-	Disposition ffprobeStreamDisposition `json:"disposition"`
+	Disposition  ffprobeStreamDisposition    `json:"disposition"`
+	SideDataList []ffprobeStreamSideDataList `json:"side_data_list"`
 }
 
 type ffprobeStreamDisposition struct {
 	AttachedPic     int `json:"attached_pic"`
 	TimedThumbnails int `json:"timed_thumbnails"`
 	StillImage      int `json:"still_image"`
+}
+
+type ffprobeStreamSideDataList struct {
+	SideDataType string `json:"side_data_type"`
+	Rotation     *int   `json:"rotation"`
 }

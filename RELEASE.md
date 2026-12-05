@@ -11,9 +11,14 @@
 ### 🖥️ UI / Frontend
 - Added external thumbnail support for In Progress downloads in list view when available. [L224]
 
+### 🧩 Refactor
+- Added warning logs to the PWA share target handler to improve error diagnostics.
+
 ### 🐛 Fix
 - Fixed video codec detection by ignoring embedded images in media files. [L226]
 - Fixed Shorts detection to include square videos and videos up to 3 minutes long.
+- Fixed Shorts detection for videos with rotation metadata by extracting and storing video rotation.
+- Fixed request timeout and body size limits for PWA share target uploads.
 
 ---
 

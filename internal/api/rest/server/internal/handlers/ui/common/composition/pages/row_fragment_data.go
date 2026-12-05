@@ -77,7 +77,7 @@ type RowFragmentValues struct {
 
 	IsAudioOnly  bool
 	IsPortrait   bool
-	IsShorts     bool
+	IsShort      bool
 	LoopPlayback bool
 
 	DownloadURL string

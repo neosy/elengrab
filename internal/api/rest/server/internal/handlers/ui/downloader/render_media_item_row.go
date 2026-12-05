@@ -95,9 +95,10 @@ func (h *DownloaderHandlers) renderMediaItemRow(
 		fileSize   = "-"
 		format     = "-"
 		dataFormat = "-"
-
-		isPortrait bool
 	)
+
+	isPortrait := params.downloadInfo.ThumbnalIsPortrait
+
 	if mediaInfo := params.downloadInfo.MediaInfo; mediaInfo != nil {
 		if mediaInfo.FormatType == dtypes.FormatTypeAudioOnly {
 			audioNoteIcon = icons.MediaAudioNoteIcon.FileRaw()
@@ -115,12 +116,8 @@ func (h *DownloaderHandlers) renderMediaItemRow(
 		mediaDuration = mediaInfo.FormatDuration()
 
 		if mediaInfo.VideoInfo != nil {
-			isPortrait = mediaInfo.VideoInfo.Height > mediaInfo.VideoInfo.Width
-		} else {
-			isPortrait = params.downloadInfo.ThumbnalIsPortrait
+			isPortrait = mediaInfo.VideoInfo.IsPortrait()
 		}
-	} else {
-		isPortrait = params.downloadInfo.ThumbnalIsPortrait
 	}
 
 	channelPageData := pages.Channel{}
@@ -253,10 +250,10 @@ func (h *DownloaderHandlers) renderMediaItemRow(
 	}
 
 	if params.downloadInfo.MediaInfo != nil {
-		data.IsPortrait = params.downloadInfo.MediaInfo.IsPortrait()
+		data.IsPortrait = isPortrait
 		data.IsAudioOnly = params.downloadInfo.MediaInfo.IsAudioOnly()
-		data.IsShorts = params.downloadInfo.MediaInfo.IsShort()
-		data.LoopPlayback = data.IsShorts || data.IsAudioOnly
+		data.IsShort = params.downloadInfo.IsShort()
+		data.LoopPlayback = data.IsShort || data.IsAudioOnly
 	}
 
 	if cacheChanged.mediaTitle {
