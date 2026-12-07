@@ -90,6 +90,10 @@ func (uc *Executor) processDownloadResults(
 			return nil, r.Error
 		}
 
+		if r.Progress != nil {
+			r.Progress.SpeedEMABytesPerSec = r.CalcSpeedEMABytesPerSec(lastResult)
+		}
+
 		lastResult = r
 
 		state, err := uc.download.GetOrCreateState(ctx, task.DownloadID)

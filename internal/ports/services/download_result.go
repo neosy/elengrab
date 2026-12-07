@@ -4,6 +4,11 @@ import (
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
 )
 
+const (
+	speedEMAAlpha = 0.3
+	speedEMABeta  = 1 - speedEMAAlpha
+)
+
 type DownloadResult struct {
 	Error error
 
@@ -60,12 +65,19 @@ func (r *DownloadResult) ProgressPercentChanged(before *DownloadResult) bool {
 }
 
 func (r *DownloadResult) SpeedChanged(before *DownloadResult) bool {
-	if r == nil || before == nil || r == before {
+	if r == nil || r.Progress == nil || before == nil || before.Progress == nil || r.Progress == before.Progress {
 		return false
 	}
 
-	return r.Progress != nil && before.Progress != nil &&
-		r.Progress.SpeedBytesPerSec != before.Progress.SpeedBytesPerSec
+	return r.Progress.SpeedBytesPerSec != before.Progress.SpeedBytesPerSec
+}
+
+func (r *DownloadResult) SpeedEMAChanged(before *DownloadResult) bool {
+	if r == nil || r.Progress == nil || before == nil || before.Progress == nil || r.Progress == before.Progress {
+		return false
+	}
+
+	return r.Progress.SpeedEMABytesPerSec != before.Progress.SpeedEMABytesPerSec
 }
 
 func (r *DownloadResult) MetadataChanged(before *DownloadResult) bool {
@@ -96,4 +108,27 @@ func (r *DownloadResult) MetadataChanged(before *DownloadResult) bool {
 		(r.ThumbnailVideoFrame != nil && before.ThumbnailVideoFrame == nil)
 
 	return isChanged
+}
+
+func (r *DownloadResult) CalcSpeedEMABytesPerSec(beforeResult *DownloadResult) int64 {
+	if r == nil || r.Progress == nil {
+		return 0
+	}
+
+	current := r.Progress.SpeedBytesPerSec
+	before := int64(0)
+
+	if beforeResult != nil && beforeResult.Progress != nil {
+		before = beforeResult.Progress.SpeedEMABytesPerSec
+	}
+
+	if current == 0 {
+		return before
+	}
+
+	if before == 0 {
+		return current
+	}
+
+	return int64(speedEMAAlpha*float64(current) + speedEMABeta*float64(before))
 }

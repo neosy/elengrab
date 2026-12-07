@@ -15,4 +15,7 @@ type MediaDownloadProgressResponse struct {
 
 	// Speed bytes per second
 	SpeedBytesPerSec int64
+
+	// Exponential moving average speed bytes per second
+	SpeedEMABytesPerSec int64
 }
