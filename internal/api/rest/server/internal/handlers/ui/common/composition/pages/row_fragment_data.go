@@ -85,9 +85,10 @@ type RowFragmentValues struct {
 	WatchURL    string
 	DeleteURL   string
 
-	ItemID     string
-	RowID      string
-	ProgressID string
+	ItemID          string
+	RowID           string
+	ProgressID      string
+	ProgressSpeedID string
 
 	DownloaderResultItemSourceLinkIcon   template.HTML
 	DownloaderResultItemStatusIcon       template.HTML

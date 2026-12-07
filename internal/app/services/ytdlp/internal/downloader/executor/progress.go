@@ -10,6 +10,22 @@ import (
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
 )
 
+type downloadProgress struct {
+	downloaded       int64
+	total            int64
+	speedBytesPerSec int64
+	etaSeconds       *int
+}
+
+func (p *downloadProgress) downloadProgress() dtypes.DownloadProgress {
+	return dtypes.DownloadProgress{
+		DownloadedBytes:  p.downloaded,
+		TotalBytes:       p.total,
+		SpeedBytesPerSec: p.speedBytesPerSec,
+		ETASeconds:       p.etaSeconds,
+	}
+}
+
 func (e *Executor) watchProgress(
 	fileSize *int64,
 	std io.Reader,
@@ -48,39 +64,47 @@ func (e *Executor) watchProgress(
 		}
 
 		// Parse progress parts
-		downloaded, _ := strconv.ParseInt(parts[0], 10, 64)
-		total, _ := strconv.ParseInt(parts[1], 10, 64)
-		eta, _ := strconv.Atoi(parts[2])
-		speedFloat, _ := strconv.ParseFloat(parts[3], 64)
-		speed := int64(speedFloat)
+		progress := parseDownloadProgress(parts)
 
 		// Update downloaded map
-		downloadedMap[total] = downloaded
+		downloadedMap[progress.total] = progress.downloaded
+
 		// Initialize downloaded and total
-		downloaded = 0
-		total = 0
+		progress.downloaded = 0
+		progress.total = 0
 		if fileSize != nil {
-			total = *fileSize
+			progress.total = *fileSize
 		}
 
 		// Aggregate total and downloaded bytes
 		for k, v := range downloadedMap {
-			downloaded += v
+			progress.downloaded += v
 			if fileSize == nil {
-				total += k
+				progress.total += k
 			}
 		}
 
 		// Call progress update callback
-		onProgressUpdate(
-			dtypes.DownloadProgress{
-				DownloadedBytes:  downloaded,
-				TotalBytes:       total,
-				ETASeconds:       eta,
-				SpeedBytesPerSec: speed,
-			})
+		onProgressUpdate(progress.downloadProgress())
 	}
 
 	if err := scanner.Err(); err != nil {
 	}
+}
+
+func parseDownloadProgress(parts []string) downloadProgress {
+	var progress downloadProgress
+
+	progress.downloaded, _ = strconv.ParseInt(parts[0], 10, 64)
+	progress.total, _ = strconv.ParseInt(parts[1], 10, 64)
+
+	eta, err := strconv.Atoi(parts[2])
+	if err == nil {
+		progress.etaSeconds = &eta
+	}
+
+	speedFloat, _ := strconv.ParseFloat(parts[3], 64)
+	progress.speedBytesPerSec = int64(speedFloat)
+
+	return progress
 }

@@ -215,9 +215,10 @@ func (h *DownloaderHandlers) renderMediaItemRow(
 		StreamURL:   streamURL,
 		DeleteURL:   httppaths.BuildMediaItemPath(params.downloadInfo.DownloadID),
 
-		ItemID:     encodedDownloadID,
-		RowID:      "row-" + encodedDownloadID,
-		ProgressID: "progress-" + encodedDownloadID,
+		ItemID:          encodedDownloadID,
+		RowID:           "row-" + encodedDownloadID,
+		ProgressID:      "progress-" + encodedDownloadID,
+		ProgressSpeedID: "speed-" + encodedDownloadID,
 
 		IsItemHTMXOptionRepeat: isGrabResultItemHTMXOptionRepeat,
 		IsDownloadEvent:        params.isDownloadEvent,
@@ -270,6 +271,7 @@ func (h *DownloaderHandlers) renderMediaItemRow(
 
 	if params.downloadInfo.Progress != nil {
 		extraData[items.DownloadingProgressPercentKey] = int(params.downloadInfo.Progress.Percent())
+		extraData[items.DownloadingProgressSpeedKey] = humanize.SpeedBytesPerSec(params.downloadInfo.Progress.SpeedBytesPerSec)
 	}
 
 	pageData := pages.RowFragmentData{

@@ -48,6 +48,7 @@ export const DOM_IDS = {
 
     row: (id) => `row-${id}`,
     progress: (id) => `progress-${id}`,
+    progressSpeed: (id) => `speed-${id}`,
 }
 
 export const DOM_ELEMENTS = {

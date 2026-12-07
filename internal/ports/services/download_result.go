@@ -44,43 +44,56 @@ type DownloadResult struct {
 	Progress *dtypes.DownloadProgress
 }
 
-func (r *DownloadResult) ProgressChanged(last *DownloadResult) bool {
-	if r == nil || last == nil {
+func (r *DownloadResult) ProgressChanged(before *DownloadResult) bool {
+	return r.ProgressPercentChanged(before) || r.SpeedChanged(before)
+}
+
+func (r *DownloadResult) ProgressPercentChanged(before *DownloadResult) bool {
+	if r == nil || before == nil || r == before {
 		return false
 	}
 
-	return (r.Progress != nil && last.Progress == nil && r.Progress.Percent() > 0) ||
-		(r.Progress != nil && last.Progress != nil &&
-			int(r.Progress.Percent())-int(last.Progress.Percent()) > 1 &&
+	return (r.Progress != nil && before.Progress == nil && r.Progress.Percent() > 0) ||
+		(r.Progress != nil && before.Progress != nil &&
+			int(r.Progress.Percent())-int(before.Progress.Percent()) > 1 &&
 			int(r.Progress.Percent()) < 100)
 }
 
-func (r *DownloadResult) MetadataChanged(last *DownloadResult) bool {
+func (r *DownloadResult) SpeedChanged(before *DownloadResult) bool {
+	if r == nil || before == nil || r == before {
+		return false
+	}
+
+	return r.Progress != nil && before.Progress != nil &&
+		r.Progress.SpeedBytesPerSec != before.Progress.SpeedBytesPerSec
+}
+
+func (r *DownloadResult) MetadataChanged(before *DownloadResult) bool {
 	if r == nil {
 		return false
 	}
 
-	if last == nil {
+	if before == nil {
 		return true
 	}
 
 	isChanged := false
 
 	isChanged = isChanged ||
-		(r.Channel != nil && last.Channel == nil) ||
-		(r.MediaTitle != last.MediaTitle) ||
-		(r.MediaDescription != nil && last.MediaDescription == nil) ||
-		(r.MediaDescription != nil && last.MediaDescription != nil && *r.MediaDescription != *last.MediaDescription) ||
-		(r.Filesize != nil && last.Filesize == nil) ||
-		(r.Filesize != nil && last.Filesize != nil && *r.Filesize != *last.Filesize) ||
-		(r.MediaInfo != nil && last.MediaInfo == nil) ||
-		(r.MediaInfo != nil && last.MediaInfo != nil && r.MediaInfo.Format != last.MediaInfo.Format) ||
-		(r.Progress != nil && last.Progress == nil) ||
-		(r.Progress != nil && last.Progress != nil &&
-			int(r.Progress.Percent()) != int(last.Progress.Percent()) &&
+		(r.Channel != nil && before.Channel == nil) ||
+		(r.MediaTitle != before.MediaTitle) ||
+		(r.MediaDescription != nil && before.MediaDescription == nil) ||
+		(r.MediaDescription != nil && before.MediaDescription != nil && *r.MediaDescription != *before.MediaDescription) ||
+		(r.Filesize != nil && before.Filesize == nil) ||
+		(r.Filesize != nil && before.Filesize != nil && *r.Filesize != *before.Filesize) ||
+		(r.MediaInfo != nil && before.MediaInfo == nil) ||
+		(r.MediaInfo != nil && before.MediaInfo != nil && r.MediaInfo.Format != before.MediaInfo.Format) ||
+		(r.Progress != nil && before.Progress == nil) ||
+		(r.Progress != nil && before.Progress != nil &&
+			int(r.Progress.Percent()) != int(before.Progress.Percent()) &&
 			int(r.Progress.Percent()) >= 100) ||
-		(r.Thumbnail != nil && last.Thumbnail == nil) ||
-		(r.ThumbnailVideoFrame != nil && last.ThumbnailVideoFrame == nil)
+		(r.Thumbnail != nil && before.Thumbnail == nil) ||
+		(r.ThumbnailVideoFrame != nil && before.ThumbnailVideoFrame == nil)
 
 	return isChanged
 }

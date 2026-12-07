@@ -7,6 +7,7 @@
   - Extended Web Share Target API to accept media files.
   - Added POST-based share request handling while preserving GET compatibility.
 - Added thumbnail extraction from audio files. [L227]
+- Added estimated download speed to the In Progress tab. #25
 
 ### 🖥️ UI / Frontend
 - Added external thumbnail support for In Progress downloads in list view when available. [L224]

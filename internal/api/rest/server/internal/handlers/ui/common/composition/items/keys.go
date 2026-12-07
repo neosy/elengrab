@@ -2,6 +2,7 @@ package items
 
 const (
 	DownloadingProgressPercentKey = "ProgressPercent"
+	DownloadingProgressSpeedKey   = "ProgressSpeed"
 	PathStreamKey                 = "PathStream"
 
 	UserLoginKey = "UserLogin"

@@ -1,22 +1,30 @@
 {{- define "media-result-status" }}
                         {{- if .Values.ShowDownloadLink }}
                         <div class="media-result__status">
-                            <a class="media-result__download-link" 
-                            href="{{ .Values.DownloadURL }}" 
-                            title="Download media file" download>
-                            {{ .Values.DownloaderResultItemStatusIcon }}
-                            </a>
+                            <div class="media-result__status-content">
+                                <a class="media-result__download-link" 
+                                href="{{ .Values.DownloadURL }}" 
+                                title="Download media file" download>
+                                {{ .Values.DownloaderResultItemStatusIcon }}
+                                </a>
+                            </div>
                         </div>
                         {{- else }}
                         <div class="media-result__status" title="{{ .Values.ResultRowStatusTitle }}">
-                            {{- if .Values.IsItemSpiner }}
-                            <div class="media-result__status-spinner__wrapper">
-                                <div class="media-result__status-spinner {{ .Values.WorkingStatus }}"></div>
-                                {{- if eq .Values.WorkingStatus "downloading" }}
-                                    {{- template "media-result-progress" . }}
-                                {{- end }}
-                            </div>
-                            {{- else }}
+                            <div class="media-result__status-content">
+                                {{- if .Values.IsItemSpiner }}
+                                <div class="media-result__status-spinner__wrapper">
+                                    <div class="media-result__status-spinner-container">
+                                        <div class="media-result__status-spinner {{ .Values.WorkingStatus }}"></div>
+                                        {{- if eq .Values.WorkingStatus "downloading" }}
+                                        <span class="result__progress-percent" id="{{ .Values.ProgressID }}">{{ .Extra.ProgressPercent }}</span>
+                                        {{- end }}
+                                    </div>
+                                    {{- if eq .Values.WorkingStatus "downloading" }}
+                                    <span class="result__progress-speed" id="{{ .Values.ProgressSpeedID }}"></span>
+                                    {{- end }}
+                                </div>
+                                {{- else }}
                                 {{- if .Values.ShowRepeatButton }}
                                 <button class="media-result__status-button"
                                     hx-post="{{ .Values.DownloadRepeatPath }}"
@@ -26,11 +34,8 @@
                                 {{- else }}
                                 {{ .Values.DownloaderResultItemStatusIcon }}
                                 {{- end }}
-                            {{- end }}
+                                {{- end }}
+                            </div>
                         </div>
                         {{- end }}
-{{- end }}
-
-{{- define "media-result-progress" }}
-<span class="result__progress-percent" id="{{ .Values.ProgressID }}">{{ .Extra.ProgressPercent }}</span>
 {{- end }}

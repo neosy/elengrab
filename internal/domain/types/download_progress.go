@@ -11,7 +11,7 @@ type DownloadProgress struct {
 	TotalBytes int64
 
 	// ETA Seconds remaining
-	ETASeconds int
+	ETASeconds *int
 
 	// Speed bytes per second
 	SpeedBytesPerSec int64
