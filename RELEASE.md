@@ -1,5 +1,12 @@
 # Releases
 
+## v0.29.3 — 2026-12-07
+
+### 🐛 Fix
+- Fixed CSS loading on HTTP error pages due to an incorrect stylesheet filename. [L228]
+
+---
+
 ## v0.29.2 — 2026-12-03
 
 ### 🐛 Fix

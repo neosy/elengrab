@@ -9,7 +9,7 @@ import (
 )
 
 var (
-	ErrorCssFileName cssFileName = "page-error.css"
+	ErrorCssFileName cssFileName = "error-page.css"
 
 	pagesListCssPaths = cssFileNames{
 		"font-inter.css",
