@@ -6,5 +6,13 @@ import (
 
 type MediaDownloadProgressResponse struct {
 	DownloadID uuid.UUID
-	Percent    int
+
+	// Progress percentage
+	Percent int
+
+	// ETA Seconds remaining
+	ETASeconds *int
+
+	// Speed bytes per second
+	SpeedBytesPerSec int64
 }

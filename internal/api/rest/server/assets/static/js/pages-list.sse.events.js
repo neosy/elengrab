@@ -1,5 +1,6 @@
 import { CLASS_NAMES, CLASS_SELECTORS, CSS_VARIABLE_NAMES, DOM_IDS, VIEW_MODES, CONTENT_TYPES } from "./pages-list.dom.js";
 import { CLASS_PREFIXES, EVENT_NAMES } from './constants.js';
+import { speedBytesPerSec } from "./common.js";
 
 function shouldAddRow(data) {
     const currentContentType = CONTENT_TYPES.getCurrent();
@@ -357,21 +358,32 @@ export function handleRowDelete(event) {
 export function handleRowPatchField(event) {
     try {
         const data = JSON.parse(event.data);
-        if (!data.field || !data.itemId || !data.value) return
+        if (!data.field || !data.itemId || !data.percent) return
 
         switch (data.field) {
-            case "progress": handleRowPatchProgress(data.itemId, data.value);
+            case "progress": handleRowPatchProgress(
+                data.itemId, 
+                {
+                    percent: data.percent,
+                    speed: data.speedBytesPerSecond ?? 0,
+                },
+            );
         }
     } catch (err) {
         console.error(`SSE ${event.type} handler error:`, err);
     }
 }
 
-function handleRowPatchProgress(itemId, value) {
-    if (!itemId || !value) return
+function handleRowPatchProgress(itemId, progress) {
+    if (!itemId || !progress.percent) return;
 
-    const el = document.getElementById(DOM_IDS.progress(itemId));
-    if (!el) return;
+    const progressEl = document.getElementById(DOM_IDS.progress(itemId));
+    if (progressEl) {
+        progressEl.textContent = progress.percent;    
+    }
 
-    el.textContent = value
+    const speedEl = document.getElementById(DOM_IDS.progressSpeed(itemId));
+    if (speedEl) {
+        speedEl.textContent = speedBytesPerSec(progress.speed);
+    }
 }

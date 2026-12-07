@@ -221,13 +221,17 @@ func (h *SSEHandler) handleProgressUpdate(w *bufio.Writer, event dsse.BroadcastE
 	}
 
 	data := struct {
-		Field      string `json:"field"`
-		DownloadID string `json:"itemId"`
-		Value      any    `json:"value"`
+		Field            string `json:"field"`
+		DownloadID       string `json:"itemId"`
+		Percent          any    `json:"percent"`
+		ETASeconds       *int   `json:"etaSeconds,omitempty"`
+		SpeedBytesPerSec int    `json:"speedBytesPerSecond"`
 	}{
-		Field:      "progress",
-		DownloadID: idcodec.EncodeUUIDBase64URL(progress.DownloadID),
-		Value:      progress.Percent,
+		Field:            "progress",
+		DownloadID:       idcodec.EncodeUUIDBase64URL(progress.DownloadID),
+		Percent:          progress.Percent,
+		ETASeconds:       progress.ETASeconds,
+		SpeedBytesPerSec: int(progress.SpeedBytesPerSec),
 	}
 
 	jsonData, err := json.Marshal(data)
