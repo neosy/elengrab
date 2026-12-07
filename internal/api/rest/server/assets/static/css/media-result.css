@@ -81,7 +81,7 @@
     --media-result-size-justify-content: right;
     --media-result-size-value-padding: 2px 0px;
     --media-result-format-width: auto;
-    --media-result-status-width: auto;
+    --media-result-status-content-width: auto;
 }
 
 body:is(.grid-view) .media-result {
@@ -136,7 +136,7 @@ body:is(.grid-view) .media-result {
         --media-result-size-width: calc(80px + var(--media-result-separator-width));
         --media-result-size-value-padding: 2px 6px;
         --media-result-format-width: calc(55px + var(--media-result-separator-width));
-        --media-result-status-width: calc(25px + var(--media-result-separator-width));
+        --media-result-status-content-width: 25px;
     }
 
     body:is(.grid-view) .media-result .thumbnail--portrait * {
@@ -1284,14 +1284,33 @@ body:is(.grid-view) .media-result {
 
 .media-result__status {
     display: inline-flex;
-    width: var(--media-result-status-width);
+    width: auto;
     height: 25px;
     min-height: 25px;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
+    overflow: visible;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+body:is(.list-view):has(.content-type-tab--in-progress.active) .media-result__status-content {
+    --media-result-status-content-width: 30px;
+}
+
+.media-result__status-content:has(.result__progress-speed) .media-result__status-content {
+    --media-result-status-content-padding-top: 10px;
+}
+
+.media-result__status-content {
+    display: inline-flex;
+
+    width: var(--media-result-status-content-width);
+
+    padding-top: var(--media-result-status-content-padding-top, 0);
+
+    justify-content: center;
+    align-items: center;
 }
 
 .fade-text {
@@ -1309,8 +1328,19 @@ body:is(.grid-view) .media-result {
 
 .media-result__status-spinner__wrapper {
     display: inline-flex;
+    flex-direction: column;
+
+    width: var(--media-result-status-content-width, auto);
+
     justify-content: center;
     align-items: center;
+}
+
+.media-result__status-spinner-container {
+    display: inline-flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
 }
 
 .media-result__status-spinner {
@@ -1367,6 +1397,14 @@ body:is(.grid-view) .media-result {
     color: var(--spinner-dl-downloading);
     font-weight: 600;
     pointer-events: none;
+}
+
+.result__progress-speed {
+    margin-top: 4px;
+    color: var(--text-secondary);
+    font-size: 0.65rem;
+    line-height: 1;
+    white-space: nowrap;
 }
 
 .media-result__download-link {

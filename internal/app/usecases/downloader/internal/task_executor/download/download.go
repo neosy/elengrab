@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"sync"
+	"time"
 
 	"uuid"
 
@@ -54,6 +55,7 @@ func (uc *Executor) processDownloadResults(
 ) (*types.ProcessedDownload, error) {
 	var (
 		lastResult, resultBeforeBroadcast, resultProgressBeforeBroadcast *pservices.DownloadResult
+		lastProgressBroadcast                                            time.Time
 
 		lastChannelSource *dtypes.ChannelSource
 
@@ -173,11 +175,16 @@ func (uc *Executor) processDownloadResults(
 		}
 
 		if lastResult.MetadataChanged(resultBeforeBroadcast) {
-			uc.broadcaster.MediaUpdated(ctx, task.DownloadID)
 			resultBeforeBroadcast = lastResult
-		} else if lastResult.ProgressChanged(resultProgressBeforeBroadcast) {
-			uc.broadcaster.DownloadProgressUpdated(ctx, task.DownloadID)
 			resultProgressBeforeBroadcast = lastResult
+
+			uc.broadcaster.MediaUpdated(ctx, task.DownloadID)
+		}
+
+		if lastResult.ProgressChanged(resultProgressBeforeBroadcast) && time.Since(lastProgressBroadcast) >= time.Second {
+			lastProgressBroadcast = time.Now()
+			resultProgressBeforeBroadcast = lastResult
+			uc.broadcaster.DownloadProgressUpdated(ctx, task.DownloadID)
 		}
 	}
 

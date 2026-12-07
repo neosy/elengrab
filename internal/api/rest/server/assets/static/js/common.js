@@ -66,3 +66,28 @@ export function initHTMX() {
 export function sleep(duration) {
     return new Promise(resolve => setTimeout(resolve, duration));
 }
+
+/**
+ * Formats a speed in bytes per second using the appropriate unit.
+ * @param {number} bytes
+ * @returns {string}
+ */
+export function speedBytesPerSec(bytes) {
+    const KB = 1024;
+    const MB = KB * 1024;
+    const GB = MB * 1024;
+    const TB = GB * 1024;
+
+    switch (true) {
+        case bytes >= TB:
+            return `${(bytes / TB).toFixed(2)} TB/s`;
+        case bytes >= GB:
+            return `${(bytes / GB).toFixed(2)} GB/s`;
+        case bytes >= MB:
+            return `${(bytes / MB).toFixed(2)} MB/s`;
+        case bytes >= KB:
+            return `${(bytes / KB).toFixed(2)} KB/s`;
+        default:
+            return `${bytes} B/s`;
+    }
+}
