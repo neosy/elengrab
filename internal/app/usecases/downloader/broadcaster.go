@@ -305,10 +305,11 @@ func (uc *downloader) broadcastDownloadProgressUpdated(
 	}
 
 	resp := dto.MediaDownloadProgressResponse{
-		DownloadID:       downloadID,
-		Percent:          percent,
-		ETASeconds:       downloadInfo.Progress.ETASeconds,
-		SpeedBytesPerSec: downloadInfo.Progress.SpeedBytesPerSec,
+		DownloadID:          downloadID,
+		Percent:             percent,
+		ETASeconds:          downloadInfo.Progress.ETASeconds,
+		SpeedBytesPerSec:    downloadInfo.Progress.SpeedBytesPerSec,
+		SpeedEMABytesPerSec: downloadInfo.Progress.SpeedEMABytesPerSec,
 	}
 
 	if downloadInfo.UserID == uuid.Nil() {

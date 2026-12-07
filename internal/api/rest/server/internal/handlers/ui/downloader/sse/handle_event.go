@@ -231,7 +231,7 @@ func (h *SSEHandler) handleProgressUpdate(w *bufio.Writer, event dsse.BroadcastE
 		DownloadID:       idcodec.EncodeUUIDBase64URL(progress.DownloadID),
 		Percent:          progress.Percent,
 		ETASeconds:       progress.ETASeconds,
-		SpeedBytesPerSec: int(progress.SpeedBytesPerSec),
+		SpeedBytesPerSec: int(progress.SpeedEMABytesPerSec),
 	}
 
 	jsonData, err := json.Marshal(data)
