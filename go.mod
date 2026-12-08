@@ -1,6 +1,6 @@
 module github.com/neosy/elengrab
 
-go 1.27.3
+go 1.27.4
 
 require (
 	github.com/Masterminds/squirrel v1.5.4
