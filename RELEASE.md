@@ -5,6 +5,9 @@
 ### 🐛 Fix
 - Fixed CSS loading on HTTP error pages due to an incorrect stylesheet filename. [L228]
 
+### 📦 Build
+- Updated Go to 1.27.4.
+
 ---
 
 ## v0.29.2 — 2026-12-03
