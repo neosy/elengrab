@@ -12,6 +12,9 @@
 ### 🖥️ UI / Frontend
 - Added external thumbnail support for In Progress downloads in list view when available. [L224]
 
+### 🔄 Changed
+- Changed duplicate removal to preserve the first registered file and remove subsequent duplicates. [L229]
+
 ### 🧩 Refactor
 - Added warning logs to the PWA share target handler to improve error diagnostics.
 

@@ -100,6 +100,9 @@ func (uc *MediaDownload) GetByPartialHash(ctx context.Context, criteria ddownloa
 	if criteria.UserID != nil {
 		downloadRep = downloadRep.WithUser(*criteria.UserID)
 	}
+
+	downloadRep = downloadRep.WithOrderBy(dtypes.QuerySortBy(dtypes.QueryFilterNameCreatedAt.String(), dtypes.QueryOrderAsc))
+
 	download, err := downloadRep.GetByPartialHash(ctx, criteria.Hash)
 	if err != nil {
 		uc.logger.Warn("Failed to get downloads", "error", err)
