@@ -3,6 +3,7 @@ package pages
 import (
 	"html/template"
 
+	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages/types"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/paths"
 )
 
@@ -20,6 +21,8 @@ type (
 		SearchFiltersJSON    string
 		SearchParametersJSON string
 		SearchParameters     template.HTML
+
+		Actions []types.ActionItem
 
 		ResultNoRows   bool
 		ResultRowsHTML template.HTML

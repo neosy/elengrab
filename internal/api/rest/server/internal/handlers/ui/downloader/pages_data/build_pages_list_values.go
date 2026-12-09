@@ -5,7 +5,8 @@ import (
 
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/icons"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages"
-	qkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/query_keys.go"
+	ptypes "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages/types"
+	qkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/query_keys"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/types"
 	"github.com/neosy/elengrab/internal/app/usecases/downloader"
 	udto "github.com/neosy/elengrab/internal/app/usecases/dto"
@@ -17,7 +18,7 @@ func BuildPagesListValues(
 	authCtx dauth.AuthContext,
 	query udto.MediaDownloadQuery,
 	queryFilters *types.QueryFilters,
-	contentTypeTabs []pages.ContentTypeTab,
+	contentTypeTabs []ptypes.ContentTypeTab,
 	downloader downloader.DownloaderAPI,
 ) pages.PagesListValues {
 	var (
@@ -57,7 +58,7 @@ func BuildPagesListValues(
 		HasWriteOperationAccess: downloader.HasWriteAccess(authCtx),
 
 		ActiveContentType: query.ContentType.String(),
-		ContentTypeTabs: contentTypeTabs,
+		ContentTypeTabs:   contentTypeTabs,
 
 		ActiveViewMode: query.ViewMode.String(),
 		ViewModeTabs:   pages.BuildViewModeTabs(query.ViewMode),

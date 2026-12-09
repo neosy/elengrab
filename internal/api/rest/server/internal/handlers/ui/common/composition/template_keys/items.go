@@ -1,4 +1,4 @@
-package items
+package tkeys
 
 const (
 	DownloadingProgressPercentKey = "ProgressPercent"

@@ -128,6 +128,9 @@ type DownloaderAPI interface {
 		downloadID uuid.UUID,
 	) error
 
+	ClearUserDownloadQueue(ctx context.Context, authCtx dauth.AuthContext, userID uuid.UUID) error
+	ClearAllDownloadQueues(ctx context.Context, authCtx dauth.AuthContext) error
+
 	GetDownloadImage(
 		ctx context.Context,
 		userCtx dauth.AuthContext,

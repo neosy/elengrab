@@ -13,6 +13,8 @@ export const CLASS_NAMES = {
     viewModeTabs: "view-mode-tabs",
     viewModeTab: "view-mode-tab",
 
+    mediaResultActionButton: "media-result__action-button",
+
     mediaResultRowThumbnail: "media-result__row-thumbnail",
     mediaResultThumbnailPlayButton: "media-result__thumbnail-play-button",
     mediaResultRowThumbnailImageWrapper: "media-result__thumbnail-image__wrapper",

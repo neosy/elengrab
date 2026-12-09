@@ -5,6 +5,9 @@ CREATE TABLE IF NOT EXISTS download_tasks (
     -- ID of the file to download
     download_id TEXT NOT NULL,
     
+    -- Associated user identifier (UUID)
+    user_id TEXT NULL,
+
     -- Task status: pending, working, done, failed
     task_status TEXT NOT NULL DEFAULT 'new',
 

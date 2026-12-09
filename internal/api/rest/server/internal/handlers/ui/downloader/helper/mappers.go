@@ -1,7 +1,7 @@
 package helper
 
 import (
-	qkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/query_keys.go"
+	qkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/query_keys"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/types"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
 )
@@ -22,6 +22,8 @@ func mapSearchQueryToSearchValues(queryItems *types.QueryFilters) (types.SearchV
 			fallthrough
 		case qkeys.SearchQueryKey:
 			searchValues.QueryText = item.Value
+		case qkeys.PagePathKey:
+			searchValues.PagePath = item.Value
 		case qkeys.UserIDKey:
 			filters.Add(item.Key, item.Value)
 		case qkeys.UserNameKey:

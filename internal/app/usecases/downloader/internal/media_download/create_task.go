@@ -19,6 +19,7 @@ func (uc *MediaDownload) CreateDownloadTask(
 
 	task := &ddownload.DownloadTask{
 		DownloadID:   download.DownloadID,
+		UserID:       download.UserID,
 		MediaUrl:     *download.MediaURL,
 		ThumbnailURL: thumbnailURL,
 		Options:      dlOptions,

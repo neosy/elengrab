@@ -28,6 +28,7 @@ var tmplPaths = [][]string{
 	{"templates", "components", "media-lists", "*.html"},
 	{"templates", "components", "media-lists", "rows", "*.html"},
 	{"templates", "components", "media-lists", "items", "*.html"},
+	{"templates", "components", "media-lists", "pages", "*.html"},
 
 	{"templates", "components", "detail-pages", "watch", "*.html"},
 	{"templates", "components", "detail-pages", "edit-media", "*.html"},

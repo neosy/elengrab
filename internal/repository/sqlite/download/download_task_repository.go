@@ -26,6 +26,9 @@ type DownloadTaskRepository struct {
 	mappers *mappers.Mappers
 	dbEntry persistence.DBEntry
 
+	// query options and filters
+	queryOptions downloadTaskQueryOptions
+
 	// options
 	retryOptions dbexec.RetryOptions
 }
@@ -182,6 +185,99 @@ func (r *DownloadTaskRepository) FindByTaskID(ctx context.Context, taskID uuid.U
 func (r *DownloadTaskRepository) FindByDownloadID(ctx context.Context, downloadID uuid.UUID) (*ddownload.DownloadTask, error) {
 	var eTask edownload.DownloadTask
 	return r.findBy(ctx, eTask.FieldName(&eTask.DownloadID), downloadID.String())
+}
+
+func (r *DownloadTaskRepository) statusesToStrings(statuses []dtypes.MediaTaskStatus) []string {
+	var statuseStrings = make([]string, 0, len(statuses))
+	for _, status := range statuses {
+		statuseStrings = append(statuseStrings, status.String())
+	}
+	return statuseStrings
+}
+
+func (r *DownloadTaskRepository) iterateAll(
+	ctx context.Context,
+	fn func(*ddownload.DownloadTask) error,
+) error {
+	var eTask edownload.DownloadTask
+
+	var sqlWhere = squirrel.And{}
+	if len(r.queryOptions.statuses) > 0 {
+		statusStrings := r.statusesToStrings(r.queryOptions.statuses)
+		sqlWhere = append(sqlWhere, squirrel.Eq{
+			eTask.FieldName(&eTask.Status): statusStrings,
+		})
+	}
+
+	for name, filter := range r.queryOptions.Filters {
+		switch name {
+		case "":
+			continue
+		case eTask.FieldName(&eTask.UserID):
+			userID, ok := filter.Condition().Value().(uuid.UUID)
+			if !ok {
+				return fmt.Errorf("expected uuid.UUID, got %T", filter.Condition().Value())
+			}
+			sqlWhere = append(sqlWhere, squirrel.Eq{eTask.FieldName(&eTask.UserID): userID.String()})
+		default:
+			sqlWhere = append(sqlWhere, filter.PrepareForSql().SqlCondition())
+		}
+	}
+
+	orderBys := r.queryOptions.OrderBys
+	if len(orderBys) == 0 {
+		orderBys = dbutils.SortBy(eTask.FieldName(&eTask.CreatedAt), dbutils.OrderDescending).List()
+	}
+
+	qb := squirrel.Select(eTask.QueryFields()...).
+		From(eTask.TableName()).
+		Where(sqlWhere).
+		OrderBy(orderBys.Query()).
+		PlaceholderFormat(squirrel.Dollar)
+
+	if r.queryOptions.Limit != nil && *r.queryOptions.Limit > 0 {
+		qb = qb.Limit(*r.queryOptions.Limit)
+	}
+
+	sqlQuery, args, err := qb.ToSql()
+	if err != nil {
+		return fmt.Errorf("error generating SQL: %v", err)
+	}
+
+	// Execute the query
+	db := dbexec.Resolve(ctx, r.dbEntry)
+	rows, err := db.QueryContext(ctx, sqlQuery, args...)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+
+	if rows != nil {
+		var eTask edownload.DownloadTask
+
+		for rows.Next() {
+			err := rows.Scan(eTask.FieldPointers()...)
+			if err != nil {
+				return err
+			}
+
+			task, err := r.mappers.MapDownloadTaskEntityToDomain(&eTask)
+			if err != nil {
+				return err
+			}
+
+			err = fn(task)
+			if err != nil {
+				return err
+			}
+		}
+	}
+
+	return nil
+}
+
+func (r *DownloadTaskRepository) IterateAll(ctx context.Context, fn func(*ddownload.DownloadTask) error) error {
+	return r.iterateAll(ctx, fn)
 }
 
 func (r *DownloadTaskRepository) deleteBy(ctx context.Context, filterFieldName string, filterValue any) error {

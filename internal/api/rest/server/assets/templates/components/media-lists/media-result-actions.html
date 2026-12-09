@@ -1,0 +1,9 @@
+{{- define "media-result-actions" }}
+    {{- if .Values.Actions }}
+            <div class="media-result__actions">
+                {{ range .Values.Actions }}
+                    <button class="media-result__action-button" type="button" data-action="{{ .Action }}" aria-label="{{ .Label }}">{{ .Label }}</button>
+                {{ end }}
+            </div>
+    {{- end }}
+{{- end }}

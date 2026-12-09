@@ -7,6 +7,10 @@ body:has(.content-type-tab--in-progress.active) {
     --main-header-border-bottom: none;
 }
 
+.media-result__actions {
+    margin-top: 12px;
+}
+
 .content-type-tab--in-progress {
     opacity: 0;
     visibility: hidden;

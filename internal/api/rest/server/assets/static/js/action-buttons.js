@@ -266,3 +266,25 @@ export function initCopyUrlButtons(onCopied, onError) {
         }
     });
 }
+
+/**
+ * Initializes delegated click handlers for action buttons.
+ *
+ * @param {string} selector - CSS selector for action buttons.
+ * @param {Object<string, Function>} actions - Action handlers keyed by action name.
+ */
+export function initActionButtons(selector, actions) {
+    document.addEventListener('click', event => {
+        const button = event.target.closest(selector);
+
+        if (!button) {
+            return;
+        }
+
+        const action = actions[button.dataset.action];
+
+        if (typeof action === 'function') {
+            action(button);
+        }
+    });
+}
