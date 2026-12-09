@@ -17,6 +17,9 @@ type DownloadTask struct {
 	// Unique file identifier (UUID)
 	DownloadID uuid.UUID
 
+	// Associated user identifier (UUID)
+	UserID *uuid.UUID
+
 	// Status
 	Status dtypes.MediaTaskStatus
 
@@ -46,6 +49,7 @@ func (task *DownloadTask) Clone() *DownloadTask {
 
 	copy := *task
 
+	copy.UserID = uptr.Clone(task.UserID)
 	copy.Options = task.Options.Clone()
 	copy.WorkerID = uptr.Clone(task.WorkerID)
 	copy.JobID = uptr.Clone(task.JobID)

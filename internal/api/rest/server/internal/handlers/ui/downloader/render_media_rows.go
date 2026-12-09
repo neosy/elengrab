@@ -4,10 +4,11 @@ import (
 	"bytes"
 	"html/template"
 
-	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/components"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages"
+	ptypes "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages/types"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/paths"
-	qkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/query_keys.go"
+	tkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/template_keys"
+	qkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/query_keys"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/types"
 	udto "github.com/neosy/elengrab/internal/app/usecases/dto"
 	dauth "github.com/neosy/elengrab/internal/domain/auth"
@@ -17,9 +18,10 @@ import (
 
 func (h *DownloaderHandlers) renderDownloadRows(
 	ctx *fasthttp.RequestCtx,
-	buf *bytes.Buffer,
 	authCtx dauth.AuthContext,
 	query udto.MediaDownloadQuery,
+	actions []ptypes.ActionItem,
+	output *bytes.Buffer,
 ) error {
 	var rowsBuf bytes.Buffer
 	err := h.renderDownloadItemList(ctx, &rowsBuf, authCtx, query)
@@ -48,12 +50,14 @@ func (h *DownloaderHandlers) renderDownloadRows(
 			SearchParametersJSON: string(searchParam.BuildJSON()),
 			SearchParameters:     template.HTML(searchParam.EncodeShortQueryValue()),
 
+			Actions: actions,
+
 			ResultNoRows:   rowsBuf.Len() == 0,
 			ResultRowsHTML: template.HTML(rowsBuf.String()),
 		},
 	}
 
-	if err := h.templates.Base.ExecuteTemplate(buf, components.ResultRowsKey, pageData); err != nil {
+	if err := h.templates.Base.ExecuteTemplate(output, tkeys.ResultRowsKey, pageData); err != nil {
 		return err
 	}
 

@@ -6,7 +6,7 @@ import (
 	"maps"
 	"slices"
 
-	qkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/query_keys.go"
+	qkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/query_keys"
 )
 
 type QueryFilter struct {

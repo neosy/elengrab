@@ -4,10 +4,13 @@ import (
 	"bytes"
 	"encoding/json"
 
+	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages/actions"
+	ptypes "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages/types"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/policy"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/dto"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/helper"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/types"
+	httppaths "github.com/neosy/elengrab/internal/api/rest/server/internal/paths"
 	"github.com/neosy/elengrab/internal/pkg/errorx"
 	"github.com/neosy/elengrab/internal/pkg/errorx/exceptionx"
 	"github.com/neosy/elengrab/internal/pkg/fasthttpx"
@@ -64,8 +67,15 @@ func (h *DownloaderHandlers) SearchHandler(ctx *fasthttp.RequestCtx) {
 		return
 	}
 
+	var rowsActions []ptypes.ActionItem
+
+	if httppaths.IsUserPagePath(searchValues.PagePath) {
+		isCurrentUserPage := authCtx.UserID == searchValues.UserID()
+		rowsActions = actions.BuildUserDownloadsPageActions(authCtx, query.ContentType, isCurrentUserPage)
+	}
+
 	var bodyBuffer bytes.Buffer
-	err = h.renderDownloadRows(ctx, &bodyBuffer, authCtx, query)
+	err = h.renderDownloadRows(ctx, authCtx, query, rowsActions, &bodyBuffer)
 	if err != nil {
 		fasthttpx.WriteErrorx(ctx, err)
 		return

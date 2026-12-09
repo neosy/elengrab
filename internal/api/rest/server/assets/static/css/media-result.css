@@ -381,20 +381,56 @@ img[data-src] {
 
 .media-result__rows-wrapper {
     display: flex;
+
     width: 100%;
+
     margin: 0 auto;
     padding: 0;
+
     box-sizing: border-box;
     justify-content: center;
 }
 
 .media-result__rows {
     display: flex;
+    flex-direction: column;
+
     width: 100%;
+
     margin: 0 auto;
     padding: 0;
+
     box-sizing: border-box;
     justify-content: center;
+}
+
+.media-result__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.media-result__action-button {
+    min-height: 36px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 18px;
+    background-color: var(--action-button-bg);
+    color: var(--action-button-color);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.media-result__action-button:hover {
+    background-color: var(--action-button-hover-bg);
+}
+
+.media-result__action-button:active {
+    background-color: var(--action-button-active-bg);
 }
 
 .media-result__items {

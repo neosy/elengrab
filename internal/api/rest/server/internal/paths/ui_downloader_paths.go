@@ -16,18 +16,19 @@ const (
 	DownloaderGroup = "/downloader"
 
 	// Paths Downloader
-	AccountMenuPath  = "/account-menu"
-	SettingsMenuPath = "/settings-menu"
-	GrabPath         = "/grab"
-	GrabListPath     = "/grab-list"
-	ExtractPath      = "/extract"
-	ShareTargetPath  = "/share-target"
-	DownloadFilePath = "/download"
-	SearchPath       = "/search"
-	EventsPath       = "/events"
-	MediaItemsPath   = "/items"
-	ChannelsPath     = "/channels"
-	UploadPath       = "/upload"
+	AccountMenuPath     = "/account-menu"
+	SettingsMenuPath    = "/settings-menu"
+	GrabPath            = "/grab"
+	GrabListPath        = "/grab-list"
+	ExtractPath         = "/extract"
+	ShareTargetPath     = "/share-target"
+	DownloadFilePath    = "/download"
+	SearchPath          = "/search"
+	EventsPath          = "/events"
+	MediaItemsPath      = "/items"
+	ChannelsPath        = "/channels"
+	UploadPath          = "/upload"
+	ClearQueuePath      = "/clear-queue"
 
 	// Paths items Downloader
 	MediaItemPath                = MediaItemsPath + "/{itemId}"
@@ -53,20 +54,21 @@ const (
 	UserDownloadsPath = UserLoginPath + "/downloads"
 
 	// Downloader Paths
-	DownloaderAccountMenuPath  = DownloaderGroup + AccountMenuPath
-	DownloaderSettingsMenuPath = DownloaderGroup + SettingsMenuPath
-	DownloaderGrabPath         = DownloaderGroup + GrabPath
-	DownloaderGrabListPath     = DownloaderGroup + GrabListPath
-	DownloaderExtractPath      = DownloaderGroup + ExtractPath
-	DownloaderShareTargetPath  = DownloaderGroup + ShareTargetPath
-	DownloaderItemsPath        = DownloaderGroup + MediaItemsPath
-	DownloaderDownloadFilePath = DownloaderGroup + DownloadFilePath
-	DownloaderSearchPath       = DownloaderGroup + SearchPath
-	DownloaderEventsPath       = DownloaderGroup + EventsPath
-	DownloaderChannelsPath     = DownloaderGroup + ChannelsPath
-	DownloaderUsersPath        = DownloaderGroup + ChannelPath
-	DownloaderUploadPath       = DownloaderGroup + UploadPath
-	DownloaderUploadFilePath   = DownloaderGroup + UploadFilePath
+	DownloaderAccountMenuPath     = DownloaderGroup + AccountMenuPath
+	DownloaderSettingsMenuPath    = DownloaderGroup + SettingsMenuPath
+	DownloaderGrabPath            = DownloaderGroup + GrabPath
+	DownloaderGrabListPath        = DownloaderGroup + GrabListPath
+	DownloaderExtractPath         = DownloaderGroup + ExtractPath
+	DownloaderShareTargetPath     = DownloaderGroup + ShareTargetPath
+	DownloaderItemsPath           = DownloaderGroup + MediaItemsPath
+	DownloaderDownloadFilePath    = DownloaderGroup + DownloadFilePath
+	DownloaderSearchPath          = DownloaderGroup + SearchPath
+	DownloaderEventsPath          = DownloaderGroup + EventsPath
+	DownloaderChannelsPath        = DownloaderGroup + ChannelsPath
+	DownloaderUsersPath           = DownloaderGroup + ChannelPath
+	DownloaderUploadPath          = DownloaderGroup + UploadPath
+	DownloaderUploadFilePath      = DownloaderGroup + UploadFilePath
+	DownloaderClearQueuePath      = DownloaderGroup + ClearQueuePath
 )
 
 func buildMediaItemPath(path string, downloadID uuid.UUID) string {

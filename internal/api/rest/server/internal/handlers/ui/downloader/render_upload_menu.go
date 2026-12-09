@@ -3,11 +3,10 @@ package downloader
 import (
 	"bytes"
 
-	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/components"
-	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/items"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/menu"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/paths"
+	tkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/template_keys"
 )
 
 func (h *DownloaderHandlers) renderUploadMenu(userLogin string, hasCreateAccess bool) (*bytes.Buffer, error) {
@@ -18,7 +17,7 @@ func (h *DownloaderHandlers) renderUploadMenu(userLogin string, hasCreateAccess 
 	}
 
 	dataByKey := make(map[string]any)
-	dataByKey[items.MenuActionsKey] = uploadMenu
+	dataByKey[tkeys.MenuActionsKey] = uploadMenu
 
 	pageData := pages.PageFragmentData{
 		BasePaths: paths.NewHttpPaths(),
@@ -27,7 +26,7 @@ func (h *DownloaderHandlers) renderUploadMenu(userLogin string, hasCreateAccess 
 
 	// Execute template
 	buffer := &bytes.Buffer{}
-	if err := h.templates.Base.ExecuteTemplate(buffer, components.MenuContentKey, pageData); err != nil {
+	if err := h.templates.Base.ExecuteTemplate(buffer, tkeys.MenuContentKey, pageData); err != nil {
 		return nil, err
 	}
 

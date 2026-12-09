@@ -10,6 +10,9 @@ import * as sseClient from "./sse.js";
 import * as rowEventHandlers from './pages-list.sse.events.js';
 import * as commonEventHandlers from './sse.events.js';
 
+import { initActionButtons } from "./action-buttons.js";
+import * as actions from "./user-downloads-actions.js";
+
 import { initUserDownloadsMenus as initMenus } from './pages-list.menu-configs.js';
 import * as view from './pages-list.view.js';
 import * as grabForm from './pages-list.grab-form.js';
@@ -144,6 +147,12 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         },
     });
+
+    initActionButtons(CLASS_SELECTORS.mediaResultActionButton,
+        {
+            'in-progress-clear-queue': actions.clearDownloadQueue,
+        },
+    )
 
     // Create SSE connection
     const sseEventHandlers = {

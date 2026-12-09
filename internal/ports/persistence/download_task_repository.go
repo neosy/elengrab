@@ -24,4 +24,8 @@ type DownloadTaskRepository interface {
 
 	FindByTaskID(ctx context.Context, taskId uuid.UUID) (*ddownload.DownloadTask, error)
 	FindByDownloadID(ctx context.Context, downloadID uuid.UUID) (*ddownload.DownloadTask, error)
+	IterateAll(ctx context.Context, fn func(*ddownload.DownloadTask) error) error
+
+	WithUser(userID uuid.UUID) DownloadTaskRepository
+	WithStatus(statuses ...dtypes.MediaTaskStatus) DownloadTaskRepository
 }

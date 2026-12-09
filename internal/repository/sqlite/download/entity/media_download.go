@@ -18,6 +18,7 @@ type MediaDownload struct {
 	// Unique short download code
 	DownloadCode string `db:"download_code"`
 
+	// ID of the user who initiated the download
 	UserID *uuid.UUID `db:"user_id" pfield:"userID"`
 
 	// Source of the media record: a remote URL or a file uploaded by the user

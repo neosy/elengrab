@@ -14,6 +14,11 @@ import (
 )
 
 func (m *Mappers) MapDownloadTaskDomainToEntity(task *ddownload.DownloadTask) (*edownload.DownloadTask, error) {
+	var userID uuid.UUID
+	if task.UserID != nil {
+		userID = *task.UserID
+	}
+
 	var optionsJson string
 	if task.Options != nil {
 		data, err := json.MarshalIndent(task.Options, "", "  ")
@@ -31,6 +36,7 @@ func (m *Mappers) MapDownloadTaskDomainToEntity(task *ddownload.DownloadTask) (*
 	return &edownload.DownloadTask{
 		TaskID:       sql.NullString{String: task.TaskID.String(), Valid: true},
 		DownloadID:   sql.NullString{String: task.DownloadID.String(), Valid: true},
+		UserID:       sql.NullString{String: userID.String(), Valid: task.UserID != nil},
 		Status:       sql.NullString{String: task.Status.String(), Valid: true},
 		MediaUrl:     sql.NullString{String: task.MediaUrl, Valid: true},
 		ThumbnailURL: sql.NullString{String: task.ThumbnailURL, Valid: task.ThumbnailURL != ""},
@@ -42,6 +48,15 @@ func (m *Mappers) MapDownloadTaskDomainToEntity(task *ddownload.DownloadTask) (*
 
 func (m *Mappers) MapDownloadTaskEntityToDomain(eTask *edownload.DownloadTask) (*ddownload.DownloadTask, error) {
 	var options *ddownload.DownloadOptions
+
+	var userID *uuid.UUID
+	if id := usql.String(eTask.UserID); id != "" {
+		idd, err := uuid.Parse(id)
+		if err != nil {
+			return nil, err
+		}
+		userID = new(idd)
+	}
 
 	optionsJson := usql.String(eTask.Options)
 	if optionsJson != "" {
@@ -58,7 +73,7 @@ func (m *Mappers) MapDownloadTaskEntityToDomain(eTask *edownload.DownloadTask) (
 		if err != nil {
 			return nil, err
 		}
-		jobID = uptr.Any(idd)
+		jobID = new(idd)
 	}
 
 	taskID, err := uuid.Parse(usql.String(eTask.TaskID))
@@ -74,6 +89,7 @@ func (m *Mappers) MapDownloadTaskEntityToDomain(eTask *edownload.DownloadTask) (
 	return &ddownload.DownloadTask{
 		TaskID:       taskID,
 		DownloadID:   downloadID,
+		UserID:       userID,
 		Status:       dtypes.MustParseMediaTaskStatus(usql.String(eTask.Status)),
 		MediaUrl:     usql.String(eTask.MediaUrl),
 		ThumbnailURL: usql.String(eTask.ThumbnailURL),

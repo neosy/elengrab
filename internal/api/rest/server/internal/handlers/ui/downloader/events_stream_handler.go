@@ -4,7 +4,7 @@ import (
 	"bufio"
 	"bytes"
 
-	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/components"
+	tkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/template_keys"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/policy"
 	ucdto "github.com/neosy/elengrab/internal/app/usecases/dto"
 	dauth "github.com/neosy/elengrab/internal/domain/auth"
@@ -46,7 +46,7 @@ func (h *DownloaderHandlers) renderMediaItemRowForSSE(
 	}
 
 	var buf bytes.Buffer
-	err := h.templates.Base.ExecuteTemplate(&buf, components.ResultRowStatusKey, row.data)
+	err := h.templates.Base.ExecuteTemplate(&buf, tkeys.ResultRowStatusKey, row.data)
 	if err != nil {
 		return nil, err
 	}

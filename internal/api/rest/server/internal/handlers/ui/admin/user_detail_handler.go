@@ -5,8 +5,8 @@ import (
 	"mime"
 
 	apierrors "github.com/neosy/elengrab/internal/api/errors"
-	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/components"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages"
+	tkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/template_keys"
 	httppaths "github.com/neosy/elengrab/internal/api/rest/server/internal/paths"
 	ucdto "github.com/neosy/elengrab/internal/app/usecases/admin/dto"
 	"github.com/neosy/elengrab/internal/pkg/fasthttpx"
@@ -49,7 +49,7 @@ func (h *AdminHandlers) renderUserDetail(ctx *fasthttp.RequestCtx, userInfo *ucd
 	}
 
 	var buf bytes.Buffer
-	err = h.templates.Base.ExecuteTemplate(&buf, components.AmdinUserDetailPanelKey, *data)
+	err = h.templates.Base.ExecuteTemplate(&buf, tkeys.AmdinUserDetailPanelKey, *data)
 	if err != nil {
 		fasthttpx.WriteErrorx(ctx, errTemplateInternal(err))
 		return

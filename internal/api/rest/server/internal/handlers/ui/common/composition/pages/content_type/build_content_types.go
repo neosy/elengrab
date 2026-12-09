@@ -10,12 +10,12 @@ func buildContentTypes(
 	authCtx dauth.AuthContext,
 	downloader downloader.DownloaderAPI,
 	options []contentTypeOption,
-	shouldInclude func(contentTypeOption) bool,
+	shouldInclude func(dtypes.QueryMediaContentType, contentTypeOption) bool,
 ) []dtypes.QueryMediaContentType {
 	contentTypes := make([]dtypes.QueryMediaContentType, 0, len(options))
 
 	for _, opt := range options {
-		if shouldInclude != nil && !shouldInclude(opt) {
+		if shouldInclude != nil && !shouldInclude(opt.contentType, opt) {
 			continue
 		}
 

@@ -28,7 +28,7 @@ type MediaDownloadRepository struct {
 	mappers *mappers.Mappers
 	dbEntry persistence.DBEntry
 
-	// filters
+	// query options and filters
 	queryOptions mediaDownloadQueryOptions
 
 	// options
@@ -565,7 +565,6 @@ func (r *MediaDownloadRepository) iterateAll(
 	}
 
 	sqlQuery, args, err := qb.ToSql()
-
 	if err != nil {
 		return fmt.Errorf("error generating SQL: %v", err)
 	}

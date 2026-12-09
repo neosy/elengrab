@@ -1,4 +1,4 @@
-package components
+package tkeys
 
 const (
 	AccountMenuContentKey = "account-menu-content"

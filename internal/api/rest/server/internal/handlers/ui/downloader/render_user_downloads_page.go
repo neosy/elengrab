@@ -7,16 +7,17 @@ import (
 	"mime"
 
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/clientcap"
-	contenttype "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/content_type"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/icons"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages"
+	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages/actions"
+	contenttype "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages/content_type"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/paths"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/helper"
 	pagesdata "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/pages_data"
 	"github.com/neosy/elengrab/internal/app/usecases/dto"
 	udto "github.com/neosy/elengrab/internal/app/usecases/dto"
 	dauth "github.com/neosy/elengrab/internal/domain/auth"
-	nfasthttp "github.com/neosy/elengrab/internal/pkg/fasthttpx"
+	"github.com/neosy/elengrab/internal/pkg/fasthttpx"
 	"github.com/neosy/elengrab/internal/pkg/humanize"
 	"github.com/valyala/fasthttp"
 )
@@ -24,21 +25,21 @@ import (
 func (h *DownloaderHandlers) renderUserDownloadsPage(
 	ctx *fasthttp.RequestCtx,
 	authCtx dauth.AuthContext,
-	user dto.AuthUserResponse,
+	pageUser dto.AuthUserResponse,
 	query udto.MediaDownloadQuery,
 ) {
 	var rowsBuf bytes.Buffer
 	err := h.renderDownloadItemList(ctx, &rowsBuf, authCtx, query)
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, err)
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 
-	itemsCount, _ := h.downloader.CountUserDownloads(ctx, authCtx, user.UserID)
+	itemsCount, _ := h.downloader.CountUserDownloads(ctx, authCtx, pageUser.UserID)
 
 	cssPaths, err := h.assetPaths.UserDownloadsPageCssPaths()
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, err)
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 
@@ -46,13 +47,13 @@ func (h *DownloaderHandlers) renderUserDownloadsPage(
 
 	jsScripts, err := h.assetPaths.UserDownloadsPageJsPaths(caps.IsLegacyWebKit)
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, err)
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 
 	pwaManifestPath, err := h.assetPaths.PwaManifestPath()
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, err)
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 
@@ -60,20 +61,20 @@ func (h *DownloaderHandlers) renderUserDownloadsPage(
 
 	queryFilters, err = h.prepareSearchQueryFilters(ctx, queryFilters)
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, err)
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 
 	userDisplayName := helper.UserDisplayName(
-		user.UserID,
-		user.Login,
-		user.UserType(),
+		pageUser.UserID,
+		pageUser.Login,
+		pageUser.UserType(),
 		authCtx.UserID,
 	)
 
-	isCurrentUserPage := authCtx.UserID == user.UserID
+	isCurrentUserPage := authCtx.UserID == pageUser.UserID
 
-	userHeaderPageData := helper.BuildUserDownloadsHeaderPageData(ctx, user.Login, userDisplayName, isCurrentUserPage)
+	userHeaderPageData := helper.BuildUserDownloadsHeaderPageData(ctx, pageUser.Login, userDisplayName, isCurrentUserPage)
 
 	systemInfo := h.downloader.SystemInfo()
 
@@ -89,6 +90,7 @@ func (h *DownloaderHandlers) renderUserDownloadsPage(
 		),
 		h.downloader,
 	)
+	pagesListValues.Actions = actions.BuildUserDownloadsPageActions(authCtx, query.ContentType, isCurrentUserPage)
 	pagesListValues.ItemsCount = itemsCount
 	pagesListValues.HasCreateAccess = isCurrentUserPage && pagesListValues.HasCreateAccess
 	pagesListValues.ResultNoRows = rowsBuf.Len() == 0
@@ -107,7 +109,7 @@ func (h *DownloaderHandlers) renderUserDownloadsPage(
 	if pagesListValues.HasCreateAccess {
 		uploadMenu, err := h.renderUploadMenu(authCtx.Login, true)
 		if err != nil {
-			nfasthttp.WriteErrorx(ctx, err)
+			fasthttpx.WriteErrorx(ctx, err)
 			return
 		}
 
@@ -146,7 +148,7 @@ func (h *DownloaderHandlers) renderUserDownloadsPage(
 
 	// Execute template with PageTitle
 	if err := h.templates.Pages[pages.UserDownloadsPage.Key()].ExecuteTemplate(ctx, pages.UserDownloadsPage.Key(), pageData); err != nil {
-		nfasthttp.WriteErrorx(ctx, helper.ErrTemplateExecution(err))
+		fasthttpx.WriteErrorx(ctx, helper.ErrTemplateExecution(err))
 		return
 	}
 }

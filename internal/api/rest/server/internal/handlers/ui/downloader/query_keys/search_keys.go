@@ -26,6 +26,7 @@ func init() {
 
 	searchQueryKeys.Append(SearchKey)
 	searchQueryKeys.Append(SearchQueryKey)
+	searchQueryKeys.Append(PagePathKey)
 	searchQueryKeys.Append(SearchParametersKey)
 	searchQueryKeys.Append(searchFilterKeys.List()...)
 	searchQueryKeys.Append(searchParameterKeys.List()...)

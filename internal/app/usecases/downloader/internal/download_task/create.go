@@ -25,7 +25,7 @@ func (uc *DownloadTask) Create(ctx context.Context, task *ddownload.DownloadTask
 		return err
 	}
 
-	err := uc.TaskRepo().Insert(ctx, task)
+	err := uc.taskRepo().Insert(ctx, task)
 	if err != nil {
 		uc.logger.Warn(
 			"Failed to insert record",

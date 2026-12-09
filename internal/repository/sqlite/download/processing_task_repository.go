@@ -194,6 +194,8 @@ func (r *ProcessingTaskRepository) FindByDownloadID(ctx context.Context, downloa
 	return r.findBy(ctx, eTask.FieldName(&eTask.DownloadID), downloadID.String())
 }
 
+
+
 func (r *ProcessingTaskRepository) deleteBy(ctx context.Context, filterFieldName string, filterValue any) error {
 	var eTask edownload.MediaProcessingTask
 

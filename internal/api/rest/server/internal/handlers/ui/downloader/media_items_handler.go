@@ -6,15 +6,14 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/components"
-	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/items"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/paths"
+	tkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/template_keys"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/policy"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/consts"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/dto"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/helper"
-	qkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/query_keys.go"
+	qkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/query_keys"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/types"
 	udto "github.com/neosy/elengrab/internal/app/usecases/dto"
 	dauth "github.com/neosy/elengrab/internal/domain/auth"
@@ -151,11 +150,11 @@ func (h *DownloaderHandlers) renderDownloadItemList(
 			continue
 		}
 
-		err = h.templates.Base.ExecuteTemplate(buf, components.ResultRowStatusKey, row.data)
+		err = h.templates.Base.ExecuteTemplate(buf, tkeys.ResultRowStatusKey, row.data)
 		if err != nil {
 			h.logger.Warn(
 				"Failed to execute template",
-				"name", components.ResultRowStatusKey,
+				"name", tkeys.ResultRowStatusKey,
 				"error", err,
 			)
 			continue
@@ -180,13 +179,13 @@ func (h *DownloaderHandlers) renderDownloadItemList(
 
 func (h *DownloaderHandlers) genRowLoadHistory(buf *bytes.Buffer) error {
 	extraData := make(map[string]any)
-	extraData[items.DisableHTMXEventKey] = true
+	extraData[tkeys.DisableHTMXEventKey] = true
 
 	pageData := pages.PageFragmentData{
 		Extra: extraData,
 	}
 
-	err := h.templates.Base.ExecuteTemplate(buf, components.ResultLoadHistoryKey, pageData)
+	err := h.templates.Base.ExecuteTemplate(buf, tkeys.ResultLoadHistoryKey, pageData)
 	if err != nil {
 		return helper.ErrTemplateExecution(err)
 	}
@@ -242,14 +241,14 @@ func (h *DownloaderHandlers) renderRowShouldLoadHistory(
 	basePaths.DownloaderItems += queryString
 
 	extraData := make(map[string]any)
-	extraData[items.DisableHTMXEventKey] = true
+	extraData[tkeys.DisableHTMXEventKey] = true
 
 	pageData := pages.PageFragmentData{
 		BasePaths: basePaths,
 		Extra:     extraData,
 	}
 
-	err := h.templates.Base.ExecuteTemplate(buf, components.ResultShouldLoadHistoryKey, pageData)
+	err := h.templates.Base.ExecuteTemplate(buf, tkeys.ResultShouldLoadHistoryKey, pageData)
 	if err != nil {
 		return helper.ErrTemplateExecution(err)
 	}

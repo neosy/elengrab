@@ -31,6 +31,8 @@ var (
 	SearchKey      = keys.addWithName("query", "qr", dtypes.QueryFilterNameSearchQuery)
 	SearchQueryKey = keys.addWithName("searchQuery", "sq", dtypes.QueryFilterNameSearchQuery)
 
+	PagePathKey = keys.add("pagePath", "ppath")
+
 	ShortCodeKey = keys.add("shortCode", "sc")
 	RedirectKey  = keys.add("redirect", "r")
 

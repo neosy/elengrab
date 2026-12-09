@@ -2,7 +2,7 @@ package mappers
 
 import (
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/dto"
-	qkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/query_keys.go"
+	qkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/query_keys"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/types"
 	udto "github.com/neosy/elengrab/internal/app/usecases/dto"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
@@ -41,6 +41,10 @@ func (m *Mappers) MapSearchRequestToSearchValues(
 			return types.SearchValues{}, err
 		}
 		searchValues.QueryText = queryText.String()
+	}
+
+	if req.PagePath != "" {
+		searchValues.PagePath = req.PagePath
 	}
 
 	if req.UserName != "" {

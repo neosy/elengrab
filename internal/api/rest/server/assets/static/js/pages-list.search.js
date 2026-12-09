@@ -77,6 +77,11 @@ export function getSearchQueryValues() {
         queryValues.viewMode = viewModeTabs.dataset.viewMode
     }    
 
+    const pagePath = window.location.pathname;
+    if (pagePath) {
+        queryValues.pagePath = pagePath;
+    }
+
     const rows = document.getElementById(DOM_IDS.mediaResultRows);
     if (!rows) {
         return queryValues;

@@ -1,11 +1,10 @@
 package downloader
 
 import (
-	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/components"
-	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/items"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/menu"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/paths"
+	tkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/template_keys"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/policy"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/helper"
 	"github.com/neosy/elengrab/internal/pkg/fasthttpx"
@@ -41,7 +40,7 @@ func (h *DownloaderHandlers) MediaItemRowMenuHandler(ctx *fasthttp.RequestCtx) {
 	link, _ := h.linkWeb.ResolveURL(ctx, helper.BuildMediaWatchURL(ctx, downloadInfo.DownloadID))
 
 	extraData := make(map[string]any)
-	extraData[items.MenuActionsKey] = menu.RowMenuActions(
+	extraData[tkeys.MenuActionsKey] = menu.RowMenuActions(
 		map[string]string{
 			menu.RowMenuActionItemIDKey: idcodec.EncodeUUIDBase64URL(downloadID),
 			menu.RowMenuActionURLKey:    downloadInfo.MediaURL,
@@ -62,7 +61,7 @@ func (h *DownloaderHandlers) MediaItemRowMenuHandler(ctx *fasthttp.RequestCtx) {
 	}
 
 	// Execute template
-	err = h.templates.Base.ExecuteTemplate(ctx, components.MenuContentKey, pageData)
+	err = h.templates.Base.ExecuteTemplate(ctx, tkeys.MenuContentKey, pageData)
 	if err != nil {
 		fasthttpx.WriteErrorx(ctx, helper.ErrTemplateExecution(err))
 	}

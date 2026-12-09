@@ -6,12 +6,13 @@ import (
 	"uuid"
 
 	ddownload "github.com/neosy/elengrab/internal/domain/download"
+	dtypes "github.com/neosy/elengrab/internal/domain/types"
 	"github.com/neosy/elengrab/internal/pkg/errorx"
 	"github.com/neosy/elengrab/internal/pkg/errorx/exceptionx"
 )
 
 func (uc *DownloadTask) FindByDownloadID(ctx context.Context, downloadID uuid.UUID) (*ddownload.DownloadTask, error) {
-	task, err := uc.TaskRepo().FindByDownloadID(ctx, downloadID)
+	task, err := uc.taskRepo().FindByDownloadID(ctx, downloadID)
 	if err != nil {
 		uc.logger.Warn("Error finding record", "error", err)
 		return nil, err
@@ -35,7 +36,7 @@ func (uc *DownloadTask) GetByDownloadID(ctx context.Context, downloadID uuid.UUI
 }
 
 func (uc *DownloadTask) FindByTaskID(ctx context.Context, taskId uuid.UUID) (*ddownload.DownloadTask, error) {
-	task, err := uc.TaskRepo().FindByTaskID(ctx, taskId)
+	task, err := uc.taskRepo().FindByTaskID(ctx, taskId)
 	if err != nil {
 		uc.logger.Warn("Error finding record", "error", err)
 		return nil, err
@@ -56,4 +57,53 @@ func (uc *DownloadTask) GetByTaskID(ctx context.Context, taskId uuid.UUID) (*ddo
 	}
 
 	return task, err
+}
+
+func (uc *DownloadTask) GetUserQueue(ctx context.Context, userID uuid.UUID) ([]*ddownload.DownloadTask, error) {
+
+	taskList := make([]*ddownload.DownloadTask, 0)
+	repo := uc.taskRepo().WithUser(userID)
+	repo = repo.WithStatus(dtypes.MediaTaskStatusNew, dtypes.MediaTaskStatusPending)
+
+	err := repo.IterateAll(ctx,
+		func(task *ddownload.DownloadTask) error {
+			if task == nil {
+				return nil
+			}
+
+			taskList = append(taskList, task)
+
+			return nil
+		},
+	)
+	if err != nil {
+		uc.logger.Warn("Failed to get user queue", "userID", userID, "error", err)
+		return nil, err
+	}
+
+	return taskList, nil
+}
+
+func (uc *DownloadTask) GetAllQueues(ctx context.Context) ([]*ddownload.DownloadTask, error) {
+	taskList := make([]*ddownload.DownloadTask, 0)
+
+	repo := uc.taskRepo().WithStatus(dtypes.MediaTaskStatusNew, dtypes.MediaTaskStatusPending)
+
+	err := repo.IterateAll(ctx,
+		func(task *ddownload.DownloadTask) error {
+			if task == nil {
+				return nil
+			}
+
+			taskList = append(taskList, task)
+
+			return nil
+		},
+	)
+	if err != nil {
+		uc.logger.Warn("Failed to get all queues", "error", err)
+		return nil, err
+	}
+
+	return taskList, nil
 }

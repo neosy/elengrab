@@ -3,7 +3,7 @@ package downloader
 import (
 	"bytes"
 
-	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/components"
+	tkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/template_keys"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/helper"
 	ucdto "github.com/neosy/elengrab/internal/app/usecases/dto"
 	dauth "github.com/neosy/elengrab/internal/domain/auth"
@@ -33,7 +33,7 @@ func (h *DownloaderHandlers) renderMediaItemRowPlaceholder(
 	}
 
 	var buf bytes.Buffer
-	err := h.templates.Base.ExecuteTemplate(&buf, components.ResultNewRowKey, row.data)
+	err := h.templates.Base.ExecuteTemplate(&buf, tkeys.ResultNewRowKey, row.data)
 	if err != nil {
 		nfasthttp.WriteErrorx(ctx, helper.ErrTemplateExecution(err))
 		return nil, err

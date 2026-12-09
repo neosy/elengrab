@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 
 	apierrors "github.com/neosy/elengrab/internal/api/errors"
-	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/components"
+	tkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/template_keys"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/policy"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/dto"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/helper"
-	qkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/query_keys.go"
+	qkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/query_keys"
 	nfasthttp "github.com/neosy/elengrab/internal/pkg/fasthttpx"
 	"github.com/neosy/elengrab/internal/pkg/idcodec"
 	"github.com/valyala/fasthttp"
@@ -57,7 +57,7 @@ func (h *DownloaderHandlers) RetryImportMediaHandler(ctx *fasthttp.RequestCtx) {
 	}
 
 	var buf bytes.Buffer
-	err = h.templates.Base.ExecuteTemplate(&buf, components.ResultRowStatusKey, row.data)
+	err = h.templates.Base.ExecuteTemplate(&buf, tkeys.ResultRowStatusKey, row.data)
 	if err != nil {
 		nfasthttp.WriteErrorx(ctx, helper.ErrTemplateExecution(err))
 		return

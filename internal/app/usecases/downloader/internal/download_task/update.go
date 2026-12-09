@@ -7,7 +7,7 @@ import (
 )
 
 func (uc *DownloadTask) Update(ctx context.Context, task *ddownload.DownloadTask) error {
-	err := uc.TaskRepo().Update(ctx, task)
+	err := uc.taskRepo().Update(ctx, task)
 	if err != nil {
 		uc.logger.Warn("Update record error", "error", err)
 		return err

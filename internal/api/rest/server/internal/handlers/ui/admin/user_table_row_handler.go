@@ -5,8 +5,8 @@ import (
 	"mime"
 
 	apierrors "github.com/neosy/elengrab/internal/api/errors"
-	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/components"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages"
+	tkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/template_keys"
 	ucdto "github.com/neosy/elengrab/internal/app/usecases/admin/dto"
 	"github.com/neosy/elengrab/internal/pkg/fasthttpx"
 	"github.com/neosy/elengrab/internal/pkg/idcodec"
@@ -44,7 +44,7 @@ func (h *AdminHandlers) renderUserTableRow(ctx *fasthttp.RequestCtx, userInfo *u
 	data := h.mappers.UserToUserOnPage(&userInfo.User, pages.NewAdminUserIcons())
 
 	var buf bytes.Buffer
-	err := h.templates.Base.ExecuteTemplate(&buf, components.AdminUsersPanelUserTableRowKey, data)
+	err := h.templates.Base.ExecuteTemplate(&buf, tkeys.AdminUsersPanelUserTableRowKey, data)
 	if err != nil {
 		fasthttpx.WriteErrorx(ctx, errTemplateInternal(err))
 		return
