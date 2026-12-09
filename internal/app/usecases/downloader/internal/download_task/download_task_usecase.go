@@ -11,7 +11,7 @@ type DownloadTask struct {
 	logger *slog.Logger
 
 	// repositories
-	TaskRepo persistence.DownloadTaskRepositoryFactory
+	taskRepo persistence.DownloadTaskRepositoryFactory
 
 	// internal
 	dlStateCache *dlstate.DownloadStateCache
@@ -24,7 +24,7 @@ func NewDownloadTask(
 ) *DownloadTask {
 	return &DownloadTask{
 		logger:       logger,
-		TaskRepo:      taskRepo,
+		taskRepo:     taskRepo,
 		dlStateCache: dlStateCache,
 	}
 }

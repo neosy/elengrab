@@ -69,6 +69,11 @@
     --server-status-offline: #555;
     --server-status-online: #4caf50;
 
+    --action-button-bg: #f2f2f2;
+    --action-button-color: #0f0f0f;
+    --action-button-hover-bg: #e5e5e5;
+    --action-button-active-bg: #d9d9d9;
+
     --row-block-hover-bg: rgba(80, 140, 255, 0.10);
 
     --row-menu-button: #6b7280;
@@ -183,6 +188,11 @@
     --server-status-offline: #8b949e;
     --server-status-online: #58d660;
 
+    --action-button-bg: #3f3f3f;
+    --action-button-color: #f1f1f1;
+    --action-button-hover-bg: #4f4f4f;
+    --action-button-active-bg: #5a5a5a;
+    
     --row-block-hover-bg: rgba(80, 140, 255, 0.16);
 
     --row-menu-button: #6b7280;

@@ -28,6 +28,20 @@ func (a *Authorization) HasCreateAccess(roles dtypes.UserRoleIDs) bool {
 	return roles.HasAnyRoleID(dtypes.UserRoleAdmin, dtypes.UserRoleViewerAll)
 }
 
+// HasAdminFullAccess reports whether the user has full administrative access
+// based on the application mode or the administrator role.
+func (a *Authorization) HasAdminFullAccess(roles dtypes.UserRoleIDs) bool {
+	if iconfig.DemoMode() {
+		return false
+	}
+
+	if a.appMode == dtypes.AppModePublic {
+		return true
+	}
+
+	return roles.HasAnyRoleID(dtypes.UserRoleAdmin)
+}
+
 // HasFullAccess reports whether the user has full access,
 // including creating, updating, and deleting records.
 func (a *Authorization) HasFullAccess(roles dtypes.UserRoleIDs) bool {

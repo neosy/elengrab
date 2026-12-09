@@ -6,9 +6,9 @@ import (
 	"uuid"
 
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/icons"
-	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/items"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/paths"
+	tkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/template_keys"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/helper"
 	dltypes "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/types"
 	httppaths "github.com/neosy/elengrab/internal/api/rest/server/internal/paths"
@@ -270,8 +270,8 @@ func (h *DownloaderHandlers) renderMediaItemRow(
 	extraData := make(map[string]any)
 
 	if params.downloadInfo.Progress != nil {
-		extraData[items.DownloadingProgressPercentKey] = int(params.downloadInfo.Progress.Percent())
-		extraData[items.DownloadingProgressSpeedKey] = humanize.SpeedBytesPerSec(params.downloadInfo.Progress.SpeedBytesPerSec)
+		extraData[tkeys.DownloadingProgressPercentKey] = int(params.downloadInfo.Progress.Percent())
+		extraData[tkeys.DownloadingProgressSpeedKey] = humanize.SpeedBytesPerSec(params.downloadInfo.Progress.SpeedBytesPerSec)
 	}
 
 	pageData := pages.RowFragmentData{

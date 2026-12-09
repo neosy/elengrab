@@ -1,12 +1,11 @@
 package downloader
 
 import (
-	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/components"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/icons"
-	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/items"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/menu"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/paths"
+	tkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/template_keys"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/policy"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/helper"
 	"github.com/neosy/elengrab/internal/pkg/fasthttpx"
@@ -27,9 +26,9 @@ func (h *DownloaderHandlers) AccountMenuHandler(ctx *fasthttp.RequestCtx) {
 	}
 
 	extraData := make(map[string]any)
-	extraData[items.UserLoginKey] = stringx.Capitalize(authCtx.Login)
-	extraData[items.UserEmailKey] = authCtx.Email
-	extraData[items.MenuActionsKey] = menu.NewAccountMenuActions(authCtx)
+	extraData[tkeys.UserLoginKey] = stringx.Capitalize(authCtx.Login)
+	extraData[tkeys.UserEmailKey] = authCtx.Email
+	extraData[tkeys.MenuActionsKey] = menu.NewAccountMenuActions(authCtx)
 
 	type pageFragmentData struct {
 		pages.PageFragmentData
@@ -46,7 +45,7 @@ func (h *DownloaderHandlers) AccountMenuHandler(ctx *fasthttp.RequestCtx) {
 	}
 
 	// Execute template
-	if err := h.templates.Base.ExecuteTemplate(ctx, components.AccountMenuContentKey, pageData); err != nil {
+	if err := h.templates.Base.ExecuteTemplate(ctx, tkeys.AccountMenuContentKey, pageData); err != nil {
 		fasthttpx.WriteErrorx(ctx, helper.ErrTemplateExecution(err))
 		return
 	}

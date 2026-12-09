@@ -24,3 +24,7 @@ func buildRootUserLoginPath(path string, login string) string {
 func BuildRootUserDownloadsPath(login string) string {
 	return buildRootUserLoginPath(RootUserLoginPath, login)
 }
+
+func IsUserPagePath(uri string) bool {
+	return strings.HasPrefix(uri, "/@") && len(uri) > 2 && !strings.Contains(uri[2:], "/")
+}

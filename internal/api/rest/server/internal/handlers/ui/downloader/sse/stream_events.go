@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	qkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/query_keys.go"
+	qkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/query_keys"
 	dauth "github.com/neosy/elengrab/internal/domain/auth"
 	"github.com/neosy/elengrab/internal/domain/types/broadcast"
 	dsse "github.com/neosy/elengrab/internal/domain/types/sse"

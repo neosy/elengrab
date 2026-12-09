@@ -1,6 +1,10 @@
 package pages
 
-import "html/template"
+import (
+	"html/template"
+
+	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages/types"
+)
 
 type AboutDialogValues struct {
 	LogoIcon   template.HTML
@@ -21,7 +25,7 @@ type AboutDialogValues struct {
 type UploadFileDialogValues struct {
 	LogoIcon template.HTML
 
-	VisibilityList []VisibilityOption
+	VisibilityList []types.VisibilityOption
 	Visibility     string
 }
 

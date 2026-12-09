@@ -1,6 +1,10 @@
 package pages
 
-import "html/template"
+import (
+	"html/template"
+
+	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages/types"
+)
 
 type PagesListValues struct {
 	RowsFragmentValues
@@ -21,10 +25,10 @@ type PagesListValues struct {
 	UploadMenuContent template.HTML
 
 	ActiveContentType string
-	ContentTypeTabs   []ContentTypeTab
+	ContentTypeTabs   []types.ContentTypeTab
 
 	ActiveViewMode string
-	ViewModeTabs   []ViewModeTab
+	ViewModeTabs   []types.ViewModeTab
 
 	HasCreateAccess         bool
 	HasWriteOperationAccess bool

@@ -3,7 +3,7 @@ package downloader
 import (
 	"bytes"
 
-	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/components"
+	tkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/template_keys"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/policy"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/helper"
 	"github.com/neosy/elengrab/internal/pkg/fasthttpx"
@@ -49,7 +49,7 @@ func (h *DownloaderHandlers) MediaItemRowHandler(ctx *fasthttp.RequestCtx) {
 	}
 
 	var buf bytes.Buffer
-	err = h.templates.Base.ExecuteTemplate(&buf, components.ResultRowStatusKey, row.data)
+	err = h.templates.Base.ExecuteTemplate(&buf, tkeys.ResultRowStatusKey, row.data)
 	if err != nil {
 		fasthttpx.WriteErrorx(ctx, helper.ErrTemplateExecution(err))
 		return
