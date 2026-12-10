@@ -94,8 +94,6 @@
     --history-loading-spinner-bg: #e5e7eb;
     --history-loading-spinner-color: #6b7280;    
 
-    --video-preview-control-bg: rgba(0, 0, 0, 0.6);
-    --video-preview-control-color: #fff;
     --video-preview-duration-bg: rgba(0, 0, 0, 0.6);
     --video-preview-duration-color: #fff;
     --video-preview-watch-progress-bg: rgba(128, 128, 128, 0.5);
@@ -251,6 +249,10 @@
     --content-type-indicator-hover-bg: var(--text-secondary);
     --content-type-border-color: rgba(0, 0, 0, 0.2);;
     --content-type-focus: #065fd4;
+
+    --toggle-button-round-color: #fff;
+    --toggle-button-round-bg: rgba(0, 0, 0, 0.4);
+    --toggle-button-round-hover-bg: rgba(0, 0, 0, 0.6);
 }
 
 .dark {

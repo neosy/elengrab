@@ -33,6 +33,8 @@ var (
 	DownloadDeleteIcon     = newIcon("DownloadDeleteIconName", "download-delete-icon.svg")
 	DownloadRefreshingIcon = newIcon("DownloadRefreshingIconName", "refresh-icon.svg")
 
+	MediaAddToQueueIcon = newIcon("MediaAddToQueueIconName", "add-to-queue-icon.svg")
+
 	MediaVideoPlayingIcon = newIcon("MediaVideoPlayingIconName", "video-icon.svg")
 
 	MediaAudioPlayingIcon = newIcon("MediaAudioPlayingIconName", "compact-disc-icon.svg")

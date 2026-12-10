@@ -1,0 +1,66 @@
+:root {
+    --dialog-button-primary-color: #2563c7;
+    --dialog-button-primary-bg: rgb(77 141 255 / 15%);
+}
+
+.dark {
+    --dialog-button-primary-color: #3ea6ff;
+    --dialog-button-primary-bg: rgb(63 125 255 / 22%);
+}
+
+.confirm-dialog {
+    width: 400px;
+}
+
+.confirm-dialog .modal-dialog__header {
+    border-bottom: none;
+}
+
+.confirm-dialog .modal-dialog__title {
+    overflow: hidden;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+}
+
+.confirm-dialog .modal-dialog__body {
+    padding: 10px 20px;
+}
+
+.confirm-dialog .modal-dialog__footer {
+    border-top: none;
+}
+
+.confirm-dialog .modal-dialog__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.confirm-dialog .modal-dialog__button {
+    background: none;
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.confirm-dialog .modal-dialog__button--primary {
+    color: var(--dialog-button-primary-color)
+}
+
+.confirm-dialog .modal-dialog__button:not(:disabled):hover,
+.confirm-dialog .modal-dialog__button:not(:disabled):focus-visible {
+    background: var(--dialog-button-bg);
+}
+
+.confirm-dialog .modal-dialog__button--primary:not(:disabled):hover,
+.confirm-dialog .modal-dialog__button--primary:not(:disabled):focus-visible {
+    background: var(--dialog-button-primary-bg);
+}
+
+@media (max-width: 480px) {
+    .confirm-dialog {
+        width: calc(100% - 32px);
+    }
+}

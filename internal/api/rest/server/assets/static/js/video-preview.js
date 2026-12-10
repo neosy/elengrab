@@ -12,10 +12,18 @@ const CLASS_NAMES = {
     isSoundOff: "is-sound-off",
 };
 
-export const CLASS_SELECTORS = Object.fromEntries(
-    Object.entries(CLASS_NAMES)
-        .filter(([, value]) => typeof value === "string")
-        .map(([key, value]) => [key, `.${value}`])
+const CLASS_SELECTORS = Object.fromEntries(
+    Object.entries(CLASS_NAMES).map(([key, value]) => [
+        key,
+        typeof value === "string"
+            ? `.${value}`
+            : Object.fromEntries(
+                Object.entries(value).map(([nestedKey, nestedValue]) => [
+                    nestedKey,
+                    `.${nestedValue}`,
+                ])
+            ),
+    ])
 );
 
 const CSS_VARIABLE_NAMES = {
@@ -76,9 +84,15 @@ function initDomElements() {
 
     DOM_ELEMENTS.soundButton = document.getElementById("video-preview-toggle-sound");
     DOM_ELEMENTS.playingButton = document.getElementById("video-preview-toggle-play-pause");
+    DOM_ELEMENTS.addToQueueButton = document.getElementById("video-preview-toggle-add-queue");
 }
 
-export function initVideoPreview() {
+/**
+ * Handles adding a video to the playback queue.
+ *
+ * @param {(row: HTMLElement, next?: boolean) => void} onAddToQueue Callback for adding a video to the queue.
+ */
+export function initVideoPreview(onAddToQueue) {
     initDomElements();
 
     if (!DOM_ELEMENTS.preview.isAvailable()) {
@@ -115,6 +129,22 @@ export function initVideoPreview() {
             event.preventDefault();
 
             togglePlaying();
+        });    
+    }
+
+    if (DOM_ELEMENTS.addToQueueButton !== null) {
+        DOM_ELEMENTS.addToQueueButton.addEventListener("click", (event) => {
+            event.stopPropagation();
+
+            if (!onAddToQueue) return;
+
+            const button = event.currentTarget;
+            if (!button) return;
+
+            const row = button.closest(CLASS_SELECTORS.mediaResult.row);
+            if (!row) return;
+
+            onAddToQueue(row);
         });    
     }
 
