@@ -3,9 +3,7 @@
               {{- block "media-result-rows-actions" . }}{{ template "media-result-actions" . }}{{- end }}
               <div class="media-result__row" style="display: none;"></div>
               <div class="media-result__items" id="media-result-items">
-                {{- if .Values.ResultNoRows }}
-                <div class="media-result__row-no-items" id="row-no-items">No items</div>
-                {{- end }}
+                <div class="media-result__row-no-items" id="row-no-items"{{ if not .Values.ResultNoRows }} hidden{{ end }}>No items</div>
                 {{- .Values.ResultRowsHTML }}
               </div>
           </div>

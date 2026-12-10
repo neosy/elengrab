@@ -2,6 +2,21 @@ import { CLASS_NAMES, CLASS_SELECTORS, CSS_VARIABLE_NAMES, DOM_IDS, VIEW_MODES, 
 import { CLASS_PREFIXES, EVENT_NAMES } from './constants.js';
 import { speedBytesPerSec } from "./common.js";
 
+/**
+ * Updates the visibility of the "no items" element based on whether media result rows exist.
+ */
+function updateNoItemsVisibility() {
+    const elNoItems = document.getElementById(DOM_IDS.rowNoItems);
+    if (!elNoItems) {
+        return;
+    }
+
+    const elItems = document.getElementById(DOM_IDS.mediaResultItems);
+    const hasRows = elItems.querySelector(`:scope > ${CLASS_SELECTORS.mediaResultRow}`);
+
+    elNoItems.hidden = Boolean(hasRows);
+}
+
 function shouldAddRow(data) {
     const currentContentType = CONTENT_TYPES.getCurrent();
 
@@ -138,11 +153,8 @@ export function handleRowAdd(event, usernameFilter = "") {
         newEl = document.getElementById(DOM_IDS.row(data.itemId));
         if (!newEl) return;
 
-        // If the "no items" element exists, remove it from the DOM
-        const elNoItems = document.getElementById(DOM_IDS.rowNoItems);
-        if (elNoItems) {
-            elNoItems.remove();
-        }
+        // If the "no items" element exists, hide it
+        updateNoItemsVisibility();
 
         // Let HTMX process this element and activate any hx-* attributes
         htmx.process(newEl);
@@ -332,8 +344,14 @@ function animateRemoval(el) {
         ],
         { duration: REMOVE_MS, easing: 'ease-in', fill: 'forwards' }
     ).finished
-        .then(() => ghost.remove())
-        .catch(() => ghost.remove());
+        .then(() => {
+            ghost.remove();
+            updateNoItemsVisibility();
+        })
+        .catch(() => {
+            ghost.remove();
+            updateNoItemsVisibility();
+        });    
 }
 
 export function handleRowDelete(event) {
@@ -347,13 +365,9 @@ export function handleRowDelete(event) {
         const skipAnimation = data.skipAnimation ?? false;
 
         // No animation for users who prefer reduced motion
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || skipAnimation) {
             el.remove();
-            return;
-        }
-
-        if (skipAnimation) {
-            el.remove();
+            updateNoItemsVisibility();
             return;
         }
 

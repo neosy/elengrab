@@ -11,6 +11,11 @@ body:has(.content-type-tab--in-progress.active) {
     margin-top: 12px;
 }
 
+.media-result:has(.media-result__row-no-items:not([hidden])) .media-result__action-button {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
 .content-type-tab--in-progress {
     opacity: 0;
     visibility: hidden;
