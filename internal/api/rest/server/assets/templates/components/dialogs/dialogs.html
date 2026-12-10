@@ -15,3 +15,9 @@
     {{- block "download-list-dialog-content" . }}{{- end }}
 </dialog>
 {{- end }}
+
+{{- define "confirm-dialog" }}
+<dialog class="modal-dialog confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-dialog-title" data-dialog-static>
+    {{- block "confirm-dialog-content" . }}{{- end }}
+</dialog>
+{{- end }}

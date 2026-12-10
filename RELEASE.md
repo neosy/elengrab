@@ -10,6 +10,9 @@
 - Added estimated download speed to the In Progress tab. #25
 - Added functionality to clear the download queue, removing downloads that are not currently being processed. [L230]
 - Added functionality to clear all incomplete downloads, including those currently being processed and failed downloads. [L231]
+- Added a playback queue. [L235]
+  - Persisted the queue in browser local storage.
+  - Restored the queue state after page reloads.
 
 ### 🖥️ UI / Frontend
 - Added external thumbnail support for In Progress downloads in list view when available. [L224]

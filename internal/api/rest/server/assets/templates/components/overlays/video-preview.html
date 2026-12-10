@@ -9,21 +9,16 @@
             <div class="video-preview__watch-progress-value" id="video-preview-watch-progress-value" style="--video-preview-watch-progress: 0%"></div>
         </div>
         <div class="video-preview__controls">
-            <button class="video-preview__toggle video-preview__toggle-sound" id="video-preview-toggle-sound" type="button" title="Turn on the sound" aria-label="Turn on the sound">
-                <div class="video-preview__toggle-icon toggle-icon--sound-off">
-                    {{ .Values.VideoPreview.SoundOffIcon }}
-                </div>
-                <div class="video-preview__toggle-icon toggle-icon--sound-on">
-                    {{ .Values.VideoPreview.SoundOnIcon }}
-                </div>            
+            <button class="toggle-button-round video-preview__toggle video-preview__toggle--sound" id="video-preview-toggle-sound" type="button" title="Turn on the sound" aria-label="Turn on the sound">
+                <div class="toggle-button-round__icon video-preview__toggle-icon toggle-icon--sound-off">{{ .Values.VideoPreview.SoundOffIcon }}</div>
+                <div class="toggle-button-round__icon video-preview__toggle-icon toggle-icon--sound-on">{{ .Values.VideoPreview.SoundOnIcon }}</div>
             </button>
-            <button class="video-preview__toggle video-preview__toggle-play-pause" id="video-preview-toggle-play-pause" type="button" title="Pause" aria-label="Pause">
-                <div class="video-preview__toggle-icon toggle-icon--play">
-                    {{ .Values.VideoPreview.PlayIcon }}
-                </div>
-                <div class="video-preview__toggle-icon toggle-icon--pause">
-                    {{ .Values.VideoPreview.PauseIcon }}
-                </div>            
+            <button class="toggle-button-round video-preview__toggle video-preview__toggle--play-pause" id="video-preview-toggle-play-pause" type="button" title="Pause" aria-label="Pause">
+                <div class="toggle-button-round video-preview__toggle-icon toggle-icon--play">{{ .Values.VideoPreview.PlayIcon }}</div>
+                <div class="toggle-button-round__icon video-preview__toggle-icon toggle-icon--pause">{{ .Values.VideoPreview.PauseIcon }}</div>
+            </button>
+            <button class="toggle-button-round video-preview__toggle video-preview__toggle--add-queue" id="video-preview-toggle-add-queue" type="button" title="Add to queue" aria-label="Add to queue">
+                <div class="toggle-button-round__icon video-preview__toggle-icon" toggle-icon--add-queue>{{ .Values.VideoPreview.AddToQueueIcon }}</div>
             </button>
         </div>
     </div>

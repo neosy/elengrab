@@ -13,6 +13,7 @@ import { initChannelMenus as initMenu } from './pages-list.menu-configs.js';
 import * as view from './pages-list.view.js';
 import * as search from './pages-list.search.js';
 import { CLASS_NAMES, CLASS_SELECTORS, DOM_ELEMENTS, initDomElements } from "./channel-page.dom.js";
+import { initConfirmDialog } from "./confirm-dialog.js"
 
 // Global variables
 let searchInputClearButton = null;
@@ -44,6 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Init dialogs
     dialog.initDialogs();
+    initConfirmDialog();
 
     // Init tooltips
     tooltip.initTooltips();
@@ -52,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initMenu();
     
     // Init inline media player
-    initPlayer(DOM_ELEMENTS.mediaPlayer, CLASS_NAMES.mediaResultRowThumbnailImageWrapper);
+    initPlayer(DOM_ELEMENTS.mediaPlayer, CLASS_SELECTORS.mediaResultRowThumbnailImageWrapper);
 
     // Init search elements
     const searching = search.initSearching();
@@ -71,7 +73,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Lazy-load video thumbnails.
     const thumbnailLazyImages = view.initLazyImages({
-        containerSelector: CLASS_SELECTORS.mediaResultThumbnailPlayButton,
+        containerSelector: CLASS_SELECTORS.mediaResultRowThumbnailImageWrapper,
+        placeholderSelector: CLASS_SELECTORS.mediaResultThumbnailPlaceholder,
+    });
+    const thumbnailBgLazyImages = view.initLazyImages({
+        containerSelector: CLASS_SELECTORS.mediaResultRowThumbnailBackground,
         placeholderSelector: CLASS_SELECTORS.mediaResultThumbnailPlaceholder,
     });
 
@@ -89,6 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const lazyObservers= [
                 thumbnailLazyImages,
+                thumbnailBgLazyImages,
                 avatarLazyImages,
             ];
 

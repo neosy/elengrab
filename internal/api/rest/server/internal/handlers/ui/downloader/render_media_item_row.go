@@ -89,8 +89,9 @@ func (h *DownloaderHandlers) renderMediaItemRow(
 	}
 
 	var (
-		audioNoteIcon template.HTML
-		mediaDuration = humanize.DurationClock(0)
+		audioNoteIcon          template.HTML
+		mediaDuration          = 0
+		mediaDurationFormatted = humanize.DurationClock(0)
 
 		fileSize   = "-"
 		format     = "-"
@@ -113,7 +114,8 @@ func (h *DownloaderHandlers) renderMediaItemRow(
 			dataFormat = params.downloadInfo.FileExtNoDot
 		}
 
-		mediaDuration = mediaInfo.FormatDuration()
+		mediaDuration = int(mediaInfo.Duration().Seconds())
+		mediaDurationFormatted = mediaInfo.FormatDuration()
 
 		if mediaInfo.VideoInfo != nil {
 			isPortrait = mediaInfo.VideoInfo.IsPortrait()
@@ -202,10 +204,11 @@ func (h *DownloaderHandlers) renderMediaItemRow(
 		DownloadRowPath:    httppaths.BuildMediaItemRowPath(params.downloadInfo.DownloadID),
 		DownloadRepeatPath: httppaths.BuildMediaItemDownloadRepeatPath(params.downloadInfo.DownloadID),
 
-		FileSize:   fileSize,
-		Format:     format,
-		DataFormat: dataFormat,
-		Duration:   mediaDuration,
+		FileSize:          fileSize,
+		Format:            format,
+		DataFormat:        dataFormat,
+		Duration:          mediaDuration,
+		DurationFormatted: mediaDurationFormatted,
 
 		FormatTitle:   params.downloadInfo.MediaInfoText,
 		FormatTooltip: params.downloadInfo.MediaInfoTooltip,
@@ -232,6 +235,8 @@ func (h *DownloaderHandlers) renderMediaItemRow(
 		AudioNoteIcon: audioNoteIcon,
 		ShareLinkIcon: icons.MediaShareLinkIcon.FileRaw(),
 		WatchedIcon:   icons.MediaWatchedIcon.FileRaw(),
+
+		AddToQueueIcon: icons.MediaAddToQueueIcon.FileRaw(),
 
 		DownloaderResultItemSourceLinkIcon: icons.DownloadSourceLinkIcon.FileRaw(),
 		DownloaderResultItemStatusIcon:     icons.DownloaderIconByStatus(params.downloadInfo.Status).FileRaw(),

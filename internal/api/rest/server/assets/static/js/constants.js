@@ -3,6 +3,10 @@
 export const STORAGE_KEYS = {
     grabOptionsCollapsed: "grabOptionsCollapsed",
 
+    playback: {
+        queue: "playbackQueue",
+    },
+
     settingsCardLayout: {
         default: "settingsCardLayout",
         inProgress: "settingsCardLayoutInProgress",
@@ -67,6 +71,10 @@ export const CLASS_NAMES = {
     rowStatus: {
         success: "success",
         inProgress: "inprogress",
+    },
+
+    mediaResult: {
+        row: "media-result__row",
     },
 
     row: {

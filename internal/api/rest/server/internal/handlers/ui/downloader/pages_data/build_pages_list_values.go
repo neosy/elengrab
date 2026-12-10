@@ -71,10 +71,11 @@ func BuildPagesListValues(
 		SearchParameters:     template.HTML(searchParam.EncodeShortQueryValue()),
 
 		VideoPreview: pages.VideoPreview{
-			SoundOnIcon:  icons.VideoPreviewSoundOnIcon.FileRaw(),
-			SoundOffIcon: icons.VideoPreviewSoundOffIcon.FileRaw(),
-			PlayIcon:     icons.VideoPreviewPlayIcon.FileRaw(),
-			PauseIcon:    icons.VideoPreviewPauseIcon.FileRaw(),
+			SoundOnIcon:    icons.VideoPreviewSoundOnIcon.FileRaw(),
+			SoundOffIcon:   icons.VideoPreviewSoundOffIcon.FileRaw(),
+			PlayIcon:       icons.VideoPreviewPlayIcon.FileRaw(),
+			PauseIcon:      icons.VideoPreviewPauseIcon.FileRaw(),
+			AddToQueueIcon: icons.MediaAddToQueueIcon.FileRaw(),
 		},
 	}
 }

@@ -854,3 +854,84 @@ body:is(.has-downloads-in-progress) .content-type-tab--in-progress.active::befor
 @keyframes tab-spinner {
     to { transform: rotate(360deg); }
 }
+
+/* =================== Toggle buttons =================== */
+
+/* ***** Round toggle buttons ***** */
+
+.toggle-button-round {
+    display: flex;
+
+    position: relative;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+    
+    background: transparent;
+    color: var(--toggle-button-round-color);
+
+    cursor: pointer;
+    user-select: none;
+    pointer-events: auto;
+}
+
+.toggle-button-round::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    border-radius: 50%;
+    background: var(--toggle-button-round-bg);
+
+    transition: background-color 0.2s ease;
+}
+
+.toggle-button-round__icon {
+    display: flex;
+
+    position: absolute;
+    inset: 0;
+
+    align-items: center;
+    justify-content: center;
+
+    opacity: 1;
+    transform: scale(1);
+
+    transition:
+        opacity 0.35s ease-in-out,
+        transform 0.35s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.toggle-button-round__icon svg {
+    position: relative;
+    z-index: 1;
+
+    width: 24px;
+    height: auto;
+
+    transform: translateY(1px);
+    transform-origin: center center;
+
+    stroke-width: 2;
+
+    transition: transform 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .toggle-button-round:hover::before {
+        background: var(--toggle-button-round-hover-bg);
+    }
+    .toggle-button-round__icon:hover svg {
+        transform: translateY(1px) scale(1.1);
+    }
+}

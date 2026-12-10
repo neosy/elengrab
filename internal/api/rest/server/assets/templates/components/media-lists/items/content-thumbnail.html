@@ -4,42 +4,46 @@
                         {{- $cssClass = " thumbnail--portrait" -}}
                     {{- end -}}
                     <div class="media-result__row-thumbnail full-bleed{{ $cssClass }}">
-                        <button class="media-result__thumbnail-play-button media-play-button" data-watch-url="{{ .Values.WatchURL }}">
-                            <div class="media-result__thumbnail-bg">
-                                {{- if .Values.LazyLoadImages }}
-                                <div class="media-result__thumbnail-placeholder"></div>
+                        <div class="media-result__thumbnail-bg">
+                            {{- if .Values.LazyLoadImages }}
+                            <div class="media-result__thumbnail-placeholder"></div>
+                            {{- end }}
+                            <img {{ if .Values.LazyLoadImages }}data-src{{ else }}src{{ end }}="{{ .Values.Thumbnail.URL }}" alt="" aria-hidden="true">
+                        </div>    
+                        <div class="media-result__thumbnail-image__wrapper">
+                            {{ if and (not .Values.Thumbnail.HasThumbnail) .Values.Thumbnail.ExternalURL }}
+                            <img class="media-result__thumbnail-image" src="{{ .Values.Thumbnail.ExternalURL }}" alt="" loading="lazy" decoding="async">
+                            {{- else }}
+                            {{- if .Values.LazyLoadImages }}<div class="media-result__thumbnail-placeholder"></div>{{- end }}
+                            <img class="media-result__thumbnail-image" {{ if .Values.LazyLoadImages }}data-src{{ else }}src{{ end }}="{{ .Values.Thumbnail.URL }}" alt="Thumbnail">
+                            {{- end }}
+                            <div class="media-result__thumbnail-duration">
+                                {{- if .Values.AudioNoteIcon }}
+                                <span class="media-result__thumbnail-duration-icon">
+                                    {{ .Values.AudioNoteIcon }}
+                                </span>
                                 {{- end }}
-                                <img {{ if .Values.LazyLoadImages }}data-src{{ else }}src{{ end }}="{{ .Values.Thumbnail.URL }}" alt="" aria-hidden="true">
-                            </div>    
-                            <div class="media-result__thumbnail-image__wrapper">
-                                {{ if and (not .Values.Thumbnail.HasThumbnail) .Values.Thumbnail.ExternalURL }}
-                                <img class="media-result__thumbnail-image" src="{{ .Values.Thumbnail.ExternalURL }}" alt="" loading="lazy" decoding="async">
-                                {{- else }}
-                                {{- if .Values.LazyLoadImages }}<div class="media-result__thumbnail-placeholder"></div>{{- end }}
-                                <img class="media-result__thumbnail-image" {{ if .Values.LazyLoadImages }}data-src{{ else }}src{{ end }}="{{ .Values.Thumbnail.URL }}" alt="Thumbnail">
-                                {{- end }}
-                                <div class="media-result__thumbnail-duration">
-                                    {{- if .Values.AudioNoteIcon }}
-                                    <span class="media-result__thumbnail-duration-icon">
-                                        {{ .Values.AudioNoteIcon }}
-                                    </span>
-                                    {{- end }}
-                                    <span class="media-result__thumbnail-duration-value" data-duration-formatted="{{ .Values.Duration }}">{{ .Values.Duration }}</span>
-                                </div>
-                                <div class="media-result__thumbnail-watched{{- if not .Values.Watched }} hidden{{- end }}">{{ .Values.WatchedIcon }}</div>
-                                {{- if .Values.WatchIndicatorEnabled }}
-                                <div class="thumbnail-watch-progress{{if eq .Values.WatchPercent 0.0 }} thumbnail-watch-progress--hidden{{end }}">
-                                    <div class="thumbnail-watch-progress-value" style="--watch-progress: {{ printf `%.2f` .Values.WatchPercent }}%"></div>
-                                </div>
-                                {{- end }}
-                                <div class="media-result__thumbnail-overlay">
-                                    <div class="media-result__refreshing-icon-bg"></div>
-                                    <div class="media-result__refreshing-loader"></div>
-                                    <div class="media-result__refreshing-icon">
-                                        {{ .Values.RefreshingIcon }}
-                                    </div>
+                                <span class="media-result__thumbnail-duration-value" data-duration-formatted="{{ .Values.DurationFormatted }}">{{ .Values.DurationFormatted }}</span>
+                            </div>
+                            <div class="media-result__thumbnail-watched{{- if not .Values.Watched }} hidden{{- end }}">{{ .Values.WatchedIcon }}</div>
+                            <div class="media-result__thumbnail-controls">
+                                <button class="toggle-button-round media-result__thumbnail-toggle media-result__thumbnail-toggle--add-queue" type="button" title="Add to queue" aria-label="Add to queue">
+                                    <div class="toggle-button-round__icon media-result__thumbnail-toggle__icon thumbnail-toggle__icon--add-queue">{{ .Values.AddToQueueIcon }}</div>
+                                </button>
+                            </div>
+                            {{- if .Values.WatchIndicatorEnabled }}
+                            <div class="thumbnail-watch-progress{{if eq .Values.WatchPercent 0.0 }} thumbnail-watch-progress--hidden{{end }}">
+                                <div class="thumbnail-watch-progress-value" style="--watch-progress: {{ printf `%.2f` .Values.WatchPercent }}%"></div>
+                            </div>
+                            {{- end }}
+                            <div class="media-result__thumbnail-overlay">
+                                <div class="media-result__refreshing-icon-bg"></div>
+                                <div class="media-result__refreshing-loader"></div>
+                                <div class="media-result__refreshing-icon">
+                                    {{ .Values.RefreshingIcon }}
                                 </div>
                             </div>
-                        </button>
+                        </div>
+                        <button class="media-result__thumbnail-play-button media-play-button" data-watch-url="{{ .Values.WatchURL }}"></button>
                     </div>
 {{- end }}

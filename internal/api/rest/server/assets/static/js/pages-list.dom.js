@@ -18,6 +18,7 @@ export const CLASS_NAMES = {
     mediaResultRowThumbnail: "media-result__row-thumbnail",
     mediaResultThumbnailPlayButton: "media-result__thumbnail-play-button",
     mediaResultRowThumbnailImageWrapper: "media-result__thumbnail-image__wrapper",
+    mediaResultRowThumbnailBackground: "media-result__thumbnail-bg",
     mediaResultThumbnailPlaceholder: "media-result__thumbnail-placeholder",
     mediaResultRowThumbnailWatched: "media-result__thumbnail-watched",
 

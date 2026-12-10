@@ -25,6 +25,7 @@ var (
 		"video-preview.css",
 		"notifications.css",
 		"dialog.css",
+		"confirm-dialog.css",
 
 		"theme-switcher.css",
 
