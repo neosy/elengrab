@@ -1,0 +1,9 @@
+{{- define "media-result-user" }}
+                        <div class="media-result__metadata media-result__username">
+                            {{- if .Values.UserDownloadsURL }}
+                            <a class="media-result__metadata-value media-result__username-value media-result__username-value--link" title="View user profile" href="{{ .Values.UserDownloadsURL }}">{{ .Values.UserName }}</a>
+                            {{- else }}
+                            <span class="media-result__metadata-value media-result__username-value" title="User name">{{ .Values.UserName }}</span>
+                            {{- end }}
+                        </div>
+{{- end }}
