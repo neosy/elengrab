@@ -8,7 +8,7 @@ import (
 )
 
 type Broadcaster struct {
-	DownloadAdded         func(ctx context.Context, userID uuid.UUID, download *ddownload.MediaDownload)
+	DownloadAdded         func(ctx context.Context, userID uuid.UUID, download *ddownload.MediaDownload, skipAnimation bool)
 	DownloadUpdated       func(ctx context.Context, downloadID uuid.UUID)
 	StartRefreshing       func(ctx context.Context, downloadID uuid.UUID)
 	DownloadsCountUpdated func(ctx context.Context, userID uuid.UUID)

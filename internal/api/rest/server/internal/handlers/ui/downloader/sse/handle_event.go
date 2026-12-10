@@ -53,10 +53,12 @@ func (h *SSEHandler) handleDownloadAdd(
 	w *bufio.Writer,
 	event dsse.BroadcastEvent,
 ) {
-	downloadInfo, ok := event.Data.(*ucdto.MediaDownloadInfo)
-	if !ok {
+	downloadAdded, ok := event.Data.(ucdto.MediaDownloadAdded)
+	if !ok || downloadAdded.DownloadInfo == nil {
 		return
 	}
+
+	downloadInfo := downloadAdded.DownloadInfo
 
 	buf, err := h.renderMediaItemRowPlaceholder(ctx, authCtx, downloadInfo)
 	if err != nil {
@@ -75,6 +77,8 @@ func (h *SSEHandler) handleDownloadAdd(
 
 		CreatedAtUnixMs int64  `json:"createdAtUnixMs"`
 		HTML            string `json:"html"`
+
+		SkipAnimation bool `json:"skipAnimation"`
 	}{
 		DownloadID:      idcodec.EncodeUUIDBase64URL(downloadInfo.DownloadID),
 		SourceType:      downloadInfo.SourceType.String(),
@@ -84,6 +88,7 @@ func (h *SSEHandler) handleDownloadAdd(
 		IsAudio:         downloadInfo.IsAudioOnly(),
 		CreatedAtUnixMs: downloadInfo.CreatedAt.UnixMilli(),
 		HTML:            html,
+		SkipAnimation:   downloadAdded.SkipAnimation,
 	}
 
 	jsonData, err := json.Marshal(data)
@@ -184,15 +189,17 @@ func (h *SSEHandler) handleDownloadDelete(
 	w *bufio.Writer,
 	event dsse.BroadcastEvent,
 ) {
-	downloadID, ok := event.Data.(uuid.UUID)
+	downloadDeleted, ok := event.Data.(ucdto.MediaDownloadDeleted)
 	if !ok {
 		return
 	}
 
 	data := struct {
-		DownloadID string `json:"itemId"`
+		DownloadID    string `json:"itemId"`
+		SkipAnimation bool   `json:"skipAnimation"`
 	}{
-		DownloadID: idcodec.EncodeUUIDBase64URL(downloadID),
+		DownloadID:    idcodec.EncodeUUIDBase64URL(downloadDeleted.DownloadID),
+		SkipAnimation: downloadDeleted.SkipAnimation,
 	}
 
 	jsonData, err := json.Marshal(data)

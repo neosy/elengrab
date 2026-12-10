@@ -64,7 +64,7 @@ func (uc *downloader) deleteMissingMedia(ctx context.Context) error {
 			err := uc.download.SoftDelete(ctx, download.DownloadID)
 			if err == nil {
 				uc.logger.Debug("Soft deleting file", "download_id", download.DownloadID, "fileName", download.FileName)
-				uc.broadcastMediaDownloadDeleted(ctx, download)
+				uc.broadcastMediaDownloadDeleted(ctx, download, false)
 			}
 		}
 	}

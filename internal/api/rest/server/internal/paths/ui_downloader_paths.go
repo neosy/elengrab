@@ -29,6 +29,7 @@ const (
 	ChannelsPath        = "/channels"
 	UploadPath          = "/upload"
 	ClearQueuePath      = "/clear-queue"
+	ClearIncompletePath = "/clear-incomplete"
 
 	// Paths items Downloader
 	MediaItemPath                = MediaItemsPath + "/{itemId}"
@@ -69,6 +70,7 @@ const (
 	DownloaderUploadPath          = DownloaderGroup + UploadPath
 	DownloaderUploadFilePath      = DownloaderGroup + UploadFilePath
 	DownloaderClearQueuePath      = DownloaderGroup + ClearQueuePath
+	DownloaderClearIncompletePath = DownloaderGroup + ClearIncompletePath
 )
 
 func buildMediaItemPath(path string, downloadID uuid.UUID) string {

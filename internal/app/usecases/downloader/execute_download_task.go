@@ -36,7 +36,7 @@ func (uc *downloader) ExecuteDownloadTask(
 		return nil
 	}
 
-	uc.broadcastMediaDownloadAdded(ctx, dauth.NewEmptyAuthContext(), downloadInfo)
+	uc.broadcastMediaDownloadAdded(ctx, dauth.NewEmptyAuthContext(), downloadInfo, false)
 	uc.broadcastInProgressDownloadsCountForUser(ctx, downloadInfo.UserID)
 
 	return nil

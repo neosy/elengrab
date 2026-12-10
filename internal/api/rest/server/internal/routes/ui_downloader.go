@@ -88,6 +88,7 @@ func (r *routes) registerUIDownloader(handlers *downloader.DownloaderHandlers, s
 			g.DELETE(httppaths.UploadFilePath, handlers.DeleteUploadedFileHandler)
 
 			g.POST(httppaths.ClearQueuePath, handlers.ClearQueueHandler)
+			g.POST(httppaths.ClearIncompletePath, handlers.ClearIncompleteHandler)
 		}
 
 		// With middleware (error, require auth mode)

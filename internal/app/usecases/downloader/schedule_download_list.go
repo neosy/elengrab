@@ -4,6 +4,7 @@ import (
 	"context"
 	"uuid"
 
+	"github.com/neosy/elengrab/internal/app/usecases/consts"
 	"github.com/neosy/elengrab/internal/app/usecases/dto"
 	"github.com/neosy/elengrab/internal/app/usecases/types"
 	iconfig "github.com/neosy/elengrab/internal/config"
@@ -85,13 +86,15 @@ func (uc *downloader) ScheduleDownloadList(
 		Items: make([]dto.ScheduleDownloadListResponseItem, 0, len(createdDownloads)),
 	}
 
+	skipAnimation := len(createdDownloads) > consts.MaxAnimatedDownloads
+
 	for _, download := range createdDownloads {
 		downloadInfo, err := uc.resolveActualDownloadInfoByDownload(ctx, download)
 		if err != nil {
 			continue
 		}
 
-		uc.broadcastMediaDownloadAdded(ctx, authCtx, downloadInfo)
+		uc.broadcastMediaDownloadAdded(ctx, authCtx, downloadInfo, skipAnimation)
 
 		resp.Items = append(resp.Items,
 			dto.ScheduleDownloadListResponseItem{

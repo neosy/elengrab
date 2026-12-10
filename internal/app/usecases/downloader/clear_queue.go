@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"uuid"
 
+	"github.com/neosy/elengrab/internal/app/usecases/consts"
 	dauth "github.com/neosy/elengrab/internal/domain/auth"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
 	ierrors "github.com/neosy/elengrab/internal/errors"
@@ -46,13 +47,15 @@ func (u *downloader) ClearUserDownloadQueue(
 		return nil
 	}
 
+	skipAnimation := len(tasks) > consts.MaxAnimatedDownloads
+
 	for _, task := range tasks {
 		download, err := u.download.FindByDownloadIDNoCache(ctx, task.DownloadID)
 		if err != nil || download == nil || download.Status != dtypes.MediaDownloadStatusPending {
 			continue
 		}
 
-		u.DeleteDownload(ctx, authCtx, task.DownloadID)
+		u.deleteDownload(ctx, authCtx, task.DownloadID, skipAnimation)
 	}
 
 	return nil
@@ -79,13 +82,15 @@ func (u *downloader) ClearAllDownloadQueues(
 		return nil
 	}
 
+	skipAnimation := len(tasks) > consts.MaxAnimatedDownloads
+
 	for _, task := range tasks {
 		download, err := u.download.FindByDownloadIDNoCache(ctx, task.DownloadID)
 		if err != nil || download == nil || download.Status != dtypes.MediaDownloadStatusPending {
 			continue
 		}
 
-		u.DeleteDownload(ctx, authCtx, task.DownloadID)
+		u.deleteDownload(ctx, authCtx, task.DownloadID, skipAnimation)
 	}
 
 	return nil
