@@ -31,7 +31,7 @@ func (uc *downloader) DeleteFailedMediaDownloads(ctx context.Context) error {
 				continue
 			}
 			uc.logger.Debug("Hard deleted download download", "downloadID", download.DownloadID)
-			uc.broadcastMediaDownloadDeleted(ctx, download)
+			uc.broadcastMediaDownloadDeleted(ctx, download, false)
 		}
 	}
 

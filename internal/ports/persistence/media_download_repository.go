@@ -39,6 +39,7 @@ type MediaDownloadRepository interface {
 	IterateAll(ctx context.Context, fn func(*ddownload.MediaDownload) error) error
 	IterateFileNames(ctx context.Context, includeDeleted bool, fn func(string) error) error
 	GetAllFileNames(ctx context.Context, includeDeleted bool) (map[string]struct{}, error)
+	GetAllIDs(ctx context.Context) ([]uuid.UUID, error)
 
 	IterateByIDs(ctx context.Context, ids []uuid.UUID, fn func(*ddownload.MediaDownload) error) error
 	GetByIDs(ctx context.Context, ids []uuid.UUID) ([]*ddownload.MediaDownload, error)

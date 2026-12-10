@@ -8,10 +8,12 @@
   - Added POST-based share request handling while preserving GET compatibility.
 - Added thumbnail extraction from audio files. [L227]
 - Added estimated download speed to the In Progress tab. #25
+- Added functionality to clear the download queue, removing downloads that are not currently being processed. [L230]
+- Added functionality to clear all incomplete downloads, including those currently being processed and failed downloads. [L231]
 
 ### 🖥️ UI / Frontend
 - Added external thumbnail support for In Progress downloads in list view when available. [L224]
-- Added a button to clear the download queue on the In Progress tab of My Downloads. [L230]
+- Added an Actions area to the In Progress tab on the My Downloads page, with buttons to clear the download queue and all downloads. [L230] [L231]
 
 ### 🔄 Changed
 - Changed duplicate removal to preserve the first registered file and remove subsequent duplicates. [L229]

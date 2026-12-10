@@ -40,15 +40,21 @@ func (uc *downloader) broadcastMediaDownloadAdded(
 	ctx context.Context,
 	authCtx dauth.AuthContext,
 	downloadInfo *dto.MediaDownloadInfo,
+	skipAnimation bool,
 ) {
 	if downloadInfo == nil {
 		return
 	}
 
+	downloadAdded := dto.MediaDownloadAdded{
+		DownloadInfo:  downloadInfo,
+		SkipAnimation: skipAnimation,
+	}
+
 	if !downloadInfo.Status.IsReady() {
 		if authCtx.HasSession() {
-			uc.broadcaster.BroadcastToAuthorized(authCtx, types.BroadcastEventTypeDownloadAdd, downloadInfo)
-			uc.broadcaster.BroadcastToViewAllAccess(ctx, authCtx.EventKey(), types.BroadcastEventTypeDownloadAdd, downloadInfo)
+			uc.broadcaster.BroadcastToAuthorized(authCtx, types.BroadcastEventTypeDownloadAdd, downloadAdded)
+			uc.broadcaster.BroadcastToViewAllAccess(ctx, authCtx.EventKey(), types.BroadcastEventTypeDownloadAdd, downloadAdded)
 			return
 		}
 
@@ -63,24 +69,25 @@ func (uc *downloader) broadcastMediaDownloadAdded(
 				ctx,
 				eventkey.NewEventKeyUserID(downloadInfo.UserID),
 				types.BroadcastEventTypeDownloadAdd,
-				downloadInfo,
+				downloadAdded,
 			)
 			return
 		}
 
 		if dauth.IsNotRegisteredUserID(downloadInfo.UserID) {
-			uc.broadcaster.Broadcast(types.BroadcastEventTypeDownloadAdd, downloadInfo)
+			uc.broadcaster.Broadcast(types.BroadcastEventTypeDownloadAdd, downloadAdded)
 			return
 		}
 	}
 
-	uc.broadcaster.BroadcastToUsersWithAccess(ctx, downloadInfo.UserID, types.BroadcastEventTypeDownloadAdd, downloadInfo)
+	uc.broadcaster.BroadcastToUsersWithAccess(ctx, downloadInfo.UserID, types.BroadcastEventTypeDownloadAdd, downloadAdded)
 }
 
 func (uc *downloader) broadcastMediaDownloadAddedForUser(
 	ctx context.Context,
 	userID uuid.UUID,
 	download *ddownload.MediaDownload,
+	skipAnimation bool,
 ) {
 	authCtx := dauth.AuthContext{
 		UserID: userID,
@@ -91,7 +98,7 @@ func (uc *downloader) broadcastMediaDownloadAddedForUser(
 		return
 	}
 
-	uc.broadcastMediaDownloadAdded(ctx, authCtx, downloadInfo)
+	uc.broadcastMediaDownloadAdded(ctx, authCtx, downloadInfo, skipAnimation)
 }
 
 func (uc *downloader) broadcastMediaDownloadUpdated(
@@ -257,13 +264,18 @@ func (uc *downloader) broadcastMediaDownloadStartRefreshing(
 	uc.broadcaster.BroadcastToUsersWithAccess(ctx, downloadInfo.UserID, types.BroadcastEventTypeDownloadStartRefreshing, downloadInfo)
 }
 
-func (uc *downloader) broadcastMediaDownloadDeleted(ctx context.Context, download *ddownload.MediaDownload) {
+func (uc *downloader) broadcastMediaDownloadDeleted(ctx context.Context, download *ddownload.MediaDownload, skipAnimation bool) {
 	if download == nil {
 		return
 	}
 
+	downloadDeleted := dto.MediaDownloadDeleted{
+		DownloadID:    download.DownloadID,
+		SkipAnimation: skipAnimation,
+	}
+
 	if download.UserID == nil || *download.UserID == uuid.Nil() {
-		uc.broadcaster.Broadcast(types.BroadcastEventTypeDownloadDelete, download.DownloadID)
+		uc.broadcaster.Broadcast(types.BroadcastEventTypeDownloadDelete, downloadDeleted)
 		return
 	}
 
@@ -272,12 +284,12 @@ func (uc *downloader) broadcastMediaDownloadDeleted(ctx context.Context, downloa
 			ctx,
 			eventkey.NewEventKeyUserID(*download.UserID),
 			types.BroadcastEventTypeDownloadDelete,
-			download.DownloadID,
+			downloadDeleted,
 		)
 		return
 	}
 
-	uc.broadcaster.BroadcastToUsersWithAccess(ctx, *download.UserID, types.BroadcastEventTypeDownloadDelete, download.DownloadID)
+	uc.broadcaster.BroadcastToUsersWithAccess(ctx, *download.UserID, types.BroadcastEventTypeDownloadDelete, downloadDeleted)
 
 }
 

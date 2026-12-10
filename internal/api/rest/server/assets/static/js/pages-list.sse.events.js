@@ -98,6 +98,7 @@ export function handleRowAdd(event, usernameFilter = "") {
         if (!shouldAddRow(data)) return;
 
         const owner = data.owner;
+        const skipAnimation = data.skipAnimation ?? false;
 
         if (usernameFilter && owner !== usernameFilter) {
             return;
@@ -145,9 +146,10 @@ export function handleRowAdd(event, usernameFilter = "") {
 
         // Let HTMX process this element and activate any hx-* attributes
         htmx.process(newEl);
-        newEl.classList.add('animated');
 
-        animateRowAdd(newEl, first);        
+        if (!skipAnimation) {
+            animateRowAdd(newEl, first);
+        }
     } catch (err) {
         console.error(`SSE "${event.type}" handler error:`, err);
     }
@@ -342,14 +344,20 @@ export function handleRowDelete(event) {
         const el = document.getElementById(DOM_IDS.row(data.itemId));
         if (!el) return;
 
+        const skipAnimation = data.skipAnimation ?? false;
+
         // No animation for users who prefer reduced motion
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             el.remove();
             return;
         }
 
-        animateRemoval(el);
+        if (skipAnimation) {
+            el.remove();
+            return;
+        }
 
+        animateRemoval(el);
     } catch (err) {
         console.error(`SSE "${event.type}" handler error:`, err);
     }

@@ -21,6 +21,15 @@ func (uc *downloader) DeleteDownload(
 	authCtx dauth.AuthContext,
 	downloadID uuid.UUID,
 ) error {
+	return uc.deleteDownload(ctx, authCtx, downloadID, false)
+}
+
+func (uc *downloader) deleteDownload(
+	ctx context.Context,
+	authCtx dauth.AuthContext,
+	downloadID uuid.UUID,
+	skipAnimation bool,
+) error {
 	if err := uc.validateWriteAccess(authCtx, types.BroadcastNotificationModuleResultRow); err != nil {
 		return err
 	}
@@ -97,7 +106,7 @@ func (uc *downloader) DeleteDownload(
 			uc.broadcastInProgressDownloadsCount(ctx, authCtx)
 		}
 
-		uc.broadcastMediaDownloadDeleted(ctx, download)
+		uc.broadcastMediaDownloadDeleted(ctx, download, skipAnimation)
 
 		response.needDeleteFileOnStorage = download.FileName != ""
 		response.FileName = download.FileName

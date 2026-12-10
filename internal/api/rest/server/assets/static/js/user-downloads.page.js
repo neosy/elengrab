@@ -150,7 +150,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initActionButtons(CLASS_SELECTORS.mediaResultActionButton,
         {
-            'in-progress-clear-queue': actions.clearDownloadQueue,
+            "in-progress-clear-queue": actions.clearDownloadQueue,
+            "in-progress-clear-incomplete": actions.clearIncompleteDownloads,
         },
     )
 

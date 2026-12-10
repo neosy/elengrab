@@ -98,7 +98,7 @@ func (uc *downloader) ScheduleUpload(
 
 	downloadInfo, _ := uc.resolveActualDownloadInfoByDownload(ctx, downloadUpdated)
 
-	uc.broadcastMediaDownloadAdded(ctx, authCtx, downloadInfo)
+	uc.broadcastMediaDownloadAdded(ctx, authCtx, downloadInfo, false)
 
 	return &dto.ScheduleUploadResponse{
 		DownloadID: download.DownloadID,

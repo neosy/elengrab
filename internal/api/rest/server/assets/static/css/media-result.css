@@ -406,21 +406,28 @@ img[data-src] {
 
 .media-result__actions {
     display: flex;
-    align-items: center;
-    justify-content: flex-end;
+
     gap: 8px;
     margin-bottom: 12px;
+
+    align-items: center;
+    justify-content: flex-end;
 }
 
 .media-result__action-button {
     min-height: 36px;
+
     padding: 0 16px;
+
     border: none;
     border-radius: 18px;
+
     background-color: var(--action-button-bg);
     color: var(--action-button-color);
+
     font-size: 14px;
     font-weight: 500;
+
     cursor: pointer;
     transition: background-color 0.2s;
 }
@@ -431,6 +438,11 @@ img[data-src] {
 
 .media-result__action-button:active {
     background-color: var(--action-button-active-bg);
+}
+
+.media-result__action-button:disabled {
+    cursor: wait;
+    opacity: 0.7;
 }
 
 .media-result__items {

@@ -186,3 +186,28 @@ func (u *MediaDownload) FindLastByChannelID(
 
 	return download, nil
 }
+
+func (uc *MediaDownload) GetUserIncompleteIDs(ctx context.Context, userID uuid.UUID) ([]uuid.UUID, error) {
+	repo := uc.downloadRepo().WithUser(userID)
+	repo = repo.WithStatus(dtypes.MediaDownloadIncompleteStatuses()...)
+
+	ids, err := repo.GetAllIDs(ctx)
+	if err != nil {
+		uc.logger.Warn("Failed to get user's incomplete downloads", "error", err)
+		return nil, err
+	}
+
+	return ids, err
+}
+
+func (uc *MediaDownload) GetAllIncompleteIDs(ctx context.Context) ([]uuid.UUID, error) {
+	repo := uc.downloadRepo().WithStatus(dtypes.MediaDownloadIncompleteStatuses()...)
+
+	ids, err := repo.GetAllIDs(ctx)
+	if err != nil {
+		uc.logger.Warn("Failed to get user's incomplete downloads", "error", err)
+		return nil, err
+	}
+
+	return ids, err
+}

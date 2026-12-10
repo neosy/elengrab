@@ -60,8 +60,8 @@ func (uc *DownloadTask) GetByTaskID(ctx context.Context, taskId uuid.UUID) (*ddo
 }
 
 func (uc *DownloadTask) GetUserQueue(ctx context.Context, userID uuid.UUID) ([]*ddownload.DownloadTask, error) {
+	var taskList []*ddownload.DownloadTask
 
-	taskList := make([]*ddownload.DownloadTask, 0)
 	repo := uc.taskRepo().WithUser(userID)
 	repo = repo.WithStatus(dtypes.MediaTaskStatusNew, dtypes.MediaTaskStatusPending)
 
@@ -85,7 +85,7 @@ func (uc *DownloadTask) GetUserQueue(ctx context.Context, userID uuid.UUID) ([]*
 }
 
 func (uc *DownloadTask) GetAllQueues(ctx context.Context) ([]*ddownload.DownloadTask, error) {
-	taskList := make([]*ddownload.DownloadTask, 0)
+	var taskList []*ddownload.DownloadTask
 
 	repo := uc.taskRepo().WithStatus(dtypes.MediaTaskStatusNew, dtypes.MediaTaskStatusPending)
 

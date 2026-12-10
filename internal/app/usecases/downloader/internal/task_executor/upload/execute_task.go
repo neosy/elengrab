@@ -89,7 +89,7 @@ func (uc *Executor) Execute(
 		return nil
 	}
 
-	uc.broadcaster.DownloadAdded(ctx, download.EnsureUserID(), download)
+	uc.broadcaster.DownloadAdded(ctx, download.EnsureUserID(), download, false)
 	uc.broadcaster.DownloadUpdated(ctx, task.DownloadID)
 	uc.broadcaster.DownloadsCountUpdated(ctx, download.EnsureUserID())
 
