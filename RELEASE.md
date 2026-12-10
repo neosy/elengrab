@@ -14,6 +14,7 @@
 ### 🖥️ UI / Frontend
 - Added external thumbnail support for In Progress downloads in list view when available. [L224]
 - Added an Actions area to the In Progress tab on the My Downloads page, with buttons to clear the download queue and all downloads. [L230] [L231]
+- Added user information and profile links to list view. [L232]
 
 ### 🔄 Changed
 - Changed duplicate removal to preserve the first registered file and remove subsequent duplicates. [L229]
