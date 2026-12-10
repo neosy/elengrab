@@ -4,6 +4,11 @@ const DIALOG_SELECTORS = {
     static: '[data-dialog-static]',
 };
 
+export const DIALOG_RESULTS = {
+    ok: "ok",
+    cancel: "cancel",
+};
+
 export function initDialogs() {
     document.addEventListener('click', (event) => {
         const openButton = event.target.closest(DIALOG_SELECTORS.open);

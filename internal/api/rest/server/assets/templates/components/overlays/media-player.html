@@ -1,3 +1,25 @@
+{{- define "media-player-info" }}
+            <div class="media-player__info">
+                <div class="media-player__info-title"></div>
+                <div class="media-player__info-queue">
+                    <span class="media-player__info-queue-position">
+                        Queue · <span class="media-player__info-queue-position-value"></span>
+                    </span>
+                    <div class="media-player__info-queue-controls">
+                        <button class="toggle-button-round media-player__info-queue-control media-player__info-queue-prev" title="Previous track" aria-label="Previous track">
+                            <span class="toggle-button-round__icon media-player__info-queue-control-icon">‹</span>
+                        </button>
+                        <button class="toggle-button-round media-player__info-queue-control media-player__info-queue-next" title="Next track" aria-label="Next track">
+                            <span class="toggle-button-round__icon media-player__info-queue-control-icon">›</span>
+                        </button>
+                    </div>
+                    <button class="toggle-button-round media-player__info-queue-toggle" title="Show playlist" aria-label="Show playlist">
+                        <span class="toggle-button-round__icon media-player__info-queue-toggle-icon">^</span>
+                    </button>
+                </div>
+            </div>
+{{- end }}
+
 {{- define "media-player" }}
     <div class="media-player" id="media-player">
         <div class="media-player__video" id="media-player-video">
@@ -11,13 +33,7 @@
                     <button class="media-player__control media-player__control--close" title="Close player" aria-label="Close player">×</button>
                 </div>
             </div>
-            <div class="media-player__info media-player__info--video">
-                <div class="media-player__info-title"></div>
-                <div class="media-player__info-queue">
-                    <span class="media-player__info-queue-position"></span>
-                    <button class="media-player__info-queue-toggle" title="Show playlist" aria-label="Show playlist"></button>
-                </div>
-            </div>
+            {{- template "media-player-info" . }}
         </div>
         <div class="media-player__audio" id="media-player-audio">
             <div class="media-player__wrapper">
@@ -27,9 +43,7 @@
                     <button class="media-player__control media-player__control--close" title="Close player" aria-label="Close player">×</button>
                 </div>
             </div>
-            <div class="media-player__info media-player__info--audio">
-                <div class="media-player__info-title"></div>
-            </div>
+            {{- template "media-player-info" . }}
         </div>
     </div>       
     <div class="media-player__playing-overlay media-player__playing-overlay--video" id="media-player-video-playing-overlay">

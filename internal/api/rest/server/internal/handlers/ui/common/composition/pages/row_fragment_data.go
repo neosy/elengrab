@@ -55,9 +55,10 @@ type RowFragmentValues struct {
 	MediaTitle string
 	MediaURL   string
 
-	Duration         string
-	ContentViewCount string
-	ContentTimeAgo   string
+	Duration          int
+	DurationFormatted string
+	ContentViewCount  string
+	ContentTimeAgo    string
 
 	WatchIndicatorEnabled bool
 	WatchPercent          float64
@@ -103,6 +104,8 @@ type RowFragmentValues struct {
 	AudioNoteIcon template.HTML
 	ShareLinkIcon template.HTML
 	WatchedIcon   template.HTML
+
+	AddToQueueIcon template.HTML
 
 	IsItemHTMXOptionRepeat bool
 	ResultRowFade          string

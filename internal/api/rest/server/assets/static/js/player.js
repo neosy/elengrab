@@ -3,17 +3,30 @@
 // Handles video/audio playback in modal overlay or bottom bar
 // -------------------------------------------------------------
 
-import { CLASS_NAMES as CONST_CLASS_NAMES, MEDIA_WATCH, EVENT_NAMES } from './constants.js';
+import { CLASS_NAMES as CONST_CLASS_NAMES, MEDIA_WATCH, EVENT_NAMES, STORAGE_KEYS } from './constants.js';
 import * as watchAPI from './watch-api.js';
 import * as playerUtils from './player-utils.js';
+import * as dialog from "./dialog.js"
+import { openConfirmDialog } from "./confirm-dialog.js"
+import {PlaybackQueue} from "./playback-queue.js";
+
+/**
+ * @typedef {import("./playback-queue.js").PlaybackQueueData} PlaybackQueueData
+ */
 
 const PLAYER_HASH = "#player"
+const PLAYBACK_QUEUE_VERSION = 1;
 
 const CLASS_NAMES = {
     ...CONST_CLASS_NAMES,
 
-    mediaResultRow: "media-result__row",
+    mediaPlayerQueue: "media-player--queue",
+    mediaPlayerQueueOpen: "media-player--queue-open",
+
+    mediaResultRow: CONST_CLASS_NAMES.mediaResult.row,
     rowPlayButton: "media-play-button",
+
+    thumbnailAddQueue: "media-result__thumbnail-toggle--add-queue",
 
     isPlayerAttached: "is-player-attached",
 
@@ -31,8 +44,13 @@ const CLASS_NAMES = {
     audioPlayerPortrait: "media-player__audio-player--portrait",
 
     videoPlayerOverlayTitle: "media-player__video-overlay-title",
-    videoPlayerTitle: "media-player__info-title",
-    audioPlayerTitle: "media-player__info-title",
+
+    mediaPlayerInfoTitle: "media-player__info-title",
+    mediaPlayerInfoQueue: "media-player__info-queue",
+    mediaPlayerInfoQueuePosition: "media-player__info-queue-position-value",
+    mediaPlayerInfoQueueToogle: "media-player__info-queue-toggle",
+    mediaPlayerInfoQueuePrev: "media-player__info-queue-prev",
+    mediaPlayerInfoQueueNext: "media-player__info-queue-next",
 
     playingDuration: "playing-overlay__duration-value",
     playingProgress: "playing-overlay__progress-value",
@@ -50,14 +68,20 @@ const CSS_VARIABLE_NAMES = {
 };
 
 const DOM_IDS = {
+    mediaPlayer: "media-player",
+
     videoPlayerContainer: "media-player-video",
     audioPlayerContainer: "media-player-audio",
 
     videoPlayingOverlay: "media-player-video-playing-overlay",
     audioPlayingOverlay: "media-player-audio-playing-overlay",
+
+    row: (id) => `row-${id}`,
 };
 
 const DOM_ELEMENTS = {
+    mediaPlayer: null,
+
     videoPlayerContainer: null,
     audioPlayerContainer: null,
 
@@ -67,6 +91,8 @@ const DOM_ELEMENTS = {
     videoPlayerOverlayTitle: null,
     videoPlayerTitle: null,
     audioPlayerTitle: null,
+    videoPlayerQueue: null,
+    audioPlayerQueue: null,
 
     videoPlayerMinimizeButton: null,
     videoPlayerCloseButton: null,
@@ -82,7 +108,8 @@ const DOM_ELEMENTS = {
     audioProgressValue: null,
 }  
 
-function initDomElements(elements = DOM_ELEMENTS) {    
+function initDomElements(elements = DOM_ELEMENTS) {   
+    elements.mediaPlayer = document.getElementById(DOM_IDS.mediaPlayer);
     elements.videoPlayerContainer = document.getElementById(DOM_IDS.videoPlayerContainer);
     elements.audioPlayerContainer = document.getElementById(DOM_IDS.audioPlayerContainer);
 
@@ -92,14 +119,16 @@ function initDomElements(elements = DOM_ELEMENTS) {
     if (elements.videoPlayerContainer) {
         elements.videoPlayer = elements.videoPlayerContainer.querySelector(CLASS_SELECTORS.videoPlayer);
         elements.videoPlayerOverlayTitle = elements.videoPlayerContainer.querySelector(CLASS_SELECTORS.videoPlayerOverlayTitle);
-        elements.videoPlayerTitle = elements.videoPlayerContainer.querySelector(CLASS_SELECTORS.videoPlayerTitle);
+        elements.videoPlayerTitle = elements.videoPlayerContainer.querySelector(CLASS_SELECTORS.mediaPlayerInfoTitle);
+        elements.videoPlayerQueue = elements.videoPlayerContainer.querySelector(CLASS_SELECTORS.mediaPlayerInfoQueue);
         elements.videoPlayerMinimizeButton = elements.videoPlayerContainer.querySelector(CLASS_SELECTORS.mediaPlayerMinimizeButton)
         elements.videoPlayerCloseButton = elements.videoPlayerContainer.querySelector(CLASS_SELECTORS.mediaPlayerCloseButton)
     }
 
     if (elements.audioPlayerContainer) {
         elements.audioPlayer = elements.audioPlayerContainer.querySelector(CLASS_SELECTORS.audioPlayer);
-        elements.audioPlayerTitle = elements.audioPlayerContainer.querySelector(CLASS_SELECTORS.audioPlayerTitle);
+        elements.audioPlayerTitle = elements.audioPlayerContainer.querySelector(CLASS_SELECTORS.mediaPlayerInfoTitle);
+        elements.audioPlayerQueue = elements.audioPlayerContainer.querySelector(CLASS_SELECTORS.mediaPlayerInfoQueue);
         elements.audioPlayerClickArea = elements.audioPlayerContainer.querySelector(CLASS_SELECTORS.mediaPlayerClickArea);
         elements.audioPlayerCloseButton = elements.audioPlayerContainer.querySelector(CLASS_SELECTORS.mediaPlayerCloseButton)
     }
@@ -115,26 +144,109 @@ function initDomElements(elements = DOM_ELEMENTS) {
     }
 }
 
-let watchTracker = null;
+/**
+ * @typedef {Object} PlaybackItem
+ * @property {string} id
+ * @property {string} url
+ * @property {string} title
+ * @property {number} duration
+ * @property {string} thumbnailUrl
+ * @property {boolean} thumbnailIsPortrait
+ * @property {boolean} isAudio
+*/
+
+/**
+ * Creates a playback item from a media result row.
+ *
+ * @param {HTMLElement} row
+ * @returns {PlaybackItem|null}
+ */
+function createPlaybackItem(row) {
+    const id = row.dataset.itemId;
+    const url = row.dataset.media;
+
+    if (!id || !url) return null;
+
+    return {
+        id: id,
+        url: url,
+        title: row.dataset.title || "",
+        duration: Number(row.dataset.duration) || 0,
+        thumbnailUrl: row.dataset.thumbnail || "",
+        thumbnailIsPortrait: row.dataset.thumbnailIsPortrait === "true",
+        isAudio: row.dataset.isAudio === "true",
+    };
+}
+
+class WatchTracker {
+    constructor() {
+        this.tracker = null;
+    }
+
+    init(player, itemId) {
+        if (!player) return;
+        if (this.tracker !== null) return;
+
+        this.tracker = new watchAPI.MediaWatchTracker(player, itemId);
+        this.tracker.init();
+    }
+
+    async destroy() {
+        if (this.tracker === null) return;
+
+        await this.tracker.destroy();
+        this.tracker = null;
+    }
+}
 
 const mediaPlayer = {
+    overlayTargetSelector: "",
+
     isAudio: false,
     isOpen: false,
 
     isPortrait: false,
 
+    playerContainer: null,
     player: null,
     playerTitle: null,
+    playerQueue: null,
 
+    playingItemId: "",
+
+    /** @type {HTMLElement|null} */
     playingRow: null,
-    rowItemId: "",
+
+    /** @type {PlaybackItem|null} */
+    playingItem: null,
+
+    queue: new PlaybackQueue({
+        version: PLAYBACK_QUEUE_VERSION,
+        storageKey: STORAGE_KEYS.playback.queue,
+    }),
+    watchTracker: new WatchTracker(),
+   
+    cleanupHandlers: null,
 
     unload() {
         this.player?.removeAttribute("src");
         this.player?.load();
     },
 
-    clear() {
+    /**
+     * Clears the media player state.
+     *
+     * @param {Object} [options]
+     * @param {boolean} [options.clearQueue=true] Whether to clear the playback queue.
+     */
+    clear(options = {}) {
+        const {
+            clearQueue = true,
+        } = options;
+
+        this.cleanupHandlers?.();
+        this.cleanupHandlers = null;
+
         this.isAudio = false;
         this.isOpen = false;
 
@@ -148,14 +260,235 @@ const mediaPlayer = {
                 this.player.pause();
             }    
 
+            this.playerContainer = null;
             this.player = null;
             this.playerTitle = null;
+            this.playerQueue = null
         }
 
+        this.playingItemId = "";
         this.playingRow = null;
-        this.rowItemId = "";
+        this.playingItem = null;
+
+        if (clearQueue) {
+            this.queue.clear();
+        }
 
         this.syncWithHash();
+    },
+
+    /**
+     * @param {HTMLElement|null} row
+     * @param {PlaybackItem|null} item
+     * @param {Object} [options]
+     * @param {boolean} [options.autoplay=true]
+     * @param {number} [options.playbackIndex] Index of the item in playbackOrder.
+     */
+    async play(row = null, item = null, options = {}) {
+        const videoPlayer = DOM_ELEMENTS.videoPlayer;
+        const audioPlayer = DOM_ELEMENTS.audioPlayer;
+
+        const {
+            autoplay = true,
+            playbackIndex = -1,
+        } = options;
+
+
+        if (!row && !item) return;
+
+        if (!row) {
+            row = document.getElementById(DOM_IDS.row(item.id));
+        }
+
+        if (row && !item) {
+            item = createPlaybackItem(row);
+        }
+
+        if (!item) return;
+
+        if (!this.queue.isEmpty() && this.playingItemId !== item.id && !this.queue.hasItem(item.id)) {
+            this.queue.addItem(item, true);
+        }
+
+        const needMinimized = this.isMinimizedVideoPlayer() || this.isAudioPlayer() || (!this.queue.isEmpty() && !this.playingItemId);
+
+        if (this.isOpen) {
+            const index = this.queue.playbackIndexToItemIndex(playbackIndex);
+            
+            let isSameItem = item.id === this.playingItemId;
+            if (!this.queue.isEmpty() && index !== -1) {
+                isSameItem = index === this.queue.currentIndex;
+            }
+
+            if (isSameItem) {
+                this.player.paused ? this.player.play() : this.player.pause();
+                return;
+            }
+
+            if (this.isAudio === item.isAudio) {
+                this.unload();
+                this.watchTracker.destroy();
+            } else {
+                await this.reset();
+            }
+        }
+
+        if (!this.queue.isEmpty()) {
+            let index = this.queue.playbackIndexToItemIndex(playbackIndex);
+            if (index === -1) {
+                index = this.queue.findItemIndex(item.id);
+            }
+            this.queue.setCurrentIndex(index)
+        }
+
+        let positionMs = 0;
+
+        if (this.queue.isEmpty() || this.playingItemId === item.id) {
+            positionMs = await watchAPI.getWatchPosition(item.id);
+
+            if (positionMs < MEDIA_WATCH.startThresholdMs) {
+                positionMs = 0;
+            }
+        }
+
+        if (this.playingRow) {
+            this.playingRow.classList.remove(CLASS_NAMES.player.isAttached);
+        }
+
+        if (row) {
+            row.classList.add(CLASS_NAMES.player.isAttached);
+        }
+
+        this.playingItem = item;
+        this.playingItemId = item.id;
+        this.playingRow = row;
+        this.isAudio = item.isAudio;
+        this.isPortrait = item.thumbnailIsPortrait;
+        this.playerContainer = this.isAudio ? DOM_ELEMENTS.audioPlayerContainer : DOM_ELEMENTS.videoPlayerContainer;
+        this.player = this.isAudio ? audioPlayer : videoPlayer;
+        this.playerTitle = this.isAudio ? DOM_ELEMENTS.audioPlayerTitle : DOM_ELEMENTS.videoPlayerTitle;
+        this.playerQueue = this.isAudio ? DOM_ELEMENTS.audioPlayerQueue : DOM_ELEMENTS.videoPlayerQueue;
+        this.player.controls = true;
+        this.player.autoplay = autoplay;
+        this.player.loop = this.queue.isEmpty() ? this.playingRow?.dataset.loop === "true" : false;
+
+        if (!this.isAudio) {
+            document.dispatchEvent(new Event(EVENT_NAMES.videoPlayerOpened));
+        }
+
+        this.player.addEventListener("loadedmetadata", () => {
+            if (positionMs > 0) {
+                this.player.currentTime = positionMs / 1000;
+            }
+        }, { once: true });
+
+        this.isOpen = true
+        this.player.src = item.url;
+
+        if (this.playerTitle) {
+            this.playerTitle.textContent = item.title;
+        }
+
+        this.syncWithHash();
+        this.initPlayerHandlers();
+
+        if (this.isAudio) {
+            this.player.style.backgroundImage = `url("${item.thumbnailUrl}")`;
+            this.player.classList.toggle(CLASS_NAMES.audioPlayerPortrait, this.isPortrait);
+
+            document.body.style.overflow = "";
+        } else {
+            this.updateBlockingState();
+
+            if (needMinimized && !this.isMinimizedVideoPlayer()) {
+                this.toggleMinimizeVideoPlayer();
+            }
+
+            if (DOM_ELEMENTS.videoPlayerOverlayTitle) {
+                DOM_ELEMENTS.videoPlayerOverlayTitle.textContent = item.title;
+            }
+        } 
+
+        this.player.focus({ preventScroll: true });
+
+        this.showPlayingOverlay();
+
+        requestAnimationFrame(() => {
+            document.body.classList.add(CLASS_NAMES.body.mediaPlayer);
+            document.body.classList.add(this.isAudio ? CLASS_NAMES.body.mediaPlayerAudio : CLASS_NAMES.body.mediaPlayerVideo);
+        });
+
+        this.updateBodyState();
+        this.updateQueuePositionUI();
+
+        if (item.id) {
+            this.watchTracker.init(this.player, item.id)
+        }
+    },
+
+    resetPlaybackState() {
+        history.replaceState(null, "", location.pathname + location.search);
+
+        if (this.playingRow) {
+            this.playingRow.classList.remove(CLASS_NAMES.player.isAttached);
+        }
+    },
+
+    resetPlayerUI() {
+        document.body.style.overflow = "";
+
+        document.body.classList.remove(CLASS_NAMES.body.mediaPlayer);
+        document.body.classList.remove(CLASS_NAMES.body.mediaPlayerVideo);
+        document.body.classList.remove(CLASS_NAMES.body.mediaPlayerAudio);
+        document.body.classList.remove(CLASS_NAMES.body.playerPaused);
+        document.body.classList.remove(CLASS_NAMES.body.playerSoundOn);
+
+        document.documentElement.classList.remove(CLASS_NAMES.ui.blockingActive);
+    },
+
+    async reset() {
+        if (this.player) {
+            if (!this.player.paused) {
+                this.player.pause();
+            }
+        }
+
+        this.resetPlaybackState();
+
+        this.clear({
+            clearQueue: false,
+        });
+
+        this.resetPlayerUI();
+
+        await this.watchTracker.destroy();
+    },
+
+    async close() {
+        if (this.player) {
+            if (!this.player.paused) {
+                this.player.pause();
+            }
+        }
+
+        this.resetPlaybackState();
+        this.toggleQueueListExpansionUI(false);
+
+        this.clear();
+
+        this.resetPlayerUI();
+
+        DOM_ELEMENTS.videoPlayerContainer?.classList.remove(CLASS_NAMES.videoPlayerMinimized);
+        DOM_ELEMENTS.mediaPlayer?.classList.remove(CLASS_NAMES.mediaPlayerQueue);
+
+        await this.watchTracker.destroy();
+    },
+
+    /**
+     * @returns {HTMLElement|null}
+     */
+    getOverlayTarget() {
+        return this.playingRow?.querySelector(this.overlayTargetSelector) ?? null;
     },
 
     isVideoPlayer() {
@@ -230,28 +563,334 @@ const mediaPlayer = {
         
         history.pushState({ player: true }, "", PLAYER_HASH);
     },
+
+    initVideoHandlers() {
+        if (!DOM_ELEMENTS.videoPlayerContainer) return;
+
+        const videoContainer = DOM_ELEMENTS.videoPlayerContainer;
+        const wrapper = videoContainer.querySelector(CLASS_SELECTORS.mediaPlayerWrapper);
+        if (!wrapper) return;
+
+        let controlsTimeout;
+
+        const showControls = () => {
+            if (!this.isOpen) {
+                return;
+            }
+
+            videoContainer.classList.add(CLASS_NAMES.showControls);
+
+            clearTimeout(controlsTimeout);
+
+            controlsTimeout = setTimeout(() => {
+                videoContainer.classList.remove(CLASS_NAMES.showControls);
+            }, 3000);
+        };
+
+        const handlePlay = () => {
+            showControls();
+            document.body.classList.remove(CLASS_NAMES.body.playerPaused);
+            this.updateBodyState();
+        };
+
+        const handlePause = () => {
+            showControls();
+            this.updateBodyState();
+        };
+
+        const handleVolumeChange = () => {
+            showControls();
+            this.updateBodyState();
+        };
+
+        const handleTimeUpdate = () => {
+            playerUtils.updateRemainingDuration(DOM_ELEMENTS.videoPlayingDuration, this.player)
+
+            playerUtils.updateProgress(
+                null,
+                DOM_ELEMENTS.videoProgressValue,
+                this.player,
+                {
+                    watchBuffer: CSS_VARIABLE_NAMES.watchBuffer,
+                    watchProgress: CSS_VARIABLE_NAMES.watchProgress,
+                }
+            )
+        }
+
+        const handleEnded = () => {
+            if (!this.queue.isEmpty()) {
+                this.playNext();
+            }
+        }
+
+        const handleNextTrack = () => {
+            mediaPlayer.playNext();
+        }
+
+        const handlePrevTrack = () => {
+            mediaPlayer.playPrev();
+        }
+
+        videoContainer.addEventListener("mouseenter", showControls);
+        this.player.addEventListener("mousemove", showControls);
+        this.player.addEventListener("play", handlePlay);
+        this.player.addEventListener("pause", handlePause);
+        this.player.addEventListener("click", showControls);
+        this.player.addEventListener("touchstart", showControls);
+        this.player.addEventListener("volumechange", handleVolumeChange);
+        this.player.addEventListener("timeupdate", handleTimeUpdate);
+        this.player.addEventListener("ended", handleEnded);
+
+        if ("mediaSession" in navigator) {
+            navigator.mediaSession.setActionHandler("nexttrack", handleNextTrack);
+            navigator.mediaSession.setActionHandler("previoustrack", handlePrevTrack);
+        }
+
+        showControls();
+        
+        this.cleanupHandlers = () => {
+            videoContainer.removeEventListener("mouseenter", showControls);
+            this.player.removeEventListener("mousemove", showControls);
+            this.player.removeEventListener("play", handlePlay);
+            this.player.removeEventListener("pause", handlePause);
+            this.player.removeEventListener("click", showControls);
+            this.player.removeEventListener("touchstart", showControls);
+            this.player.removeEventListener("volumechange", handleVolumeChange);
+            this.player.removeEventListener("timeupdate", handleTimeUpdate);
+            this.player.removeEventListener("ended", handleEnded);
+
+            if ("mediaSession" in navigator) {
+                navigator.mediaSession.setActionHandler("nexttrack", null);
+                navigator.mediaSession.setActionHandler("previoustrack", null);
+            }
+
+            clearTimeout(controlsTimeout);
+
+            videoContainer.classList.remove(CLASS_NAMES.showControls);
+        };
+    },
+
+    initAudioHandlers() {
+        const handlePlay = () => {
+            this.updateBodyState();
+        };
+
+        const handlePause = () => {
+            this.updateBodyState();
+        };
+
+        const handleVolumeChange = () => {
+            this.updateBodyState();
+        };
+
+        const handleTimeUpdate = () => {
+            playerUtils.updateRemainingDuration(DOM_ELEMENTS.audioPlayingDuration, this.player)
+
+            playerUtils.updateProgress(
+                null,
+                DOM_ELEMENTS.audioProgressValue,
+                this.player,
+                {
+                    watchBuffer: CSS_VARIABLE_NAMES.watchBuffer,
+                    watchProgress: CSS_VARIABLE_NAMES.watchProgress,
+                }
+            )
+        }
+
+        const handleEnded = () => {
+            if (!this.queue.isEmpty()) {
+                this.playNext();
+            }
+        }
+
+        const handleNextTrack = () => {
+            mediaPlayer.playNext();
+        }
+
+        const handlePrevTrack = () => {
+            mediaPlayer.playPrev();
+        }
+
+        this.player.addEventListener("play", handlePlay);
+        this.player.addEventListener("pause", handlePause);
+        this.player.addEventListener("volumechange", handleVolumeChange);
+        this.player.addEventListener("timeupdate", handleTimeUpdate);
+        this.player.addEventListener("ended", handleEnded);
+
+        if ("mediaSession" in navigator) {
+            navigator.mediaSession.setActionHandler("nexttrack", handleNextTrack);
+            navigator.mediaSession.setActionHandler("previoustrack", handlePrevTrack);
+        }
+
+        this.cleanupHandlers = () => {
+            this.player.removeEventListener("play", handlePlay);
+            this.player.removeEventListener("pause", handlePause);
+            this.player.removeEventListener("volumechange", handleVolumeChange);
+            this.player.removeEventListener("timeupdate", handleTimeUpdate);
+            this.player.removeEventListener("ended", handleEnded);
+
+            if ("mediaSession" in navigator) {
+                navigator.mediaSession.setActionHandler("nexttrack", null);
+                navigator.mediaSession.setActionHandler("previoustrack", null);
+            }
+        };
+    },
+
+    initPlayerHandlers() {
+        if (this.isAudio) {
+            this.initAudioHandlers();
+        } else {
+            this.initVideoHandlers();
+        }
+    },
+
+    /**
+     * Adds a media item to the playback queue.
+     *
+     * @param {HTMLElement} row Media item row element.
+     * @param {boolean} [next=false] Whether to add the item immediately after the current item.
+     */
+    addToQueue(row, next = false) {
+        const item = createPlaybackItem(row);
+        if (!item) return;
+
+        if (this.isOpen && this.queue.isEmpty() && this.playingItemId !== item.id) {
+            this.queue.addItem(this.playingItem);    
+        }
+
+        this.queue.addItem(item, next);
+
+        if (this.player) {
+            this.player.loop = false;
+        }
+
+        if (!this.isOpen) {
+            mediaPlayer.play(row, item, {autoplay: false});
+        }
+
+        this.updateQueuePositionUI();
+    },
+
+    /**
+     * @param {Object} [options]
+     * @param {boolean} [options.autoplay=true]
+     */
+    playNext(options = {}) {
+        let {
+            autoplay,
+        } = options;
+
+        if (!this.isOpen || this.queue.isEmpty()) {
+            return;
+        }
+        
+        const nextIndex = this.queue.nextIndex();
+        if (nextIndex === -1) return;
+
+        const nextItem = this.queue.findItemByIndex(nextIndex);
+        if (!nextItem) return;
+
+        if (!autoplay) {
+            autoplay = this.player && !this.player.paused;
+        }
+
+        this.play(null, nextItem, 
+            {
+                autoplay: autoplay,
+                playbackIndex: this.queue.itemIndexToPlaybackIndex(nextIndex),
+            },
+        );
+    },
+
+    /**
+     * @param {Object} [options]
+     * @param {boolean} [options.autoplay=true]
+     */
+    playPrev(options = {}) {
+        let {
+            autoplay,
+        } = options;
+
+        if (!this.isOpen || this.queue.isEmpty()) {
+            return;
+        }
+
+        const prevIndex = this.queue.prevIndex();
+        if (prevIndex === -1) return;
+
+        const prevItem = this.queue.findItemByIndex(prevIndex);
+        if (!prevItem) return;
+
+        if (!autoplay) {
+            autoplay = this.player && !this.player.paused;
+        }
+
+        this.play(null, prevItem, 
+            {
+                autoplay: autoplay,
+                playbackIndex: this.queue.itemIndexToPlaybackIndex(prevIndex),
+            },
+        );
+    },
+
+    showPlayingOverlay() {
+        const overlayTarget = this.getOverlayTarget();
+
+        if (!overlayTarget) return;
+
+        if (this.isAudio) {
+            showAudioPlayingOverlay(overlayTarget);
+        } else {
+            showVideoPlayingOverlay(overlayTarget);
+        }
+    },
+
+    /**
+     * Updates the playback queue position.
+     */
+    updateQueuePositionUI() {
+        DOM_ELEMENTS.mediaPlayer?.classList.toggle(CLASS_NAMES.mediaPlayerQueue, !this.queue.isEmpty());
+
+        const elInfoPosition = this.playerContainer?.querySelector(CLASS_SELECTORS.mediaPlayerInfoQueuePosition);
+
+        if (elInfoPosition) {
+            elInfoPosition.textContent = `${this.queue.currentNumber()} / ${this.queue.count()}`;
+        }
+
+    },
+
+    /**
+     * Toggles or sets the playback queue list expansion.
+     *
+     * @param {boolean} [expanded] Whether to expand or collapse the queue list.
+     * @returns {boolean} Whether the queue list is expanded.
+     */
+    toggleQueueListExpansionUI(expanded) {
+        if (!DOM_ELEMENTS.mediaPlayer) return;
+
+        const isQueueOpen = DOM_ELEMENTS.mediaPlayer.classList.toggle(CLASS_NAMES.mediaPlayerQueueOpen, expanded);
+
+        console.log(isQueueOpen ? "Queue opened" : "Queue closed");
+
+        return isQueueOpen ?? false;
+    },
+
+    /**
+     * Checks whether the playback queue list is expanded.
+     *
+     * @returns {boolean} Whether the queue list is expanded.
+     */
+    isQueueListExpanded() {
+        return this.playerContainer?.classList.contains(CLASS_NAMES.mediaPlayerQueueOpen) ?? false;
+    },    
 };
-
-function initWatchTracker(player, itemId) {
-    if (!player) return;
-    if (watchTracker !== null) return;
-
-    watchTracker = new watchAPI.MediaWatchTracker(player, itemId);
-    watchTracker.init();        
-}
-
-async function destroyWatchTracker() {
-    if (watchTracker === null) return;
-
-    await watchTracker.destroy();
-    watchTracker = null;
-}
 
 /**
  * @param {HTMLElement} playerContainer Media player container.
- * @param {string} overlayTargetClassName Class name of the element to move the audio overlay into.
+ * @param {string} overlayTargetSelector CSS selector of the element to move the audio overlay into.
+ * @returns {{addToQueue: (row: HTMLElement, next?: boolean) => void}} Player methods.
  */
-export function initPlayer(playerContainer, overlayTargetClassName) {
+export function initPlayer(playerContainer, overlayTargetSelector) {
     if (!playerContainer) return;
 
     initDomElements();
@@ -263,22 +902,50 @@ export function initPlayer(playerContainer, overlayTargetClassName) {
 
     if (!videoContainer || !audioContainer || !videoPlayer || !audioPlayer) return;
 
+    mediaPlayer.overlayTargetSelector = overlayTargetSelector;
     mediaPlayer.syncWithHash();
 
-    let cleanupHandlers = null;
+    const closePlayer = async () => {
+        let shouldClose = true;
+
+        if (!mediaPlayer.queue.isEmpty()) {
+            const result = await openConfirmDialog({
+                name: "close-player",
+                title: "The queue will be cleared",
+                message: "Close the player?",
+                confirmText: "Close player",
+            });
+
+            shouldClose = result === dialog.DIALOG_RESULTS.ok;
+        }
+
+        if (shouldClose) {
+            await mediaPlayer.close();
+        }
+    };
 
     DOM_ELEMENTS.videoPlayerCloseButton.addEventListener("click", closePlayer);
     DOM_ELEMENTS.videoPlayerMinimizeButton.addEventListener("click", () => mediaPlayer.toggleMinimizeVideoPlayer());
     DOM_ELEMENTS.audioPlayerCloseButton.addEventListener("click", closePlayer);
 
     document.addEventListener("click", async (event) => {
+        const addQueueBtn = event.target.closest(CLASS_SELECTORS.thumbnailAddQueue);
+        if (addQueueBtn) {
+            const row = addQueueBtn.closest(CLASS_SELECTORS.mediaResultRow);
+            if (!row) return;
+
+            mediaPlayer.addToQueue(row);
+
+            return;
+        }
+
         const playBtn = event.target.closest(CLASS_SELECTORS.rowPlayButton);
         if (!playBtn) return;
 
         const row = playBtn.closest(CLASS_SELECTORS.mediaResultRow);
         if (!row) return;
 
-        openPlayer(row);
+        mediaPlayer.play(row);
     });
 
     // Handle middle-click on play button to open in new tab (for videos only)
@@ -305,18 +972,19 @@ export function initPlayer(playerContainer, overlayTargetClassName) {
 
     // Close overlay on background click (video only)
     videoContainer.addEventListener("click", (event) => {
-        if (event.target === videoContainer) closePlayer();
+        if (event.target === videoContainer) mediaPlayer.close();
     });
+
 
     // Global ESC handler
     document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" &&  mediaPlayer.isFullVideoPlayer()) closePlayer();
+        if (event.key === "Escape" &&  mediaPlayer.isFullVideoPlayer()) mediaPlayer.close();
     });
 
     // Close the full video player when its hash is removed or changed.
     window.addEventListener("hashchange", () => {
         if (mediaPlayer.isFullVideoPlayer() && !mediaPlayer.isHash()) {
-            closePlayer();
+            mediaPlayer.close();
         }
     });
 
@@ -336,285 +1004,38 @@ export function initPlayer(playerContainer, overlayTargetClassName) {
         }
     });
 
-    async function openPlayer(row) {
-        const itemId = row.dataset.itemId;
-        const itemIsAudio = row.dataset.isAudio === "true";
-        const itemIsPortrait = row.dataset.thumbnailIsPortrait === "true";
-        const needMinimized = mediaPlayer.isMinimizedVideoPlayer() || mediaPlayer.isAudioPlayer();
+    videoContainer.querySelector(CLASS_SELECTORS.mediaPlayerInfoQueueToogle)?.addEventListener("click", () => {
+        mediaPlayer.toggleQueueListExpansionUI();
+    });
+    audioContainer.querySelector(CLASS_SELECTORS.mediaPlayerInfoQueueToogle)?.addEventListener("click", () => {
+        mediaPlayer.toggleQueueListExpansionUI();
+    });
 
-        if (mediaPlayer.isOpen) {
-            if (itemId === mediaPlayer.rowItemId) {
-                mediaPlayer.player.paused ? mediaPlayer.player.play() : mediaPlayer.player.pause();
-                return;
-            }
+    videoContainer.querySelector(CLASS_SELECTORS.mediaPlayerInfoQueuePrev)?.addEventListener("click", () => {
+        mediaPlayer.playPrev();
+    });
+    audioContainer.querySelector(CLASS_SELECTORS.mediaPlayerInfoQueuePrev)?.addEventListener("click", () => {
+        mediaPlayer.playPrev();
+    });
 
-            if (mediaPlayer.isAudio != itemIsAudio) {
-                await closePlayer(false);
-            } else {
-                mediaPlayer.unload();
-                destroyWatchTracker();
-            }
-        }
+    videoContainer.querySelector(CLASS_SELECTORS.mediaPlayerInfoQueueNext)?.addEventListener("click", () => {
+        mediaPlayer.playNext();
+    });
+    audioContainer.querySelector(CLASS_SELECTORS.mediaPlayerInfoQueueNext)?.addEventListener("click", () => {
+        mediaPlayer.playNext();
+    });
 
-        if (mediaPlayer.playingRow) {
-            mediaPlayer.playingRow.classList.remove(CLASS_NAMES.player.isAttached);
-        }
-
-        mediaPlayer.rowItemId = itemId;
-        mediaPlayer.playingRow = row;
-
-        mediaPlayer.playingRow.classList.add(CLASS_NAMES.player.isAttached);
-
-        const mediaURL = mediaPlayer.playingRow.dataset.media;
-        if (!mediaURL) return;
-
-        const mediaTitle = mediaPlayer.playingRow.dataset.title || "";
-        const thumbnailURL = mediaPlayer.playingRow.dataset.thumbnail || "";
-
-        mediaPlayer.isAudio = itemIsAudio;
-        mediaPlayer.isPortrait = itemIsPortrait;
-
-        if (!mediaPlayer.isAudio) {
-            mediaPlayer.player = videoPlayer;
-            mediaPlayer.playerTitle = DOM_ELEMENTS.videoPlayerTitle;
-            document.dispatchEvent(new Event(EVENT_NAMES.videoPlayerOpened));
-        } else {
-            mediaPlayer.player = audioPlayer;
-            mediaPlayer.playerTitle = DOM_ELEMENTS.audioPlayerTitle;
-        }
-
-        const shouldLoop = mediaPlayer.playingRow.dataset.loop === "true";
-
-        let positionMs = await watchAPI.getWatchPosition(itemId);
-
-        if (positionMs < MEDIA_WATCH.startThresholdMs) {
-            positionMs = 0;
-        }
-
-        mediaPlayer.player.controls = true;
-        mediaPlayer.player.autoplay = true;
-        mediaPlayer.player.loop = shouldLoop;
-
-        mediaPlayer.player.addEventListener("loadedmetadata", () => {
-            if (positionMs > 0) {
-                mediaPlayer.player.currentTime = positionMs / 1000;
-            }
-        }, { once: true });
-
-        mediaPlayer.isOpen = true
-        mediaPlayer.player.src = mediaURL;
-
-        if (mediaPlayer.playerTitle) {
-            mediaPlayer.playerTitle.textContent = mediaTitle;
-        }
-
-        mediaPlayer.syncWithHash();
-
-        if (mediaPlayer.isAudio) {
-            cleanupHandlers = initAudioHandlers();
-
-            mediaPlayer.player.style.backgroundImage = `url("${thumbnailURL}")`;
-            mediaPlayer.player.classList.toggle(CLASS_NAMES.audioPlayerPortrait, mediaPlayer.isPortrait);
-
-            mediaPlayer.player.focus({ preventScroll: true });
-
-            document.body.style.overflow = "";
-
-            const overlayTarget = mediaPlayer.playingRow.querySelector(`.${overlayTargetClassName}`);
-            if (overlayTarget) {
-                showAudioPlayingOverlay(overlayTarget);
-            }
-
-            requestAnimationFrame(() => {
-                document.body.classList.add(CLASS_NAMES.body.mediaPlayer);
-                document.body.classList.add(CLASS_NAMES.body.mediaPlayerAudio);
-            });
-        } else {
-            mediaPlayer.updateBlockingState();
-            
-            cleanupHandlers = initVideoHandlers();
-
-            if (needMinimized && !mediaPlayer.isMinimizedVideoPlayer()) {
-                mediaPlayer.toggleMinimizeVideoPlayer();
-            }
-
-            const overlayTarget = mediaPlayer.playingRow.querySelector(`.${overlayTargetClassName}`);
-            if (overlayTarget) {
-                showVideoPlayingOverlay(overlayTarget);
-            }
-
-            requestAnimationFrame(() => {
-                document.body.classList.add(CLASS_NAMES.body.mediaPlayer);
-                document.body.classList.add(CLASS_NAMES.body.mediaPlayerVideo);
-            });
-
-            mediaPlayer.player.focus({ preventScroll: true });
-
-            if (DOM_ELEMENTS.videoPlayerOverlayTitle) {
-                DOM_ELEMENTS.videoPlayerOverlayTitle.textContent = mediaTitle;
-            }
-        }
-
-        if (itemId) {
-            initWatchTracker(mediaPlayer.player, itemId)
-        }
-    }
-
-    async function closePlayer(fullReset = false) {
-        if (mediaPlayer.player !== null) {
-            if (!mediaPlayer.player.paused) {
-                await mediaPlayer.player.pause();
-            }
-        }
-
-        history.replaceState(null, "", location.pathname + location.search);
-
-        if (mediaPlayer.playingRow) {
-            mediaPlayer.playingRow.classList.remove(CLASS_NAMES.player.isAttached);
-        }
-
-        cleanupHandlers?.();
-        cleanupHandlers = null;
-
-        mediaPlayer.clear();
-
-        document.body.style.overflow = "";
-
-        document.body.classList.remove(CLASS_NAMES.body.mediaPlayer);
-        document.body.classList.remove(CLASS_NAMES.body.mediaPlayerVideo);
-        document.body.classList.remove(CLASS_NAMES.body.mediaPlayerAudio);
-        document.body.classList.remove(CLASS_NAMES.body.playerPaused);
-        document.body.classList.remove(CLASS_NAMES.body.playerSoundOn);
-
-        document.documentElement.classList.remove(CLASS_NAMES.ui.blockingActive);
-
-        if (fullReset) {
-            DOM_ELEMENTS.videoPlayerContainer.classList.remove(CLASS_NAMES.videoPlayerMinimized);
-        }
-
-        destroyWatchTracker();
-    }
-}
-
-function initVideoHandlers() {
-    if (!DOM_ELEMENTS.videoPlayerContainer) return;
-
-    const videoContainer = DOM_ELEMENTS.videoPlayerContainer;
-
-    const wrapper = videoContainer.querySelector(CLASS_SELECTORS.mediaPlayerWrapper);
-
-    if (!wrapper) return;
-
-    let controlsTimeout;
-
-    const showControls = () => {
-        if (!mediaPlayer.isOpen) {
-            return;
-        }
-
-        videoContainer.classList.add(CLASS_NAMES.showControls);
-
-        clearTimeout(controlsTimeout);
-
-        controlsTimeout = setTimeout(() => {
-            videoContainer.classList.remove(CLASS_NAMES.showControls);
-        }, 3000);
-    };
-
-    const handlePlay = () => {
-        showControls();
-        document.body.classList.remove(CLASS_NAMES.body.playerPaused);
-        mediaPlayer.updateBodyState();
-    };
-
-    const handlePause = () => {
-        showControls();
-        mediaPlayer.updateBodyState();
-    };
-
-    const handleVolumeChange = () => {
-        showControls();
-        mediaPlayer.updateBodyState();
-    };
-
-    const handleTimeUpdate = () => {
-        playerUtils.updateRemainingDuration(DOM_ELEMENTS.videoPlayingDuration, mediaPlayer.player)
-
-        playerUtils.updateProgress(
-            null,
-            DOM_ELEMENTS.videoProgressValue,
-            mediaPlayer.player,
+    if (!mediaPlayer.queue.isEmpty()) {
+        mediaPlayer.play(null, mediaPlayer.queue.currentOrFirstItem(), 
             {
-                watchBuffer: CSS_VARIABLE_NAMES.watchBuffer,
-                watchProgress: CSS_VARIABLE_NAMES.watchProgress,
-            }
-        )
+                playbackIndex: mediaPlayer.queue.currentPlaybackIndex(),
+                autoplay: false
+            },
+        );
     }
 
-    videoContainer.addEventListener("mouseenter", showControls);
-    mediaPlayer.player.addEventListener("mousemove", showControls);
-    mediaPlayer.player.addEventListener("play", handlePlay);
-    mediaPlayer.player.addEventListener("pause", handlePause);
-    mediaPlayer.player.addEventListener("click", showControls);
-    mediaPlayer.player.addEventListener("touchstart", showControls);
-    mediaPlayer.player.addEventListener("volumechange", handleVolumeChange);
-    mediaPlayer.player.addEventListener("timeupdate", handleTimeUpdate);
-
-    showControls();
-    
-    return () => {
-        videoContainer.removeEventListener("mouseenter", showControls);
-        mediaPlayer.player.removeEventListener("mousemove", showControls);
-        mediaPlayer.player.removeEventListener("play", handlePlay);
-        mediaPlayer.player.removeEventListener("pause", handlePause);
-        mediaPlayer.player.removeEventListener("click", showControls);
-        mediaPlayer.player.removeEventListener("touchstart", showControls);
-        mediaPlayer.player.removeEventListener("volumechange", handleVolumeChange);
-        mediaPlayer.player.removeEventListener("timeupdate", handleTimeUpdate);
-
-        clearTimeout(controlsTimeout);
-
-        videoContainer.classList.remove(CLASS_NAMES.showControls);
-    };
-}
-
-function initAudioHandlers() {
-    const handlePlay = () => {
-        mediaPlayer.updateBodyState();
-    };
-
-    const handlePause = () => {
-        mediaPlayer.updateBodyState();
-    };
-
-    const handleVolumeChange = () => {
-        mediaPlayer.updateBodyState();
-    };
-
-    const handleTimeUpdate = () => {
-        playerUtils.updateRemainingDuration(DOM_ELEMENTS.audioPlayingDuration, mediaPlayer.player)
-
-        playerUtils.updateProgress(
-            null,
-            DOM_ELEMENTS.audioProgressValue,
-            mediaPlayer.player,
-            {
-                watchBuffer: CSS_VARIABLE_NAMES.watchBuffer,
-                watchProgress: CSS_VARIABLE_NAMES.watchProgress,
-            }
-        )
-    }
-
-    mediaPlayer.player.addEventListener("play", handlePlay);
-    mediaPlayer.player.addEventListener("pause", handlePause);
-    mediaPlayer.player.addEventListener("volumechange", handleVolumeChange);
-    mediaPlayer.player.addEventListener("timeupdate", handleTimeUpdate);
-
-    return () => {
-        mediaPlayer.player.removeEventListener("play", handlePlay);
-        mediaPlayer.player.removeEventListener("pause", handlePause);
-        mediaPlayer.player.removeEventListener("volumechange", handleVolumeChange);
-        mediaPlayer.player.removeEventListener("timeupdate", handleTimeUpdate);
+    return {
+        addToQueue: mediaPlayer.addToQueue.bind(mediaPlayer),
     };
 }
 

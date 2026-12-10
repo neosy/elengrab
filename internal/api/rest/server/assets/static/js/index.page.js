@@ -17,8 +17,9 @@ import * as grabForm from './pages-list.grab-form.js';
 import * as search from './pages-list.search.js';
 import { CONTENT_TYPES, VIEW_MODES } from './pages-list.dom.js';
 import {  CLASS_NAMES, CLASS_SELECTORS, DOM_ELEMENTS, initDomElements } from "./index-page.dom.js";
-import { initUploadFileDialog } from "upload-file-dialog.js";
-import { initDownloadListDialog } from "download-list-dialog.js";
+import { initConfirmDialog } from "./confirm-dialog.js"
+import { initUploadFileDialog } from "./upload-file-dialog.js";
+import { initDownloadListDialog } from "./download-list-dialog.js";
 
 // Global variables
 let searchInputClearButton = null;
@@ -58,6 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Init dialogs
     dialog.initDialogs();
+    initConfirmDialog();
     const uploadFileDialog = initUploadFileDialog(API_PATHS.downloaderUpload);
     initDownloadListDialog({
         fetchUrl: API_PATHS.downloaderExtract,
@@ -74,14 +76,14 @@ document.addEventListener('DOMContentLoaded', () => {
     initMenus();
     
     // Init inline media player
-    initPlayer(DOM_ELEMENTS.mediaPlayer, CLASS_NAMES.mediaResultRowThumbnailImageWrapper);
+    const mediaPlayer = initPlayer(DOM_ELEMENTS.mediaPlayer, CLASS_SELECTORS.mediaResultRowThumbnailImageWrapper);
 
     // Init search elements
     const searching = search.initSearching();
     searchInputClearButton = searching.clearButton;
 
     // Initialize video preview player
-    videoPreview.initVideoPreview();
+    videoPreview.initVideoPreview(mediaPlayer.addToQueue);
     videoPreview.initVideoPreviewHover(
         DOM_ELEMENTS.result,
         CLASS_NAMES.mediaResultRow, CLASS_NAMES.mediaResultRowThumbnailImageWrapper
@@ -93,7 +95,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Lazy-load video thumbnails.
     const thumbnailLazyImages = view.initLazyImages({
-        containerSelector: CLASS_SELECTORS.mediaResultThumbnailPlayButton,
+        containerSelector: CLASS_SELECTORS.mediaResultRowThumbnailImageWrapper,
+        placeholderSelector: CLASS_SELECTORS.mediaResultThumbnailPlaceholder,
+    });
+    const thumbnailBgLazyImages = view.initLazyImages({
+        containerSelector: CLASS_SELECTORS.mediaResultRowThumbnailBackground,
         placeholderSelector: CLASS_SELECTORS.mediaResultThumbnailPlaceholder,
     });
 
@@ -111,6 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const lazyObservers= [
                 thumbnailLazyImages,
+                thumbnailBgLazyImages,
                 avatarLazyImages,
             ];
 
