@@ -15,6 +15,13 @@ var userDownloadsContentTypeActionOptions = map[dtypes.QueryMediaContentType][]a
 			},
 			needCurrentUserPage: true,
 		},
+		{
+			action: types.ActionItem{
+				Action: "in-progress-clear-incomplete",
+				Label:  "Clear All",
+			},
+			needCurrentUserPage: true,
+		},
 	},
 }
 

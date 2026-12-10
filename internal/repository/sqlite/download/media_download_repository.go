@@ -936,6 +936,91 @@ func (r *MediaDownloadRepository) GetDeleted(ctx context.Context, from, to *time
 	return downloads, nil
 }
 
+func (r *MediaDownloadRepository) GetAllIDs(ctx context.Context) ([]uuid.UUID, error) {
+	var eDownload edownload.MediaDownload
+
+	var sqlWhere = squirrel.And{}
+	if len(r.queryOptions.statuses) > 0 {
+		statusStrings := r.downloadStatusesToStrings(r.queryOptions.statuses)
+		sqlWhere = append(sqlWhere, squirrel.Eq{
+			eDownload.FieldName(&eDownload.Status): statusStrings,
+		})
+	}
+
+	for name, filter := range r.queryOptions.Filters {
+		switch name {
+		case "":
+			continue
+		case eDownload.FieldName(&eDownload.UserID):
+			userID, ok := filter.Condition().Value().(uuid.UUID)
+			if !ok {
+				return nil, fmt.Errorf("expected uuid.UUID, got %T", filter.Condition().Value())
+			}
+			sqlWhere = append(sqlWhere, squirrel.Eq{eDownload.FieldName(&eDownload.UserID): userID.String()})
+		default:
+			sqlWhere = append(sqlWhere, filter.PrepareForSql().SqlCondition())
+		}
+	}
+
+	if r.queryOptions.partialHash != nil {
+		fieldName := eDownload.FieldName(&eDownload.PartialHash)
+		if *r.queryOptions.partialHash == nil {
+			sqlWhere = append(sqlWhere, squirrel.Expr(fieldName+" IS NULL"))
+		} else {
+			sqlWhere = append(sqlWhere, squirrel.Eq{fieldName: **r.queryOptions.partialHash})
+		}
+	}
+
+	if !r.queryOptions.includeDeleted {
+		sqlWhere = append(sqlWhere, squirrel.Eq{eDownload.FieldName(&eDownload.DeletedAt): nil})
+	}
+
+	orderBys := r.queryOptions.OrderBys
+	if len(orderBys) == 0 {
+		orderBys = dbutils.SortBy(eDownload.FieldName(&eDownload.CreatedAt), dbutils.OrderDescending).List()
+	}
+
+	qb := squirrel.Select(eDownload.FieldName(&eDownload.DownloadID)).
+		From(eDownload.TableName()).
+		Where(sqlWhere).
+		OrderBy(orderBys.Query()).
+		PlaceholderFormat(squirrel.Dollar)
+
+	if r.queryOptions.Limit != nil && *r.queryOptions.Limit > 0 {
+		qb = qb.Limit(*r.queryOptions.Limit)
+	}
+
+	sqlQuery, args, err := qb.ToSql()
+	if err != nil {
+		return nil, fmt.Errorf("error generating SQL: %v", err)
+	}
+
+	// Execute the query
+	db := dbexec.Resolve(ctx, r.dbEntry)
+	rows, err := db.QueryContext(ctx, sqlQuery, args...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var ids []uuid.UUID
+
+	if rows != nil {
+		var downloadID uuid.UUID
+
+		for rows.Next() {
+			err := rows.Scan(&downloadID)
+			if err != nil {
+				return nil, err
+			}
+
+			ids = append(ids, downloadID)
+		}
+	}
+
+	return ids, nil
+}
+
 func (r *MediaDownloadRepository) Tx(ctx context.Context, fn func(ctx context.Context) error) error {
 	return dbexec.Tx(ctx, r.dbEntry, fn)
 }

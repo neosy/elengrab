@@ -35,10 +35,10 @@ func (h *DownloaderHandlers) ClearQueueHandler(ctx *fasthttp.RequestCtx) {
 		return
 	}
 
-	scope := types.ParseClearQueueScopeOrDefault(req.Scope)
+	scope := types.ParseClearScopeOrDefault(req.Scope)
 
 	switch scope {
-	case types.ClearQueueScopeCurrentUser:
+	case types.ClearScopePageUser:
 		user, err := h.authWeb.GetByLogin(ctx, req.UserName)
 		if err != nil {
 			fasthttpx.WriteErrorx(ctx, apierrors.ErrUserNameIsIncorrect.Wrap(err))
@@ -49,7 +49,7 @@ func (h *DownloaderHandlers) ClearQueueHandler(ctx *fasthttp.RequestCtx) {
 			nfasthttp.WriteErrorx(ctx, err)
 			return
 		}
-	case types.ClearQueueScopeAll:
+	case types.ClearScopeAll:
 		err := h.downloader.ClearAllDownloadQueues(ctx, authCtx)
 		if err != nil {
 			nfasthttp.WriteErrorx(ctx, err)

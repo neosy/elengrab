@@ -107,6 +107,12 @@ func (v MediaDownloadStatus) IsProcessing() bool {
 	return exists
 }
 
+// IsIncomplete returns true when the download status indicates that the media is not yet ready for use.
+func (v MediaDownloadStatus) IsIncomplete() bool {
+	_, exists := incompleteStatusesByStatus[v]
+	return exists
+}
+
 // Exists returns true if the MediaDownloadStatus is valid.
 func (v MediaDownloadStatus) Exists() bool {
 	_, exists := mediaDownloadStatusNameByStatus[v]

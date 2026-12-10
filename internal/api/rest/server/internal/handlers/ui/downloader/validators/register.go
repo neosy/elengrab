@@ -12,5 +12,5 @@ func (v *Validators) register() {
 	v.Validate.RegisterValidation("visibility", dtypes.ValidateMediaVisibility)
 	v.Validate.RegisterValidation("contentType", dtypes.ValidateQueryMediaContentType)
 	v.Validate.RegisterValidation("viewMode", dtypes.ValidateQueryMediaViewMode)
-	v.Validate.RegisterValidation("clearQueueScope", types.ValidateClearQueueScope)
+	v.Validate.RegisterValidation("clearScope", types.ValidateClearScope)
 }
