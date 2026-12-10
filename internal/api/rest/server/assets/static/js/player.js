@@ -340,6 +340,7 @@ export function initPlayer(playerContainer, overlayTargetClassName) {
         const itemId = row.dataset.itemId;
         const itemIsAudio = row.dataset.isAudio === "true";
         const itemIsPortrait = row.dataset.thumbnailIsPortrait === "true";
+        const needMinimized = mediaPlayer.isMinimizedVideoPlayer() || mediaPlayer.isAudioPlayer();
 
         if (mediaPlayer.isOpen) {
             if (itemId === mediaPlayer.rowItemId) {
@@ -432,6 +433,10 @@ export function initPlayer(playerContainer, overlayTargetClassName) {
             mediaPlayer.updateBlockingState();
             
             cleanupHandlers = initVideoHandlers();
+
+            if (needMinimized && !mediaPlayer.isMinimizedVideoPlayer()) {
+                mediaPlayer.toggleMinimizeVideoPlayer();
+            }
 
             const overlayTarget = mediaPlayer.playingRow.querySelector(`.${overlayTargetClassName}`);
             if (overlayTarget) {
