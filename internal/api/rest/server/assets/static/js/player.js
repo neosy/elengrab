@@ -283,16 +283,17 @@ const mediaPlayer = {
      * @param {Object} [options]
      * @param {boolean} [options.autoplay=true]
      * @param {number} [options.playbackIndex] Index of the item in playbackOrder.
+     * @param {boolean} [options.resetPosition=false] Whether to reset playback position to the beginning.
      */
     async play(row = null, item = null, options = {}) {
-        const videoPlayer = DOM_ELEMENTS.videoPlayer;
-        const audioPlayer = DOM_ELEMENTS.audioPlayer;
-
         const {
             autoplay = true,
             playbackIndex = -1,
+            resetPosition = false,
         } = options;
 
+        const videoPlayer = DOM_ELEMENTS.videoPlayer;
+        const audioPlayer = DOM_ELEMENTS.audioPlayer;
 
         if (!row && !item) return;
 
@@ -343,7 +344,7 @@ const mediaPlayer = {
 
         let positionMs = 0;
 
-        if (this.queue.isEmpty() || this.playingItemId === item.id) {
+        if (!resetPosition) {
             positionMs = await watchAPI.getWatchPosition(item.id);
 
             if (positionMs < MEDIA_WATCH.startThresholdMs) {
@@ -798,6 +799,7 @@ const mediaPlayer = {
             {
                 autoplay: autoplay,
                 playbackIndex: this.queue.itemIndexToPlaybackIndex(nextIndex),
+                resetPosition: true,
             },
         );
     },
@@ -829,6 +831,7 @@ const mediaPlayer = {
             {
                 autoplay: autoplay,
                 playbackIndex: this.queue.itemIndexToPlaybackIndex(prevIndex),
+                resetPosition: true,
             },
         );
     },
