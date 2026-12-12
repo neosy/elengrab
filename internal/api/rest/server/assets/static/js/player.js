@@ -620,7 +620,7 @@ const mediaPlayer = {
 
         const handleEnded = () => {
             if (!this.queue.isEmpty()) {
-                this.playNext();
+                this.playNext({autoplay: true});
             }
         }
 
@@ -700,7 +700,7 @@ const mediaPlayer = {
 
         const handleEnded = () => {
             if (!this.queue.isEmpty()) {
-                this.playNext();
+                this.playNext({autoplay: true});
             }
         }
 
