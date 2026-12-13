@@ -1,6 +1,10 @@
 package iconfig
 
-import "time"
+import (
+	"time"
+
+	dtypes "github.com/neosy/elengrab/internal/domain/types"
+)
 
 // ElengrabConfig contains the Elengrab application configuration.
 type ElengrabConfig struct {
@@ -63,6 +67,12 @@ type ElengrabConfig struct {
 	// Behavior configuration.
 	Behavior ElengrabBehaviorConfig `envPrefix:"BEHAVIOR_"`
 
+	// Configuration for storing media files in Elengrab.
+	MediaStorage ElengrabMediaStorageConfig `envPrefix:"MEDIA_STORAGE_"`
+
+	// Configuration for downloading media files from Elengrab.
+	ExportMedia ElengrabExportMediaConfig `envPrefix:"EXPORT_MEDIA_"`
+
 	// Maintenance task configuration.
 	Maintenance ElengrabMaintenanceConfig `envPrefix:"MAINTENANCE_"`
 }
@@ -113,6 +123,21 @@ type ElengrabBehaviorConfig struct {
 	// Supported values: private, authenticated, public.
 	// If not set, visibility is determined by the application mode.
 	NewMediaVisibility string `env:"NEW_MEDIA_VISIBILITY" envDefault:""`
+}
+
+// ElengrabMediaStorageConfig contains media storage settings.
+type ElengrabMediaStorageConfig struct {
+	// Includes the media title in stored filenames.
+	IncludeTitleInFilename bool `env:"INCLUDE_TITLE_IN_FILENAME" envDefault:"true"`
+
+	// Controls filename conversion: "original", "ascii", or "transliterate".
+	FilenameMode dtypes.FilenameConversionMode `env:"FILENAME_MODE" envDefault:"original"`
+}
+
+// ElengrabExportMediaConfig contains media export settings.
+type ElengrabExportMediaConfig struct {
+	// Controls filename conversion: "original", "ascii", or "transliterate".
+	FilenameMode dtypes.FilenameConversionMode `env:"FILENAME_MODE" envDefault:"transliterate"`
 }
 
 // ElengrabMaintenanceConfig contains configuration for periodic maintenance tasks.
