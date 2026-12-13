@@ -46,8 +46,22 @@ func ParseUniquenessScope(s string) (UniquenessScope, error) {
 	return scope, nil
 }
 
-// MustParseUniquenessScope converting string to UniquenessScope, ignoring any errors.
-func MustParseUniquenessScope(s string) UniquenessScope {
-	scope, _ := ParseUniquenessScope(s)
+// ParseUniquenessScopeOrDefault converting string to UniquenessScope, ignoring any errors.
+func ParseUniquenessScopeOrDefault(s string) UniquenessScope {
+	scope, err := ParseUniquenessScope(s)
+	if err != nil {
+		return UniquenessScopeDefault
+	}
 	return scope
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (v *UniquenessScope) UnmarshalText(text []byte) error {
+	parsedValue, err := ParseUniquenessScope(string(text))
+	if err != nil {
+		return err
+	}
+
+	*v = parsedValue
+	return nil
 }

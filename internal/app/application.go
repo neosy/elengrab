@@ -264,7 +264,7 @@ func (a *Application) initialize() error {
 		DatabaseBackupsDir:  absPath(a.cfg.Elengrab.RootDir, a.cfg.SQLite.BackupsDir),
 		DatabaseBackupsKeep: a.cfg.Elengrab.Maintenance.DatabaseBackupsKeep,
 
-		DeleteDuplicatesUniquenessScope: dtypes.MustParseUniquenessScope(a.cfg.Elengrab.DeleteDuplicatesUniquenessScope),
+		DeleteDuplicatesUniquenessScope: dtypes.ParseUniquenessScopeOrDefault(a.cfg.Elengrab.DeleteDuplicatesUniquenessScope),
 
 		LogoUpdateInterval: logoUpdateInterval,
 
