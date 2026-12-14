@@ -3,7 +3,7 @@ package downloader
 import (
 	"context"
 
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/helper"
 	pservices "github.com/neosy/elengrab/internal/ports/services"
 )
@@ -12,7 +12,7 @@ func (d *Downloader) FetchInfoWithBestFormat(
 	ctx context.Context,
 	mediaURL string,
 	format string,
-	options idto.RequestOptions,
+	options dto.RequestOptions,
 ) (*pservices.DownloaderMeta, error) {
 	var cookieFilePath string
 	if options.AllowCookies && d.serviceOptions.AllowCookies {
@@ -23,7 +23,7 @@ func (d *Downloader) FetchInfoWithBestFormat(
 		ctx,
 		mediaURL,
 		format,
-		idto.WithUseCookies(cookieFilePath),
+		dto.WithUseCookies(cookieFilePath),
 	)
 	if err != nil {
 		return nil, err

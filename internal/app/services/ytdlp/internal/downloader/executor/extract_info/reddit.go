@@ -3,10 +3,10 @@ package extractinfo
 import (
 	"net/url"
 
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 )
 
-func processReddit(mediaURL string, info *idto.ExtractInfo) {
+func processReddit(mediaURL string, info *dto.ExtractInfo) {
 	if info.ChannelURL == "" {
 		info.ChannelURL = info.UploaderURL
 	}

@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/helper"
 	"github.com/neosy/elengrab/internal/app/utils/site_image/thumbnails"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
@@ -14,7 +14,7 @@ import (
 func (d *Downloader) ExtractThumbnailURL(
 	ctx context.Context,
 	mediaURL string,
-	options idto.RequestOptions,
+	options dto.RequestOptions,
 ) (string, error) {
 	if mediaURL == "" {
 		return "", nil
@@ -26,7 +26,7 @@ func (d *Downloader) ExtractThumbnailURL(
 	}
 
 	startTime := time.Now()
-	imageURL, err := d.executor.ExtractBestThumbnailURL(ctx, mediaURL, idto.WithUseCookies(cookieFileName))
+	imageURL, err := d.executor.ExtractBestThumbnailURL(ctx, mediaURL, dto.WithUseCookies(cookieFileName))
 	elapsed := time.Since(startTime)
 	if err != nil {
 		d.logger.Debug("Failed to extract thumbnail url", "mediaUrl", mediaURL, "error", err)
@@ -51,7 +51,7 @@ func (d *Downloader) ExtractThumbnailURL(
 func (d *Downloader) FetchThumbnail(
 	ctx context.Context,
 	mediaURL string,
-	options idto.RequestOptions,
+	options dto.RequestOptions,
 ) (*dtypes.ImageData, error) {
 	images, _ := thumbnails.FetchImages(ctx, mediaURL, options.ThumbnailFetchOption())
 	if len(images) != 0 && images[0] != nil {

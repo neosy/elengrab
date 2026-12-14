@@ -10,7 +10,6 @@ import (
 
 	"github.com/neosy/elengrab/internal/app/usecases/downloader/internal/helper"
 	"github.com/neosy/elengrab/internal/app/utils/filename"
-	dconsts "github.com/neosy/elengrab/internal/domain/consts"
 	ddownload "github.com/neosy/elengrab/internal/domain/download"
 	"github.com/neosy/elengrab/internal/pkg/filex"
 )
@@ -38,7 +37,7 @@ func (uc *Executor) saveFile(
 	uniqueName := task.DownloadID.String()
 
 	uniqueFileName := uniqueName + fileExt
-	if dconsts.DefaultIncludeTitleInFilename {
+	if uc.storageOptions.IncludeTitleInFilename {
 		uniqueFileName = filename.BuildUnique(uniqueName, download.MediaTitle, fileExt)
 	}
 

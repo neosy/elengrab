@@ -22,9 +22,6 @@ type CreateDownloadRequest struct {
 	// Media title
 	MediaTitle string
 
-	// Original file name
-	FileNameNoExt string
-
 	// Visibility access level for media (public or private)
 	Visibility dtypes.MediaVisibility
 

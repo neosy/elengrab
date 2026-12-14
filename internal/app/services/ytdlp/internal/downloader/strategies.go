@@ -5,7 +5,7 @@ import (
 	"time"
 
 	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/consts"
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/helper"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
 )
@@ -13,8 +13,8 @@ import (
 func (d *Downloader) downloadWithStrategies(
 	ctx context.Context,
 	url string,
-	meta *idto.DownloadMeta,
-	options *idto.DownloadExecOptions,
+	meta *dto.DownloadMeta,
+	options *dto.DownloadExecOptions,
 	onProgressUpdate func(dtypes.DownloadProgress),
 ) ([]byte, error) {
 	// Define download attempts

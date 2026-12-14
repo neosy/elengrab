@@ -246,8 +246,10 @@ func (a *Application) initialize() error {
 		OperationDispatcher:       a.OperationWorkerPool,
 		WatchEventDispatcher:      a.WatchEventWorkerPool,
 		Services:                  services,
+	}
 
-		// Options
+	// Options
+	ucOptions := usecases.Options{
 		AppName:  iconfig.AppName,
 		AppMode:  dtypes.MustParseAppMode(a.cfg.Elengrab.Mode),
 		DemoMode: a.cfg.Elengrab.DemoMode,
@@ -270,8 +272,14 @@ func (a *Application) initialize() error {
 
 		DefaultAdminLogin:    a.cfg.Elengrab.AdminLogin,
 		DefaultAdminPassword: a.cfg.Elengrab.AdminPassword,
+
+		MediaStorageOptions: dtypes.MediaStorageOptions{
+			IncludeTitleInFilename: a.cfg.Elengrab.MediaStorage.IncludeTitleInFilename,
+			FilenameMode:           a.cfg.Elengrab.MediaStorage.FilenameMode,
+		},
 	}
-	a.Usecases = usecases.NewUsecases(a.ctx, a.logger, ucDeps)
+
+	a.Usecases = usecases.NewUsecases(a.ctx, a.logger, ucDeps, ucOptions)
 
 	// Start background use case workers.
 	a.Usecases.Start(a.ctx)

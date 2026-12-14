@@ -3,7 +3,7 @@ package downloader
 import (
 	"context"
 
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/helper"
 	pservices "github.com/neosy/elengrab/internal/ports/services"
 )
@@ -27,7 +27,7 @@ func (d *Downloader) FetchPlaylistWithCookieFallback(
 			return nil, err
 		}
 
-		playListFetched, err = d.executor.FetchPlaylist(ctx, playlistURL, idto.WithUseCookies(cookieFilePath))
+		playListFetched, err = d.executor.FetchPlaylist(ctx, playlistURL, dto.WithUseCookies(cookieFilePath))
 		if err != nil {
 			return nil, err
 		}

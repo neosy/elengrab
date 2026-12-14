@@ -35,20 +35,14 @@ func (uc *downloader) ScheduleDownload(
 		mediaVisibility = dtypes.MediaVisibilityPublic
 	}
 
-	downloadID := uuid.New()
-	uniqueFileNameNoExt := downloadID.String()
-
-	options.UniqueFileNameNoExt = &uniqueFileNameNoExt
-
 	downloadCreated, err := uc.download.CreateDownload(
 		ctx,
 		&dto.CreateDownloadRequest{
-			DownloadID:    downloadID,
-			SourceType:    dtypes.MediaDownloadSourceTypeURL,
-			UserID:        authCtx.UserID,
-			FileNameNoExt: uniqueFileNameNoExt,
-			MediaURL:      url,
-			Visibility:    mediaVisibility,
+			DownloadID: uuid.New(),
+			SourceType: dtypes.MediaDownloadSourceTypeURL,
+			UserID:     authCtx.UserID,
+			MediaURL:   url,
+			Visibility: mediaVisibility,
 		},
 		options, nil,
 	)

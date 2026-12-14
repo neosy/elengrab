@@ -3,7 +3,7 @@ package downloader
 import (
 	"context"
 
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/helper"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
 )
@@ -27,7 +27,7 @@ func (d *Downloader) FetchChannelInfo(
 		}
 	}
 
-	var info *idto.ExtractInfo
+	var info *dto.ExtractInfo
 
 	if cookieFilePath == "" {
 		info, err = d.executor.FetchInfo(ctx, mediaURL)
@@ -35,7 +35,7 @@ func (d *Downloader) FetchChannelInfo(
 			return nil, err
 		}
 	} else {
-		info, err = d.executor.FetchInfo(ctx, mediaURL, idto.WithUseCookies(cookieFilePath))
+		info, err = d.executor.FetchInfo(ctx, mediaURL, dto.WithUseCookies(cookieFilePath))
 		if err != nil {
 			return nil, err
 		}
@@ -69,7 +69,7 @@ func (d *Downloader) FetchChannelInfoWithCookieFallback(
 			return nil, err
 		}
 
-		info, err = d.executor.FetchInfo(ctx, mediaURL, idto.WithUseCookies(cookieFilePath))
+		info, err = d.executor.FetchInfo(ctx, mediaURL, dto.WithUseCookies(cookieFilePath))
 		if err != nil {
 			return nil, err
 		}

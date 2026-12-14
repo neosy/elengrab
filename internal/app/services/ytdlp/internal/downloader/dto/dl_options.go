@@ -1,10 +1,10 @@
-package idto
+package dto
 
 import dtypes "github.com/neosy/elengrab/internal/domain/types"
 
 type DLOptions struct {
-	UniqueFileNameNoExt    string
-	IncludeTitleInFilename bool
+	UniqueFileNameNoExt string
+	MediaStorage        dtypes.MediaStorageOptions
 
 	FormatType          dtypes.FormatType
 	VideoFormat         dtypes.VideoFormat

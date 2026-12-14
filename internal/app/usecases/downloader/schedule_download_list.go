@@ -43,10 +43,8 @@ func (uc *downloader) ScheduleDownloadList(
 	err := uc.download.Tx(ctx, func(ctx context.Context) error {
 		for _, item := range req.Items {
 			downloadID := uuid.New()
-			uniqueFileNameNoExt := downloadID.String()
 
 			options := req.Options
-			options.UniqueFileNameNoExt = &uniqueFileNameNoExt
 
 			downloadCreated, err := uc.download.CreateDownload(
 				ctx,
@@ -55,7 +53,6 @@ func (uc *downloader) ScheduleDownloadList(
 					SourceType:           dtypes.MediaDownloadSourceTypeURL,
 					UserID:               authCtx.UserID,
 					MediaTitle:           item.Title,
-					FileNameNoExt:        uniqueFileNameNoExt,
 					MediaURL:             item.URL,
 					Visibility:           mediaVisibility,
 					ExternalThumbnailURL: item.ThumbnailURL,

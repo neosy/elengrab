@@ -1,7 +1,7 @@
 package downloadpreparer
 
 import (
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
 )
 
@@ -11,8 +11,8 @@ type extractResult struct {
 
 	fileExtNoDot string
 
-	info        *idto.ExtractInfo
-	mediaFormat *idto.ExtractMediaFormat
+	info        *dto.ExtractInfo
+	mediaFormat *dto.ExtractMediaFormat
 
 	videoCodec dtypes.VideoCodec
 	audioCodec dtypes.AudioCodec

@@ -1,4 +1,4 @@
-package idto
+package dto
 
 type ExecutorOption func(*ExecutorOptions)
 

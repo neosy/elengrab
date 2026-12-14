@@ -3,7 +3,7 @@ package executor
 import (
 	"log/slog"
 
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 	formatcache "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/format_cache"
 	pstorage "github.com/neosy/elengrab/internal/ports/storage"
 )
@@ -18,7 +18,7 @@ type Executor struct {
 
 	// parameters
 	ytDlpPath      string
-	serviceOptions idto.ServiceOptions
+	serviceOptions dto.ServiceOptions
 }
 
 func NewExecutor(
@@ -26,7 +26,7 @@ func NewExecutor(
 	storage pstorage.DownloadsStorage,
 	formatCache *formatcache.FormatCache,
 	ytDlpPath string,
-	serviceOptions idto.ServiceOptions,
+	serviceOptions dto.ServiceOptions,
 ) *Executor {
 	return &Executor{
 		logger:         logger,

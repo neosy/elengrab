@@ -1,10 +1,10 @@
 package extractinfo
 
 import (
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 )
 
-func processTikTok(info *idto.ExtractInfo) {
+func processTikTok(info *dto.ExtractInfo) {
 	if info.ChannelID == "" {
 		info.ChannelID = info.UploaderID
 	}

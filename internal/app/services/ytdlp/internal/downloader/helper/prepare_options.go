@@ -2,9 +2,9 @@ package helper
 
 import (
 	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/consts"
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	dto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
-	nfile "github.com/neosy/elengrab/internal/pkg/filex"
+	"github.com/neosy/elengrab/internal/pkg/filex"
 	pservices "github.com/neosy/elengrab/internal/ports/services"
 )
 
@@ -12,18 +12,18 @@ import (
 // return dlOptions, downloadDir, fileName, includeTitleInFilename
 func PrepareDownloadOptions(
 	url string,
-	serviceOptions idto.ServiceOptions,
+	serviceOptions dto.ServiceOptions,
 	options *pservices.DownloadOptions,
-) idto.DLOptions {
+) dto.DLOptions {
 	// Set default values
-	dlOptions := idto.DLOptions{
-		FormatType:             defaultFormatType,
-		VideoFormat:            videoFormatDefault,
-		VideoCodec:             videoCodecDefault,
-		VideoResolution:        videoResolutionDefault,
-		AudioFormat:            audioFormatDefault,
-		ConcurrentFragments:    serviceOptions.ConcurrentFragments,
-		IncludeTitleInFilename: false,
+	dlOptions := dto.DLOptions{
+		FormatType:          defaultFormatType,
+		VideoFormat:         videoFormatDefault,
+		VideoCodec:          videoCodecDefault,
+		VideoResolution:     videoResolutionDefault,
+		AudioFormat:         audioFormatDefault,
+		ConcurrentFragments: serviceOptions.ConcurrentFragments,
+		MediaStorage:        options.MediaStorage,
 	}
 
 	if serviceOptions.AllowCookies {
@@ -66,11 +66,8 @@ func PrepareDownloadOptions(
 
 	// Override file name if provided
 	if options.UniqueFileNameNoExt != nil {
-		dlOptions.UniqueFileNameNoExt = nfile.FileNameWithoutExt(*options.UniqueFileNameNoExt)
+		dlOptions.UniqueFileNameNoExt = filex.FileNameWithoutExt(*options.UniqueFileNameNoExt)
 	}
-
-	// Include title in filename
-	dlOptions.IncludeTitleInFilename = options.IncludeTitleInFilename
 
 	return dlOptions
 }
