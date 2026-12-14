@@ -10,7 +10,7 @@ import (
 
 	"github.com/neosy/elengrab/internal/app/services/internal/utils"
 	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/consts"
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 	extractinfo "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/executor/extract_info"
 	uformat "github.com/neosy/elengrab/internal/pkg/utils/format"
 )
@@ -18,14 +18,14 @@ import (
 func (e *Executor) FetchInfo(
 	ctx context.Context,
 	url string,
-	opts ...idto.ExecutorOption,
-) (*idto.ExtractInfo, error) {
+	opts ...dto.ExecutorOption,
+) (*dto.ExtractInfo, error) {
 	dataJSON, err := e.loadInfoJSON(ctx, url, opts...)
 	if err != nil {
 		return nil, fmt.Errorf("get formats json error: %w", err)
 	}
 
-	var info = &idto.ExtractInfo{}
+	var info = &dto.ExtractInfo{}
 	err = json.NewDecoder(bytes.NewReader(dataJSON)).Decode(info)
 	if err != nil {
 		e.formatCache.DeleteByURL(url)
@@ -48,7 +48,7 @@ func (e *Executor) FetchInfo(
 func (e *Executor) loadInfoJSON(
 	ctx context.Context,
 	url string,
-	opts ...idto.ExecutorOption,
+	opts ...dto.ExecutorOption,
 ) ([]byte, error) {
 	startTime := time.Now()
 	dataJSON, err := e.formatCache.LoadByURL(url)
@@ -77,7 +77,7 @@ func (e *Executor) loadInfoJSON(
 func (e *Executor) fetchAndCacheInfoJSON(
 	ctx context.Context,
 	url string,
-	opts ...idto.ExecutorOption,
+	opts ...dto.ExecutorOption,
 ) ([]byte, error) {
 	startTime := time.Now()
 	dataJSON, err := e.fetchInfoJSON(ctx, url, opts...)
@@ -116,7 +116,7 @@ func (e *Executor) fetchAndCacheInfoJSON(
 func (e *Executor) fetchInfoJSON(
 	ctx context.Context,
 	url string,
-	opts ...idto.ExecutorOption,
+	opts ...dto.ExecutorOption,
 ) ([]byte, error) {
 	// Prepare command arguments
 	var args []string

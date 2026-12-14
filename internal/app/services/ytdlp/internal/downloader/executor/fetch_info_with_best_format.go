@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"github.com/neosy/elengrab/internal/app/services/internal/utils"
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 	uformat "github.com/neosy/elengrab/internal/pkg/utils/format"
 	uptr "github.com/neosy/elengrab/internal/pkg/utils/pointer"
 )
@@ -16,9 +16,9 @@ func (e *Executor) FetchInfoWithBestFormat(
 	ctx context.Context,
 	url string,
 	format string,
-	opts ...idto.ExecutorOption,
-) (*idto.ExtractInfo, error) {
-	var opt = idto.NewExecutorOptions(opts...)
+	opts ...dto.ExecutorOption,
+) (*dto.ExtractInfo, error) {
+	var opt = dto.NewExecutorOptions(opts...)
 	for _, o := range opts {
 		o(&opt)
 	}
@@ -76,7 +76,7 @@ func (e *Executor) FetchInfoWithBestFormat(
 		return nil, fmt.Errorf("get formats error: %w", err)
 	}
 
-	var bestFormats []idto.ExtractMediaFormat
+	var bestFormats []dto.ExtractMediaFormat
 	for _, bf := range bestFormatIds {
 		for _, f := range info.Formats {
 			if bf == f.FormatID {

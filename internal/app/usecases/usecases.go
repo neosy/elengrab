@@ -32,8 +32,9 @@ type Dependencies struct {
 	MediaProcessingDispetcher workerpool.JobDispatcher
 	OperationDispatcher       workerpool.JobDispatcher
 	WatchEventDispatcher      workerpool.JobDispatcher
+}
 
-	// Options
+type Options struct {
 	AppName  string
 	AppMode  dtypes.AppMode
 	DemoMode bool
@@ -57,6 +58,8 @@ type Dependencies struct {
 
 	DefaultAdminLogin    string
 	DefaultAdminPassword string
+
+	MediaStorageOptions dtypes.MediaStorageOptions
 }
 
 type DepRepositories struct {
@@ -121,22 +124,22 @@ type Usecases struct {
 	UploadMedia           uploadmedia.UploadMedia
 }
 
-func NewUsecases(ctx context.Context, logger *slog.Logger, deps *Dependencies) *Usecases {
+func NewUsecases(ctx context.Context, logger *slog.Logger, deps *Dependencies, options Options) *Usecases {
 	auth := auth.NewAuth(
 		logger,
 		deps.Repositories.User,
 		deps.Repositories.Role,
 		deps.Repositories.UserRole,
 		deps.Repositories.UserSession,
-		auth.WithSessionTTL(deps.AuthSessionTTL),
-		auth.WithSessionRefreshInterval(deps.AuthSessionRefreshInterval),
+		auth.WithSessionTTL(options.AuthSessionTTL),
+		auth.WithSessionRefreshInterval(options.AuthSessionRefreshInterval),
 	)
 
 	link := link.NewLink(
 		logger,
 		deps.Repositories.Link,
 		deps.Repositories.LinkClick,
-		link.WithBaseURL(deps.BaseShortURL),
+		link.WithBaseURL(options.BaseShortURL),
 	)
 
 	thumbnail := thumbnail.NewThumbnail(
@@ -192,10 +195,13 @@ func NewUsecases(ctx context.Context, logger *slog.Logger, deps *Dependencies) *
 		auth,
 
 		// options
-		deps.DemoMode,
-		deps.AppMode,
-		deps.DeleteDuplicatesUniquenessScope,
-		deps.LogoUpdateInterval,
+		downloader.Options{
+			DemoMode:                        options.DemoMode,
+			AppMode:                         options.AppMode,
+			DeleteDuplicatesUniquenessScope: options.DeleteDuplicatesUniquenessScope,
+			LogoUpdateInterval:              options.LogoUpdateInterval,
+			MediaStorageOptions:             options.MediaStorageOptions,
+		},
 	)
 
 	return &Usecases{
@@ -203,8 +209,8 @@ func NewUsecases(ctx context.Context, logger *slog.Logger, deps *Dependencies) *
 		AuthWeb: authweb.NewAuthWeb(
 			logger,
 			auth,
-			deps.DefaultAdminLogin,
-			deps.DefaultAdminPassword,
+			options.DefaultAdminLogin,
+			options.DefaultAdminPassword,
 		),
 		Admin:                 admin.NewAdmin(logger, auth),
 		Downloader:            downloader,
@@ -216,18 +222,18 @@ func NewUsecases(ctx context.Context, logger *slog.Logger, deps *Dependencies) *
 			deps.Repositories.Repositories,
 
 			// options
-			deps.AppName,
-			deps.DatabaseBackupsDir,
-			deps.DatabaseBackupsKeep,
+			options.AppName,
+			options.DatabaseBackupsDir,
+			options.DatabaseBackupsKeep,
 		),
 		Link: link,
 		LinkWeb: linkweb.NewLinkWeb(
 			logger,
 			linkweb.Dependencies{Link: link},
 			linkweb.Options{
-				BaseShortURL:    deps.BaseShortURL,
-				ShortCodeLength: deps.ShortCodeLength,
-				LinkTTL:         deps.ShortLinkTTL,
+				BaseShortURL:    options.BaseShortURL,
+				ShortCodeLength: options.ShortCodeLength,
+				LinkTTL:         options.ShortLinkTTL,
 			},
 		),
 		Thumbnail: thumbnail,

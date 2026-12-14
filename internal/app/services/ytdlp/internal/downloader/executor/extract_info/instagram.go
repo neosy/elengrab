@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"strings"
 
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 )
 
-func processInstagram(info *idto.ExtractInfo) {
+func processInstagram(info *dto.ExtractInfo) {
 	if info.Description != "" {
 		first, _, _ := strings.Cut(info.Description, "\n")
 		if first != "" {

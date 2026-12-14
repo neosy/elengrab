@@ -1,12 +1,12 @@
 package extractinfo
 
 import (
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 	hostdetect "github.com/neosy/elengrab/internal/app/utils/host_detect"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
 )
 
-func Process(mediaURL string, info *idto.ExtractInfo) {
+func Process(mediaURL string, info *dto.ExtractInfo) {
 	platformType := hostdetect.DetectPlatformType(mediaURL)
 
 	switch platformType {

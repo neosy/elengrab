@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"strings"
 
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 )
 
-func processTwitch(info *idto.ExtractInfo) {
+func processTwitch(info *dto.ExtractInfo) {
 	usernameURL := fmt.Sprintf("https://www.twitch.tv/%s/", strings.ToLower(info.Channel))
 
 	if info.ChannelURL == "" {

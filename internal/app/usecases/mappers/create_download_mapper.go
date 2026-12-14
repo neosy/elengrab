@@ -7,12 +7,11 @@ import (
 
 func (m *Mappers) MapCreateDownloadRequestToMediaDownloadDomain(req *dto.CreateDownloadRequest) (*ddownload.MediaDownload, error) {
 	return &ddownload.MediaDownload{
-		DownloadID:    req.DownloadID,
-		UserID:        &req.UserID,
-		SourceType:    req.SourceType,
-		MediaURL:      &req.MediaURL,
-		MediaTitle:    req.MediaTitle,
-		FileNameNoExt: req.FileNameNoExt,
-		Visibility:    req.Visibility,
+		DownloadID: req.DownloadID,
+		UserID:     &req.UserID,
+		SourceType: req.SourceType,
+		MediaURL:   &req.MediaURL,
+		MediaTitle: req.MediaTitle,
+		Visibility: req.Visibility,
 	}, nil
 }

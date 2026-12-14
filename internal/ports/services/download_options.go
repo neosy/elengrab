@@ -2,6 +2,7 @@ package pservices
 
 import (
 	dconsts "github.com/neosy/elengrab/internal/domain/consts"
+	ddownload "github.com/neosy/elengrab/internal/domain/download"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
 )
 
@@ -25,9 +26,6 @@ type DownloadOptions struct {
 	// Custom file name for the downloaded content
 	UniqueFileNameNoExt *string
 
-	// IncludeTitleInFilename indicates whether to include the title in the file name
-	IncludeTitleInFilename bool
-
 	// Desired video quality
 	VideoQuality *string
 
@@ -36,12 +34,25 @@ type DownloadOptions struct {
 
 	// DownloadChannelImage indicates whether to download the channel's avatar
 	DownloadChannelImage bool
+
+	// Media storage options
+	MediaStorage dtypes.MediaStorageOptions
 }
 
 // NewDefaultDownloadOptions creates a DownloadOptions struct with default values.
 func NewDefaultDownloadOptions() *DownloadOptions {
 	return &DownloadOptions{
-		IncludeTitleInFilename: dconsts.DefaultIncludeTitleInFilename,
-		DownloadChannelImage:   dconsts.DefaultDownloadChannelImage,
+		DownloadChannelImage: dconsts.DefaultDownloadChannelImage,
 	}
+}
+
+func (o *DownloadOptions) InitFromDomainOptions(opt ddownload.DownloadOptions) {
+	o.FormatType = opt.FormatType
+	o.VideoFormat = opt.VideoFormat
+	o.VideoCodec = opt.VideoCodec
+	o.VideoResolution = opt.VideoResolution
+	o.AudioFormat = opt.AudioFormat
+	o.VideoQuality = opt.VideoQuality
+	o.AudioQuality = opt.AudioQuality
+
 }
