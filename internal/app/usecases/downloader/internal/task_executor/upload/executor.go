@@ -79,7 +79,9 @@ func NewExecutor(
 		updateSystemDiskInfo: updateSystemDiskInfo,
 
 		// Broadcaster
-		broadcaster:    broadcaster,
+		broadcaster: broadcaster,
+
+		// Options
 		storageOptions: storageOptions,
 	}
 }

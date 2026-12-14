@@ -1,0 +1,1 @@
+ALTER TABLE media_downloads DROP COLUMN safe_readable_full_name;

@@ -5,6 +5,7 @@ import (
 
 	"uuid"
 
+	dtypes "github.com/neosy/elengrab/internal/domain/types"
 	"github.com/neosy/elengrab/internal/pkg/filex"
 	"github.com/neosy/elengrab/internal/pkg/stringx"
 )
@@ -14,38 +15,82 @@ const (
 	MaxFilenamePrefixBytes = 150
 )
 
-// BuildUnique builds a unique file name: "<title>_<uniqueName>.<ext>",
-// or "<uniqueName>.<ext>" when title is empty. If uniqueName is empty, a UUID is generated.
-// The title is sanitized and truncated to fit; uniqueName and ext are used as is,
+// BuildUniqueSafe builds a unique file name: "<baseName>_<uniqueSuffix>.<ext>",
+// or "<uniqueSuffix>.<ext>" when baseName is empty. If uniqueSuffix is empty, a UUID is generated.
+// The baseName is sanitized and truncated to fit; uniqueSuffix and ext are used as is,
 // so the result stays within filex.NameMaxBytes only if they fit on their own.
-func BuildUnique(uniqueName, title, ext string) string {
-	if uniqueName == "" {
-		uniqueName = uuid.New().String()
+func BuildUniqueSafe(baseName, uniqueSuffix, ext string, conversionMode dtypes.FilenameConversionMode) string {
+	if uniqueSuffix == "" {
+		uniqueSuffix = uuid.New().String()
 	}
 
-	suffix := ext
-	if !strings.HasPrefix(suffix, ".") {
-		suffix = "." + suffix
+	if ext != "" && !strings.HasPrefix(ext, ".") {
+		ext = "." + ext
 	}
 
-	name := uniqueName
+	if !conversionMode.Exists() {
+		conversionMode = dtypes.DefaultFilenameConversionMode
+	}
 
-	if title != "" {
-		safeTitle := filex.SanitizeHTTPName(title)
+	safeName := uniqueSuffix
 
-		// Bytes left for the title after the unique name, "_" and the extension.
-		maxTitleBytes := min(
+	if baseName != "" {
+		baseNameConverted, err := ConvertName(baseName, conversionMode)
+		if err != nil || baseNameConverted == "" {
+			return safeName + ext
+		}
+
+		safeBaseName := filex.SanitizeHTTPName(baseNameConverted)
+
+		// Bytes available for the base name after accounting for the unique suffix, separator, and extension.
+		maxBaseNameBytes := min(
 			MaxFilenamePrefixBytes,
-			filex.NameMaxBytes-len(uniqueName)-len("_")-len(suffix),
+			filex.NameMaxBytes-len(uniqueSuffix)-len("_")-len(ext),
 		)
 
-		if maxTitleBytes > 0 {
-			safeTitle = stringx.TruncateBytesWords(safeTitle, maxTitleBytes)
-			if safeTitle != "" {
-				name = safeTitle + "_" + uniqueName
+		if maxBaseNameBytes > 0 {
+			safeBaseName = stringx.TruncateBytesWords(safeBaseName, maxBaseNameBytes)
+			if safeBaseName != "" {
+				safeName = safeBaseName + "_" + uniqueSuffix
 			}
 		}
 	}
 
-	return name + suffix
+	return safeName + ext
+}
+
+// BuildSafe builds a safe file name from name and ext. The name is converted,
+// sanitized, and truncated to fit the filename length limit. The extension is
+// appended as is, with a leading dot added if missing.
+func BuildSafe(name, ext string, conversionMode dtypes.FilenameConversionMode) string {
+	if ext != "" && !strings.HasPrefix(ext, ".") {
+		ext = "." + ext
+	}
+
+	if !conversionMode.Exists() {
+		conversionMode = dtypes.DefaultFilenameConversionMode
+	}
+
+	safeName := ""
+
+	if name != "" {
+		nameConverted, err := ConvertName(name, conversionMode)
+		if err != nil || nameConverted == "" {
+			return safeName + ext
+		}
+
+		safeName = filex.SanitizeHTTPName(nameConverted)
+
+		// Limit the name length to fit the filename length limit.
+		maxTitleBytes := min(
+			MaxFilenameLength,
+			filex.NameMaxBytes-len(ext),
+		)
+
+		if maxTitleBytes > 0 {
+			safeName = stringx.TruncateBytesWords(safeName, maxTitleBytes)
+		}
+	}
+
+	return safeName + ext
 }

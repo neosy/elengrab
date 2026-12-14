@@ -17,19 +17,18 @@ const (
 	defaultShortCodeLength = 8
 )
 
-// GenerateShortCode generates a short, URL-safe string based on the SHA-256 hash of the input `key` string.
+// GenerateShortCode generates a short, URL-safe string based on the hash of the input `key` string.
+// It uses FNV-32, FNV-64, or SHA-256 depending on the requested length.
 // This can be used to produce deterministic and compact identifiers (e.g., short codes for links).
 //
 // Parameters:
 //   - key: a string to be hashed (e.g., a UUID, URL, or a combined string like uuid:url:timestamp).
-//   - length: an optional maximum length of the generated code. If 0, the full base64-encoded hash (without padding) is returned.
-//     The maximum length for the full hash is 43 characters, as base64-encoded SHA-256 (without padding) is 43 characters long.
-//     If specified and shorter than the hash length, the result will be truncated to the given length.
-//   - deterministic - determines whether the generated code is deterministic;
-//     when true, the same key always produces the same code
+//   - length: the desired length of the generated code. If 0, the default length (defaultShortCodeLength) is used.
+//   - deterministic: determines whether the generated code is deterministic;
+//     when true, the same key always produces the same code.
 //
 // Returns:
-//   - A URL-safe base64-encoded string (without padding) representing the hash of the input string.
+//   - A URL-safe Base62-encoded string representing the hash of the input string.
 //     If `key` is empty, an empty string is returned.
 func GenerateShortCode(key string, length uint8, deterministic bool) string {
 	// Check that the key is not an empty string

@@ -2,9 +2,9 @@ package dtypes
 
 type MediaStorageOptions struct {
 	IncludeTitleInFilename bool
-	FilenameMode           FilenameConversionMode
+	FilenameConversionMode FilenameConversionMode
 }
 
 type MediaExportOptions struct {
-	FilenameMode FilenameConversionMode
+	FilenameConversionMode FilenameConversionMode
 }

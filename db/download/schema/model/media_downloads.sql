@@ -48,9 +48,6 @@ CREATE TABLE IF NOT EXISTS media_downloads (
     -- Fast partial file hash (combined hash of multiple sampled blocks; not a full-file checksum)
     partial_hash TEXT NULL,
     
-    -- Human-readable safe full name
-    safe_readable_full_name TEXT NOT NULL,
-
     -- Media metadata as JSON (codecs, resolution, etc.)
     media_info TEXT NULL,
 

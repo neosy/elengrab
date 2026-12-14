@@ -41,6 +41,21 @@ Config contains the application configuration.
  - `ELENGRAB_BEHAVIOR_NEW_MEDIA_VISIBILITY` - Visibility assigned to new media.
 Supported values: private, authenticated, public.
 If not set, visibility is determined by the application mode.
+ - `ELENGRAB_MEDIA_STORAGE_INCLUDE_TITLE_IN_FILENAME` (default: `true`) - Includes the media title in stored filenames.
+ - `ELENGRAB_MEDIA_STORAGE_FILENAME_MODE` (default: `original`) - Controls how media titles are converted into filenames used for downloads.
+Available modes:
+  - "original" (default) — preserves the original characters and current filename generation behavior.
+  - "ascii" — removes diacritics from Latin characters, discards unsupported characters, and replaces unsupported ASCII characters with underscores to produce ASCII-safe filenames.
+  - "transliterate" — converts supported non-Latin characters to their Latin equivalents while preserving other characters.
+  - "transliterate_ascii" — converts supported non-Latin characters to their Latin equivalents, then applies the same conversion as the "ascii" mode to produce ASCII-safe filenames.
+The conversion is applied when generating the download filename. Changing this setting also affects filenames of previously downloaded media.
+ - `ELENGRAB_EXPORT_MEDIA_FILENAME_MODE` (default: `original`) - Controls how media titles are converted into filenames used for downloads.
+Available modes:
+  - "original" (default) — preserves the original characters and current filename generation behavior.
+  - "ascii" — removes diacritics from Latin characters, discards unsupported characters, and replaces unsupported ASCII characters with underscores to produce ASCII-safe filenames.
+  - "transliterate" — converts supported non-Latin characters to their Latin equivalents while preserving other characters.
+  - "transliterate_ascii" — converts supported non-Latin characters to their Latin equivalents, then applies the same conversion as the "ascii" mode to produce ASCII-safe filenames.
+The conversion is applied when generating the download filename. Changing this setting also affects filenames of previously downloaded media.
  - `ELENGRAB_MAINTENANCE_UPDATE_HASH_INTERVAL` (default: `8h`) - Interval for calculating and updating hashes of downloaded files.
 File hashes are used to identify duplicate files.
 Defaults to 8h if not specified.
