@@ -13,9 +13,9 @@
 - Added a playback queue. [L235]
   - Persisted the queue in browser local storage.
   - Restored the queue state after page reloads.
-- Added configurable filename generation with support for ASCII conversion and transliteration. #629
+- Added configurable filename generation with support for ASCII-safe conversion and transliteration. #629
   - Added an option to control title inclusion in stored filenames.
-  - Added `original`, `ascii`, and `transliterate` filename modes.
+  - Added `original`, `ascii`, `transliterate`, and `transliterate_ascii` filename modes.
   - Applied filename conversion to both stored filenames and browser download names.  
 
 ### 🖥️ UI / Frontend

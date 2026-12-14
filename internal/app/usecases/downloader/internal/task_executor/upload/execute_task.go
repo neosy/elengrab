@@ -63,7 +63,6 @@ func (uc *Executor) Execute(
 		dl.FileExtNoDot = strings.TrimPrefix(storedFile.fileExt, ".")
 
 		dl.FileName = storedFile.fileName
-		dl.SafeReadableFileName = dl.NormalizeFileName()
 
 		dl.PartialHash = storedFile.partialHash
 

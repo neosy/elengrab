@@ -130,14 +130,26 @@ type ElengrabMediaStorageConfig struct {
 	// Includes the media title in stored filenames.
 	IncludeTitleInFilename bool `env:"INCLUDE_TITLE_IN_FILENAME" envDefault:"true"`
 
-	// Controls filename conversion: "original", "ascii", or "transliterate".
+	// Controls how media titles are converted into filenames used for downloads.
+	// Available modes:
+	//   - "original" (default) — preserves the original characters and current filename generation behavior.
+	//   - "ascii" — removes diacritics from Latin characters, discards unsupported characters, and replaces unsupported ASCII characters with underscores to produce ASCII-safe filenames.
+	//   - "transliterate" — converts supported non-Latin characters to their Latin equivalents while preserving other characters.
+	//   - "transliterate_ascii" — converts supported non-Latin characters to their Latin equivalents, then applies the same conversion as the "ascii" mode to produce ASCII-safe filenames.
+	// The conversion is applied when generating the download filename. Changing this setting also affects filenames of previously downloaded media.
 	FilenameMode dtypes.FilenameConversionMode `env:"FILENAME_MODE" envDefault:"original"`
 }
 
 // ElengrabExportMediaConfig contains media export settings.
 type ElengrabExportMediaConfig struct {
-	// Controls filename conversion: "original", "ascii", or "transliterate".
-	FilenameMode dtypes.FilenameConversionMode `env:"FILENAME_MODE" envDefault:"transliterate"`
+	// Controls how media titles are converted into filenames used for downloads.
+	// Available modes:
+	//   - "original" (default) — preserves the original characters and current filename generation behavior.
+	//   - "ascii" — removes diacritics from Latin characters, discards unsupported characters, and replaces unsupported ASCII characters with underscores to produce ASCII-safe filenames.
+	//   - "transliterate" — converts supported non-Latin characters to their Latin equivalents while preserving other characters.
+	//   - "transliterate_ascii" — converts supported non-Latin characters to their Latin equivalents, then applies the same conversion as the "ascii" mode to produce ASCII-safe filenames.
+	// The conversion is applied when generating the download filename. Changing this setting also affects filenames of previously downloaded media.
+	FilenameMode dtypes.FilenameConversionMode `env:"FILENAME_MODE" envDefault:"original"`
 }
 
 // ElengrabMaintenanceConfig contains configuration for periodic maintenance tasks.

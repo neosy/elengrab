@@ -10,31 +10,45 @@ import (
 type FilenameConversionMode uint
 
 const (
+	// FilenameConversionModeNone represents an unset or invalid filename conversion mode.
 	FilenameConversionModeNone FilenameConversionMode = iota
+
+	// FilenameConversionModeOriginal preserves the original characters.
 	FilenameConversionModeOriginal
+
+	// FilenameConversionModeASCII converts filenames to an ASCII-safe character set.
 	FilenameConversionModeASCII
+
+	// FilenameConversionModeTransliterate converts supported non-Latin characters to their Latin equivalents.
 	FilenameConversionModeTransliterate
 
+	// FilenameConversionModeTransliterateASCII transliterates non-Latin characters and converts filenames to an ASCII-safe character set.
+	FilenameConversionModeTransliterateASCII
+
+	// DefaultFilenameConversionMode is the default filename conversion mode.
 	DefaultFilenameConversionMode = FilenameConversionModeOriginal
 )
 
 var (
 	filenameConversionModes = map[FilenameConversionMode]string{
-		FilenameConversionModeOriginal:      "original",
-		FilenameConversionModeASCII:         "ascii",
-		FilenameConversionModeTransliterate: "transliterate",
+		FilenameConversionModeOriginal:           "original",
+		FilenameConversionModeASCII:              "ascii",
+		FilenameConversionModeTransliterate:      "transliterate",
+		FilenameConversionModeTransliterateASCII: "transliterate_ascii",
 	}
 
 	filenameConversionModeByName = map[string]FilenameConversionMode{
-		"original":      FilenameConversionModeOriginal,
-		"ascii":         FilenameConversionModeASCII,
-		"transliterate": FilenameConversionModeTransliterate,
+		"original":            FilenameConversionModeOriginal,
+		"ascii":               FilenameConversionModeASCII,
+		"transliterate":       FilenameConversionModeTransliterate,
+		"transliterate_ascii": FilenameConversionModeTransliterateASCII,
 	}
 
 	filenameConversionModeNames = []string{
 		"original",
 		"ascii",
 		"transliterate",
+		"transliterate_ascii",
 	}
 )
 

@@ -17,7 +17,6 @@ import (
 	dconsts "github.com/neosy/elengrab/internal/domain/consts"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
 	"github.com/neosy/elengrab/internal/pkg/errorx"
-	"github.com/neosy/elengrab/internal/pkg/fasthttpx"
 	"github.com/neosy/elengrab/internal/pkg/stringx"
 	uptr "github.com/neosy/elengrab/internal/pkg/utils/pointer"
 )
@@ -78,9 +77,6 @@ type MediaDownload struct {
 
 	// Fast partial file hash (combined hash of multiple sampled blocks; not a full-file checksum)
 	PartialHash *string
-
-	// Human-readable safe full name
-	SafeReadableFileName string
 
 	// MediaInfo holds media metadata.
 	MediaInfo *dtypes.MediaInfo
@@ -229,11 +225,9 @@ func (d *MediaDownload) Normalize() {
 	}
 }
 
-func (d *MediaDownload) NormalizeFileName() string {
-	name := strings.TrimSpace(d.MediaTitle)
-	name = fasthttpx.SanitizeFileName(name)
-	name = stringx.TruncateBytesWords(name, filename.MaxFilenameLength)
-	return name + d.FileExt()
+// BuildSafeFileName builds a safe filename for downloading the media using the specified conversion mode.
+func (d *MediaDownload) BuildSafeFileName(mode dtypes.FilenameConversionMode) string {
+	return filename.BuildSafe(strings.TrimSpace(d.MediaTitle), d.FileExt(), mode)
 }
 
 func (d *MediaDownload) NormalizeForSave() {

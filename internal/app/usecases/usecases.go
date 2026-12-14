@@ -60,6 +60,7 @@ type Options struct {
 	DefaultAdminPassword string
 
 	MediaStorageOptions dtypes.MediaStorageOptions
+	MediaExportOptions  dtypes.MediaExportOptions
 }
 
 type DepRepositories struct {
@@ -201,6 +202,7 @@ func NewUsecases(ctx context.Context, logger *slog.Logger, deps *Dependencies, o
 			DeleteDuplicatesUniquenessScope: options.DeleteDuplicatesUniquenessScope,
 			LogoUpdateInterval:              options.LogoUpdateInterval,
 			MediaStorageOptions:             options.MediaStorageOptions,
+			MediaExportOptions:              options.MediaExportOptions,
 		},
 	)
 

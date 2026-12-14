@@ -39,17 +39,17 @@ func (d *Downloader) prepareDownload(
 	}
 
 	// Generate a unique filename if none provided
-	uniqueFilePart := options.UniqueFileNameNoExt
-	if uniqueFilePart == "" {
-		uniqueFilePart = uuid.New().String()
+	uniqueSuffix := options.UniqueFileNameNoExt
+	if uniqueSuffix == "" {
+		uniqueSuffix = uuid.New().String()
 	}
 
 	var fileName string
 
 	if options.MediaStorage.IncludeTitleInFilename {
-		fileName = filename.BuildUnique(uniqueFilePart, title, downloadPlan.FileExtNoDot)
+		fileName = filename.BuildUniqueSafe(title, uniqueSuffix, downloadPlan.FileExtNoDot, options.MediaStorage.FilenameConversionMode)
 	} else {
-		fileName = fmt.Sprintf("%s.%s", uniqueFilePart, downloadPlan.FileExtNoDot)
+		fileName = fmt.Sprintf("%s.%s", uniqueSuffix, downloadPlan.FileExtNoDot)
 	}
 
 	var (

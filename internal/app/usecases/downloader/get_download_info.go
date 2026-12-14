@@ -238,6 +238,8 @@ func (uc *downloader) resolveActualDownloadInfoByDownload(
 		UserType:  userType,
 		UserLogin: login,
 
+		SafeReadableFileName: download.BuildSafeFileName(uc.mediaExportOptions.FilenameConversionMode),
+
 		ViewCount: viewCount,
 
 		ExternalThumbnailURL: externalThumbnailURL,
@@ -289,5 +291,5 @@ func (uc *downloader) GetDownloadFileName(
 		return "", ierrors.ErrAccessDenied
 	}
 
-	return download.SafeReadableFileName, nil
+	return download.BuildSafeFileName(uc.mediaExportOptions.FilenameConversionMode), nil
 }

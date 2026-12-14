@@ -11,6 +11,8 @@ type MediaDownloadInfoMappingData struct {
 	UserType  dtypes.UserType
 	UserLogin string
 
+	SafeReadableFileName string
+
 	ViewCount uint32
 
 	UserLastWatchPosition time.Duration

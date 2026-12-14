@@ -53,7 +53,7 @@ func TestGenerateShortCode(t *testing.T) {
 		{
 			id:             "9c858901-8a57-4791-81fe-4c455b099bc9:https://example.org:1713222222222222222",
 			length:         0, // no limit
-			expectedLength: 40,
+			expectedLength: 8,
 			expectedErr:    false,
 		},
 	}

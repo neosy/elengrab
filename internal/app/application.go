@@ -275,7 +275,10 @@ func (a *Application) initialize() error {
 
 		MediaStorageOptions: dtypes.MediaStorageOptions{
 			IncludeTitleInFilename: a.cfg.Elengrab.MediaStorage.IncludeTitleInFilename,
-			FilenameMode:           a.cfg.Elengrab.MediaStorage.FilenameMode,
+			FilenameConversionMode: a.cfg.Elengrab.MediaStorage.FilenameMode,
+		},
+		MediaExportOptions: dtypes.MediaExportOptions{
+			FilenameConversionMode: a.cfg.Elengrab.ExportMedia.FilenameMode,
 		},
 	}
 

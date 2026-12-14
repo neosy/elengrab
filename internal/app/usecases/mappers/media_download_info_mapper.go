@@ -62,7 +62,7 @@ func (m *Mappers) MapDownloadDomainToDownloadInfoResponse(
 		FileExtNoDot:     download.FileExtNoDot,
 		FileName:         download.FileName,
 		FileSize:         download.FileSize,
-		SafeReadableName: download.SafeReadableFileName,
+		SafeReadableName: mappingData.SafeReadableFileName,
 		StatusText:       uptr.Deref(download.ErrorMessage),
 		MediaInfo:        download.MediaInfo,
 		MediaInfoText:    mediaInfoText,
