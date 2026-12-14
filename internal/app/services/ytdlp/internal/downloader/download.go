@@ -9,7 +9,7 @@ import (
 
 	"github.com/neosy/elengrab/internal/app/services/ffmpeg/ffframe"
 	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/consts"
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/helper"
 	"github.com/neosy/elengrab/internal/app/utils/hash"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
@@ -101,7 +101,7 @@ func (d *Downloader) Download(
 			"url", url,
 		)
 
-		err = d.executor.EnsureFormatCache(ctx, url, idto.WithUseCookies(dlOptions.CookieFilePath))
+		err = d.executor.EnsureFormatCache(ctx, url, dto.WithUseCookies(dlOptions.CookieFilePath))
 		if err != nil {
 			sendError(nil, errorx.Errorf("failed to ensure format cache: %w", err))
 			return
@@ -112,8 +112,8 @@ func (d *Downloader) Download(
 
 	// Prepare download metadata
 	var (
-		meta        idto.SafeDownloadMeta
-		execOptions *idto.DownloadExecOptions
+		meta        dto.SafeDownloadMeta
+		execOptions *dto.DownloadExecOptions
 	)
 	meta.Meta, execOptions, err = d.prepareDownload(
 		ctx,
@@ -159,7 +159,7 @@ func (d *Downloader) Download(
 		defer cancel()
 		imgData, _ := d.FetchThumbnail(
 			ctx, url,
-			idto.DefaultRequestOptions(),
+			dto.DefaultRequestOptions(),
 		)
 		if imgData != nil {
 			meta.Lock()

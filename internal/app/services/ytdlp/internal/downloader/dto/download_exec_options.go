@@ -1,4 +1,4 @@
-package idto
+package dto
 
 import uptr "github.com/neosy/elengrab/internal/pkg/utils/pointer"
 

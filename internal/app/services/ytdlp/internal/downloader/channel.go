@@ -5,7 +5,7 @@ import (
 	"net/url"
 	"time"
 
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/helper"
 	hostdetect "github.com/neosy/elengrab/internal/app/utils/host_detect"
 	"github.com/neosy/elengrab/internal/app/utils/site_image/channels"
@@ -13,7 +13,7 @@ import (
 	uformat "github.com/neosy/elengrab/internal/pkg/utils/format"
 )
 
-func (d *Downloader) buildChannel(mediaURL string, extractInfo *idto.ExtractInfo) *dtypes.ChannelSource {
+func (d *Downloader) buildChannel(mediaURL string, extractInfo *dto.ExtractInfo) *dtypes.ChannelSource {
 	if extractInfo == nil {
 		return nil
 	}
@@ -105,7 +105,7 @@ func (d *Downloader) fetchChannelImage(
 
 func (d *Downloader) buildChannelFetchOptions(channelURL string, cookieFilePath string) []channels.FetchOption {
 	var opts []channels.FetchOption
-	opts = append(opts, idto.DefaultRequestOptions().ChannelFetchOption())
+	opts = append(opts, dto.DefaultRequestOptions().ChannelFetchOption())
 
 	if cookieFilePath != "" && hostdetect.Instagram(channelURL) {
 		cookies, _ := helper.ParseCookiesFile(cookieFilePath)

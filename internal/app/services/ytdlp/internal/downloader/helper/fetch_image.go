@@ -3,14 +3,14 @@ package helper
 import (
 	"context"
 
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
 	"github.com/neosy/elengrab/internal/pkg/httpx"
 	"github.com/neosy/elengrab/internal/pkg/imgx"
 )
 
 // FetchImage downloads an image from the given URL and returns it.
-func FetchImage(ctx context.Context, imgURL string, options idto.RequestOptions) (*dtypes.ImageData, error) {
+func FetchImage(ctx context.Context, imgURL string, options dto.RequestOptions) (*dtypes.ImageData, error) {
 	raw, format, err := httpx.FetchImage(
 		ctx,
 		imgURL,

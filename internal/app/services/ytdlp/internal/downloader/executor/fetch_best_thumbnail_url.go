@@ -8,12 +8,12 @@ import (
 	"strings"
 
 	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/consts"
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 )
 
-func (e *Executor) ExtractBestThumbnailURL(ctx context.Context, mediaURL string, opts ...idto.ExecutorOption) (string, error) {
+func (e *Executor) ExtractBestThumbnailURL(ctx context.Context, mediaURL string, opts ...dto.ExecutorOption) (string, error) {
 	var (
-		opt = idto.NewExecutorOptions(opts...)
+		opt = dto.NewExecutorOptions(opts...)
 		cmd *exec.Cmd
 	)
 

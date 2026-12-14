@@ -77,6 +77,14 @@ type downloader struct {
 	deleteDuplicatesUniquenessScope dtypes.UniquenessScope
 }
 
+type Options struct {
+	DemoMode                        bool
+	AppMode                         dtypes.AppMode
+	DeleteDuplicatesUniquenessScope dtypes.UniquenessScope
+	LogoUpdateInterval              time.Duration
+	MediaStorageOptions             dtypes.MediaStorageOptions
+}
+
 func NewDownloader(
 	ctx context.Context,
 	logger *slog.Logger,
@@ -122,10 +130,7 @@ func NewDownloader(
 	authSrv pservices.AuthService,
 
 	// options
-	demoMode bool,
-	appMode dtypes.AppMode,
-	deleteDuplicatesUniquenessScope dtypes.UniquenessScope,
-	logoUpdateInterval time.Duration,
+	options Options,
 ) *downloader {
 	dlStateCache := dlstate.NewDownloadStateCache(logger, downloadStateCacheRepo)
 	dlTask := dltask.NewDownloadTask(logger, dlTaskRepo, dlStateCache)
@@ -133,7 +138,7 @@ func NewDownloader(
 	dlTaskStatus := dltasktatus.NewDownloadTaskStatus(logger, dlTask)
 	processingTaskStatus := proctaskstatus.NewProcessingTaskStatus(logger, processingTask)
 
-	authz := authz.NewAuthorization(logger, appMode)
+	authz := authz.NewAuthorization(logger, options.AppMode)
 
 	siteIcon := siteicon.NewSiteIcon(logger, siteLogoRepo, siteLogoCacheRep)
 	channel := uchannel.NewChannel(logger, ytChannelRepo, ytChannelCacheRep)
@@ -181,9 +186,9 @@ func NewDownloader(
 		authSrv:       authSrv,
 
 		// Options
-		demoMode:                        demoMode,
-		appMode:                         appMode,
-		deleteDuplicatesUniquenessScope: deleteDuplicatesUniquenessScope,
+		demoMode:                        options.DemoMode,
+		appMode:                         options.AppMode,
+		deleteDuplicatesUniquenessScope: options.DeleteDuplicatesUniquenessScope,
 	}
 
 	mediaWatch := mediawatch.NewMediaWatch(
@@ -267,7 +272,8 @@ func NewDownloader(
 		},
 
 		// Options
-		logoUpdateInterval,
+		options.LogoUpdateInterval,
+		options.MediaStorageOptions,
 	)
 
 	// Internal

@@ -4,12 +4,12 @@ import (
 	"context"
 	"errors"
 
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 )
 
 type fetchMediaInfoResult struct {
-	info        *idto.ExtractInfo
-	mediaFormat *idto.ExtractMediaFormat
+	info        *dto.ExtractInfo
+	mediaFormat *dto.ExtractMediaFormat
 
 	selectedFormatIDs []string
 }
@@ -18,7 +18,7 @@ func (p *DownloadPreparer) fetchMediaInfo(
 	ctx context.Context,
 	url string,
 	formatQuery string,
-	dlOptions idto.DLOptions,
+	dlOptions dto.DLOptions,
 ) (*fetchMediaInfoResult, error) {
 	// Get information about the best format from yt-dlp
 	var err error
@@ -26,8 +26,8 @@ func (p *DownloadPreparer) fetchMediaInfo(
 		ctx,
 		url,
 		formatQuery,
-		idto.WithUseCookies(dlOptions.CookieFilePathIfNeeded()),
-		idto.WithEnsureCache(false),
+		dto.WithUseCookies(dlOptions.CookieFilePathIfNeeded()),
+		dto.WithEnsureCache(false),
 	)
 	if err != nil {
 		return nil, err

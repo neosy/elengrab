@@ -13,6 +13,7 @@ import (
 	refreshmetaexecutor "github.com/neosy/elengrab/internal/app/usecases/downloader/internal/task_executor/refresh_metadata"
 	uploadexecutor "github.com/neosy/elengrab/internal/app/usecases/downloader/internal/task_executor/upload"
 	"github.com/neosy/elengrab/internal/app/usecases/thumbnail"
+	dtypes "github.com/neosy/elengrab/internal/domain/types"
 	pservices "github.com/neosy/elengrab/internal/ports/services"
 	pstorage "github.com/neosy/elengrab/internal/ports/storage"
 )
@@ -50,6 +51,7 @@ func NewTaskExecutors(
 
 	// Options
 	logoUpdateInterval time.Duration,
+	storageOptions dtypes.MediaStorageOptions,
 ) *TaskExecutors {
 	dlExecutor := dlexecutor.NewExecutor(
 		ctx,
@@ -80,6 +82,7 @@ func NewTaskExecutors(
 
 		// Options
 		logoUpdateInterval,
+		storageOptions,
 	)
 
 	uploadExecutor := uploadexecutor.NewExecutor(
@@ -106,6 +109,9 @@ func NewTaskExecutors(
 			StartRefreshing:       broadcaster.StartRefreshing,
 			DownloadsCountUpdated: broadcaster.DownloadsCountUpdated,
 		},
+
+		// Options
+		storageOptions,
 	)
 
 	refreshMetadataExecutor := refreshmetaexecutor.NewExecutor(

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
 	pservices "github.com/neosy/elengrab/internal/ports/services"
 )
@@ -13,7 +13,7 @@ import (
 func (p *DownloadPreparer) Prepare(
 	ctx context.Context,
 	url string,
-	dlOptions idto.DLOptions,
+	dlOptions dto.DLOptions,
 ) (DownloadPlan, error) {
 	var extractResult extractResult
 

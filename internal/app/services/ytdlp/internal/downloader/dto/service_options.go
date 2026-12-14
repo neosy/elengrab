@@ -1,4 +1,4 @@
-package idto
+package dto
 
 type ServiceOptions struct {
 	// Number of fragments of a dash/hlsnative video that should be downloaded concurrently (default is 1)

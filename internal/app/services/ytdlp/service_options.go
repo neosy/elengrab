@@ -2,7 +2,7 @@ package ytdlpsrv
 
 import (
 	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/consts"
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 )
 
 type ServiceOption func(opt *ServiceOptions)
@@ -18,8 +18,8 @@ type ServiceOptions struct {
 	AllowCookies bool
 }
 
-func (o ServiceOptions) toInternalOptions() idto.ServiceOptions {
-	return idto.ServiceOptions{
+func (o ServiceOptions) toInternalOptions() dto.ServiceOptions {
+	return dto.ServiceOptions{
 		ConcurrentFragments: o.ConcurrentFragments,
 		CookiesDir:          o.CookiesDir,
 		AllowCookies:        o.AllowCookies,

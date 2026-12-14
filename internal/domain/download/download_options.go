@@ -22,9 +22,6 @@ type DownloadOptions struct {
 	// Audio format (orig, mp3)
 	AudioFormat dtypes.AudioFormat `json:"audio_format,omitempty"`
 
-	// Custom file name for the downloaded content
-	UniqueFileNameNoExt *string `json:"filename,omitempty"`
-
 	// Desired video quality
 	VideoQuality *string `json:"video_quality,omitempty"`
 
@@ -39,7 +36,6 @@ func (src *DownloadOptions) Clone() *DownloadOptions {
 
 	copy := *src
 
-	copy.UniqueFileNameNoExt = uptr.Clone(src.UniqueFileNameNoExt)
 	copy.VideoQuality = uptr.Clone(src.VideoQuality)
 	copy.AudioQuality = uptr.Clone(src.AudioQuality)
 

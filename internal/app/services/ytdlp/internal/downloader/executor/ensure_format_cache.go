@@ -5,13 +5,13 @@ import (
 	"fmt"
 	"os"
 
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 )
 
 func (e *Executor) EnsureFormatCache(
 	ctx context.Context,
 	url string,
-	opts ...idto.ExecutorOption,
+	opts ...dto.ExecutorOption,
 ) error {
 	valid, err := e.formatCache.IsTTLValidByURL(url)
 	if err != nil {

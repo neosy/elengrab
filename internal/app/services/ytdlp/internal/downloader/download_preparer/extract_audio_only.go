@@ -4,14 +4,14 @@ import (
 	"context"
 	"errors"
 
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
 )
 
 func (p *DownloadPreparer) extractAudioOnly(
 	ctx context.Context,
 	url string,
-	dlOptions idto.DLOptions,
+	dlOptions dto.DLOptions,
 ) (extractResult, error) {
 	var formatQuery string
 
@@ -29,8 +29,8 @@ func (p *DownloadPreparer) extractAudioOnly(
 		ctx,
 		url,
 		formatQuery,
-		idto.WithUseCookies(dlOptions.CookieFilePathIfNeeded()),
-		idto.WithEnsureCache(false),
+		dto.WithUseCookies(dlOptions.CookieFilePathIfNeeded()),
+		dto.WithEnsureCache(false),
 	)
 	if err != nil {
 		return extractResult{}, err

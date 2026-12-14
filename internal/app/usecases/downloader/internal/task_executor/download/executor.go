@@ -12,6 +12,7 @@ import (
 	iconfetcher "github.com/neosy/elengrab/internal/app/usecases/downloader/internal/site_icon_fetcher"
 	"github.com/neosy/elengrab/internal/app/usecases/downloader/internal/task_executor/mappers"
 	"github.com/neosy/elengrab/internal/app/usecases/thumbnail"
+	dtypes "github.com/neosy/elengrab/internal/domain/types"
 	pservices "github.com/neosy/elengrab/internal/ports/services"
 	pstorage "github.com/neosy/elengrab/internal/ports/storage"
 )
@@ -44,6 +45,7 @@ type Executor struct {
 
 	// Options
 	logoUpdateInterval time.Duration
+	storageOptions     dtypes.MediaStorageOptions
 }
 
 func NewExecutor(
@@ -72,6 +74,7 @@ func NewExecutor(
 
 	// Options
 	logoUpdateInterval time.Duration,
+	storageOptions dtypes.MediaStorageOptions,
 ) *Executor {
 	return &Executor{
 		appCtx:  appCtx,
@@ -101,5 +104,6 @@ func NewExecutor(
 
 		// Options
 		logoUpdateInterval: logoUpdateInterval,
+		storageOptions:     storageOptions,
 	}
 }

@@ -13,15 +13,15 @@ import (
 
 	"github.com/neosy/elengrab/internal/app/services/internal/utils"
 	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/consts"
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 	uformat "github.com/neosy/elengrab/internal/pkg/utils/format"
 )
 
 func (e *Executor) FetchPlaylist(
 	ctx context.Context,
 	playlistURL string,
-	opts ...idto.ExecutorOption,
-) (*idto.Playlist, error) {
+	opts ...dto.ExecutorOption,
+) (*dto.Playlist, error) {
 	startTime := time.Now()
 	extractItems, err := e.fetchAndExtractPlaylist(ctx, playlistURL, opts...)
 	elapsed := time.Since(startTime)
@@ -51,8 +51,8 @@ func (e *Executor) FetchPlaylist(
 func (e *Executor) fetchAndExtractPlaylist(
 	ctx context.Context,
 	playlistURL string,
-	opts ...idto.ExecutorOption,
-) ([]idto.ExtractPlaylistItem, error) {
+	opts ...dto.ExecutorOption,
+) ([]dto.ExtractPlaylistItem, error) {
 	// Prepare command arguments
 	var args []string
 
@@ -83,12 +83,12 @@ func (e *Executor) fetchAndExtractPlaylist(
 		return nil, fmt.Errorf("no JSON found in %s output", consts.YtDlpName)
 	}
 
-	items := make([]idto.ExtractPlaylistItem, 0)
+	items := make([]dto.ExtractPlaylistItem, 0)
 
 	decoder := json.NewDecoder(bytes.NewReader(out.Bytes()))
 
 	for {
-		var item idto.ExtractPlaylistItem
+		var item dto.ExtractPlaylistItem
 
 		err := decoder.Decode(&item)
 		if err != nil {
@@ -105,12 +105,12 @@ func (e *Executor) fetchAndExtractPlaylist(
 	return items, nil
 }
 
-func mapExtractPlaylistToDto(playlistItems []idto.ExtractPlaylistItem) (*idto.Playlist, error) {
+func mapExtractPlaylistToDto(playlistItems []dto.ExtractPlaylistItem) (*dto.Playlist, error) {
 	if len(playlistItems) == 0 {
 		return nil, nil
 	}
 
-	itemsOut := make([]idto.PlaylistItem, 0, len(playlistItems))
+	itemsOut := make([]dto.PlaylistItem, 0, len(playlistItems))
 
 	for _, item := range playlistItems {
 		duration := time.Second * time.Duration(item.DurationSec)
@@ -124,7 +124,7 @@ func mapExtractPlaylistToDto(playlistItems []idto.ExtractPlaylistItem) (*idto.Pl
 			url = item.URL
 		}
 
-		var highThumbnail idto.ExtractPlaylistThumbnail
+		var highThumbnail dto.ExtractPlaylistThumbnail
 		for _, tmb := range item.Thumbnails {
 			if tmb.Width > highThumbnail.Width {
 				highThumbnail = tmb
@@ -133,7 +133,7 @@ func mapExtractPlaylistToDto(playlistItems []idto.ExtractPlaylistItem) (*idto.Pl
 
 		itemsOut = append(
 			itemsOut,
-			idto.PlaylistItem{
+			dto.PlaylistItem{
 				ID:    item.ID,
 				Index: item.PlaylistIndex,
 
@@ -146,7 +146,7 @@ func mapExtractPlaylistToDto(playlistItems []idto.ExtractPlaylistItem) (*idto.Pl
 		)
 	}
 
-	return &idto.Playlist{
+	return &dto.Playlist{
 		Items: itemsOut,
 	}, nil
 }

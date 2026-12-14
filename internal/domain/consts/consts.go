@@ -11,9 +11,6 @@ const (
 	// The extract endpoint is capped by the same value, so a user never selects more than the server accepts.
 	MediaDownloadListMaxLen = 5000
 
-	// DefaultIncludeTitleInFilename is the default for the "include title in file name" option.
-	DefaultIncludeTitleInFilename = true
-
 	// DefaultDownloadChannelImage is the default for the "download channel image" option.
 	DefaultDownloadChannelImage = true
 )

@@ -1,7 +1,7 @@
 package ytdlpsrv
 
 import (
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 	pservices "github.com/neosy/elengrab/internal/ports/services"
 )
 
@@ -13,9 +13,9 @@ func newRequestOptions(opts ...pservices.DownloaderOption) pservices.DownloaderO
 	return options
 }
 
-func internalRequestOptions(opts ...pservices.DownloaderOption) idto.RequestOptions {
+func internalRequestOptions(opts ...pservices.DownloaderOption) dto.RequestOptions {
 	options := newRequestOptions(opts...)
-	iOptions := idto.DefaultRequestOptions()
+	iOptions := dto.DefaultRequestOptions()
 
 	if options.AllowCookies() != nil {
 		iOptions.AllowCookies = *options.AllowCookies()
@@ -24,9 +24,9 @@ func internalRequestOptions(opts ...pservices.DownloaderOption) idto.RequestOpti
 	return iOptions
 }
 
-func internalFetchImageOptions(opts ...pservices.DownloaderOption) idto.RequestOptions {
+func internalFetchImageOptions(opts ...pservices.DownloaderOption) dto.RequestOptions {
 	options := newRequestOptions(opts...)
-	iOptions := idto.DefaultFetchImageOptions()
+	iOptions := dto.DefaultFetchImageOptions()
 
 	if options.AllowCookies() != nil {
 		iOptions.AllowCookies = *options.AllowCookies()

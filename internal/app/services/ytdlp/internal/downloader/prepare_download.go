@@ -7,7 +7,7 @@ import (
 	"uuid"
 
 	downloadpreparer "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/download_preparer"
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 	"github.com/neosy/elengrab/internal/app/utils/filename"
 	"github.com/neosy/elengrab/internal/pkg/filex"
 )
@@ -15,8 +15,8 @@ import (
 func (d *Downloader) prepareDownload(
 	ctx context.Context,
 	rawURL string,
-	options idto.DLOptions,
-) (*idto.DownloadMeta, *idto.DownloadExecOptions, error) {
+	options dto.DLOptions,
+) (*dto.DownloadMeta, *dto.DownloadExecOptions, error) {
 	// Build yt-dlp arguments and get file extension and title
 	preparer := downloadpreparer.NewDownloadPreparer(d.executor.FetchInfoWithBestFormat)
 	downloadPlan, err := preparer.Prepare(ctx, rawURL, options)
@@ -31,7 +31,7 @@ func (d *Downloader) prepareDownload(
 		title, err = d.executor.FetchTitle(
 			ctx,
 			rawURL,
-			idto.WithUseCookies(options.CookieFilePathIfNeeded()),
+			dto.WithUseCookies(options.CookieFilePathIfNeeded()),
 		)
 		if err != nil {
 			return nil, nil, fmt.Errorf("failed to get title: %w", err)
@@ -46,7 +46,7 @@ func (d *Downloader) prepareDownload(
 
 	var fileName string
 
-	if options.IncludeTitleInFilename {
+	if options.MediaStorage.IncludeTitleInFilename {
 		fileName = filename.BuildUnique(uniqueFilePart, title, downloadPlan.FileExtNoDot)
 	} else {
 		fileName = fmt.Sprintf("%s.%s", uniqueFilePart, downloadPlan.FileExtNoDot)
@@ -69,7 +69,7 @@ func (d *Downloader) prepareDownload(
 
 	channel := d.buildChannel(rawURL, downloadPlan.ExtractInfo)
 
-	meta := &idto.DownloadMeta{
+	meta := &dto.DownloadMeta{
 		URL:           rawURL,
 		Title:         title,
 		Description:   downloadPlan.ExtractInfo.Description,
@@ -83,7 +83,7 @@ func (d *Downloader) prepareDownload(
 		MediaInfo: downloadPlan.MediaInfo,
 	}
 
-	execOptions := &idto.DownloadExecOptions{
+	execOptions := &dto.DownloadExecOptions{
 		ConcurrentFragments: options.ConcurrentFragments,
 		CookieFilePath:      options.CookieFilePathIfNeeded(),
 		Extractor:           downloadPlan.ExtractInfo.Extractor,

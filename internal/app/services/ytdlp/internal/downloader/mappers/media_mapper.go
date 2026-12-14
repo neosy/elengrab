@@ -1,7 +1,7 @@
 package mappers
 
 import (
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
 	uptr "github.com/neosy/elengrab/internal/pkg/utils/pointer"
 	pservices "github.com/neosy/elengrab/internal/ports/services"
@@ -9,7 +9,7 @@ import (
 
 // MapExtractInfoToDownloaderMeta maps the raw yt-dlp extract info
 // to the downloader metadata.
-func (m *Mappers) MapExtractInfoToDownloaderMeta(info *idto.ExtractInfo) *pservices.DownloaderMeta {
+func (m *Mappers) MapExtractInfoToDownloaderMeta(info *dto.ExtractInfo) *pservices.DownloaderMeta {
 	var formats = make([]pservices.DownloaderMetaMediaFormat, 0, len(info.Formats))
 
 	for _, f := range info.Formats {

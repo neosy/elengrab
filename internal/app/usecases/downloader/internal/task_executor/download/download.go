@@ -14,6 +14,8 @@ import (
 	ddownload "github.com/neosy/elengrab/internal/domain/download"
 	dmedia "github.com/neosy/elengrab/internal/domain/media"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
+	"github.com/neosy/elengrab/internal/exceptions"
+	"github.com/neosy/elengrab/internal/pkg/errorx"
 	pservices "github.com/neosy/elengrab/internal/ports/services"
 )
 
@@ -21,10 +23,26 @@ func (uc *Executor) startDownload(
 	ctx context.Context,
 	task *ddownload.DownloadTask,
 ) (<-chan *pservices.DownloadResult, error) {
+	if task == nil {
+		return nil, apperrors.ErrFuncParamNullPointer
+	}
+	if task.Options == nil {
+		return nil, errorx.New(
+			"downloadTask options is nil",
+			errorx.WithErrorMessage("Something went wrong."),
+			exceptions.FUNCTION_PARAMETER_NULL_POINTER,
+		)
+	}
+
+	downloadOptions := pservices.NewDefaultDownloadOptions()
+	downloadOptions.InitFromDomainOptions(*task.Options)
+	downloadOptions.UniqueFileNameNoExt = new(task.DownloadID.String())
+	downloadOptions.MediaStorage = uc.storageOptions
+
 	resultCh, err := uc.downloaderSrv.Download(
 		ctx,
 		task.MediaUrl,
-		uc.mappers.MapDownloadOptionsDomainToService(task.Options),
+		downloadOptions,
 	)
 
 	if err == nil {

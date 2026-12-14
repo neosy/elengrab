@@ -3,10 +3,10 @@ package extractinfo
 import (
 	"strings"
 
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 )
 
-func processYouTube(info *idto.ExtractInfo) {
+func processYouTube(info *dto.ExtractInfo) {
 	if info.ChannelURL == "" {
 		info.ChannelURL = info.UploaderURL
 	}

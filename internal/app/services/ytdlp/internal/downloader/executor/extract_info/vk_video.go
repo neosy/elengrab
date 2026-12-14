@@ -4,10 +4,10 @@ import (
 	"net/url"
 	"strings"
 
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 )
 
-func processVKVideo(mediaURL string, info *idto.ExtractInfo) {
+func processVKVideo(mediaURL string, info *dto.ExtractInfo) {
 	if info.ChannelID == "" && info.UploaderID != "" {
 		info.ChannelID = strings.TrimPrefix(info.UploaderID, "-")
 	}

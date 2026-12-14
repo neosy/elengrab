@@ -7,6 +7,7 @@ import (
 	downloadstatus "github.com/neosy/elengrab/internal/app/usecases/downloader/internal/media_download_status"
 	"github.com/neosy/elengrab/internal/app/usecases/downloader/internal/task_executor/mappers"
 	"github.com/neosy/elengrab/internal/app/usecases/thumbnail"
+	dtypes "github.com/neosy/elengrab/internal/domain/types"
 	pservices "github.com/neosy/elengrab/internal/ports/services"
 	pstorage "github.com/neosy/elengrab/internal/ports/storage"
 )
@@ -31,6 +32,9 @@ type Executor struct {
 
 	// Broadcaster
 	broadcaster Broadcaster
+
+	// Options
+	storageOptions dtypes.MediaStorageOptions
 }
 
 func NewExecutor(
@@ -52,6 +56,9 @@ func NewExecutor(
 
 	// Broadcaster
 	broadcaster Broadcaster,
+
+	// Options
+	storageOptions dtypes.MediaStorageOptions,
 ) *Executor {
 	return &Executor{
 		logger:  logger,
@@ -72,6 +79,7 @@ func NewExecutor(
 		updateSystemDiskInfo: updateSystemDiskInfo,
 
 		// Broadcaster
-		broadcaster: broadcaster,
+		broadcaster:    broadcaster,
+		storageOptions: storageOptions,
 	}
 }

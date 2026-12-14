@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/helper"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
 	"github.com/neosy/elengrab/internal/pkg/fnx"
@@ -14,7 +14,7 @@ import (
 func (p *DownloadPreparer) extractVideoAudio(
 	ctx context.Context,
 	url string,
-	dlOptions idto.DLOptions,
+	dlOptions dto.DLOptions,
 ) (extractResult, error) {
 	formatQuery := p.buildVideoFormatQuery(dlOptions)
 
@@ -52,7 +52,7 @@ func (p *DownloadPreparer) extractVideoAudio(
 	}, nil
 }
 
-func (p *DownloadPreparer) buildVideoFormatQuery(dlOptions idto.DLOptions) string {
+func (p *DownloadPreparer) buildVideoFormatQuery(dlOptions dto.DLOptions) string {
 	var (
 		resolution  string
 		formatQuery string
@@ -133,8 +133,8 @@ type videoDownloadParams struct {
 }
 
 func (p *DownloadPreparer) buildVideoDownloadParams(
-	mediaFormat *idto.ExtractMediaFormat,
-	dlOptions idto.DLOptions,
+	mediaFormat *dto.ExtractMediaFormat,
+	dlOptions dto.DLOptions,
 ) videoDownloadParams {
 	srcVideoFormat := dtypes.FileExtToFileFormat(mediaFormat.FileExt).VideoFormat()
 	srcVideoCodec := mediaFormat.VideoCodec()

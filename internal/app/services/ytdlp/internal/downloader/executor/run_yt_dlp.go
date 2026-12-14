@@ -14,7 +14,7 @@ import (
 
 	"github.com/neosy/elengrab/internal/app/services/internal/utils"
 	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/consts"
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
 	"github.com/neosy/elengrab/internal/pkg/syncx"
 	uptr "github.com/neosy/elengrab/internal/pkg/utils/pointer"
@@ -23,8 +23,8 @@ import (
 func (e *Executor) RunYtDlp(
 	ctx context.Context,
 	url string,
-	meta *idto.DownloadMeta,
-	options *idto.DownloadExecOptions,
+	meta *dto.DownloadMeta,
+	options *dto.DownloadExecOptions,
 	onProgressUpdate func(dtypes.DownloadProgress),
 ) ([]byte, error) {
 	var (
@@ -86,7 +86,7 @@ func (e *Executor) RunYtDlp(
 	}
 
 	// Add YouTube cookies if allowed in service options
-	args = addCookiesToArgs(args, idto.WithUseCookies(options.CookieFilePath))
+	args = addCookiesToArgs(args, dto.WithUseCookies(options.CookieFilePath))
 
 	// Add output file path to yt-dlp arguments
 	args = append(args, "-o", tmpFilePath)

@@ -3,10 +3,10 @@ package extractinfo
 import (
 	"fmt"
 
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 )
 
-func processRuTube(info *idto.ExtractInfo) {
+func processRuTube(info *dto.ExtractInfo) {
 	if info.ChannelID == "" {
 		info.ChannelID = info.UploaderID
 	}

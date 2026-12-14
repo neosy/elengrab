@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 
 	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/consts"
-	idto "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
+	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/dto"
 	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/executor"
 	formatcache "github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/format_cache"
 	"github.com/neosy/elengrab/internal/app/services/ytdlp/internal/downloader/mappers"
@@ -30,7 +30,7 @@ type Downloader struct {
 	// Parameters
 	ytDlpName      string
 	ytDlpPath      string
-	serviceOptions idto.ServiceOptions
+	serviceOptions dto.ServiceOptions
 }
 
 func NewDownloader(
@@ -38,7 +38,7 @@ func NewDownloader(
 	ytDlpPath string,
 	storage pstorage.DownloadsStorage,
 	ffmpeg pservices.FFMpeg,
-	serviceOptions idto.ServiceOptions,
+	serviceOptions dto.ServiceOptions,
 ) *Downloader {
 	formatCache := formatcache.NewFormatCache(path.Join(storage.BasePath(), consts.YtDlpFormatCacheDir))
 
