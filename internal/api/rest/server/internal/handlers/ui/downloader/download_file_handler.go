@@ -2,6 +2,7 @@ package downloader
 
 import (
 	"os"
+	"path/filepath"
 
 	apierrors "github.com/neosy/elengrab/internal/api/errors"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/policy"
@@ -49,6 +50,12 @@ func (h *DownloaderHandlers) DownloadFileHandler(ctx *fasthttp.RequestCtx) {
 	// Detect content type by extension
 	contentType := httpx.ContentTypeByExt(downloadInfo.FileExtNoDot, httpx.ContentTypeOptionWithIsAudio(downloadInfo.IsAudioOnly()))
 
+	// Set the download name as the download ID if no name is provided
+	downloadName := downloadInfo.SafeReadableName
+	if downloadName == "" || filepath.Ext(downloadName) == downloadName {
+		downloadName = idcodec.EncodeUUIDBase64URL(downloadInfo.DownloadID) + filepath.Ext(downloadName)
+	}
+
 	// Send file via streaming
-	fasthttpx.SendFileDirect(ctx, filePath, downloadInfo.SafeReadableName, contentType)
+	fasthttpx.SendFileDirect(ctx, filePath, downloadName, contentType)
 }

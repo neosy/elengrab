@@ -201,3 +201,10 @@ func (info *MediaDownloadInfo) ViewCountText() string {
 func (info *MediaDownloadInfo) HasRegisteredUser() bool {
 	return info != nil && dauth.IsRegisteredUserID(info.UserID)
 }
+
+func (info *MediaDownloadInfo) FileExt() string {
+	if info.FileExtNoDot == "" {
+		return ""
+	}
+	return "." + info.FileExtNoDot
+}
