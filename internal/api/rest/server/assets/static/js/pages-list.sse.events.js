@@ -203,11 +203,11 @@ export function handleRowPatch(event) {
         const data = JSON.parse(event.data);
         if (!data.itemId) return
 
-        const el = document.getElementById(DOM_IDS.row(data.itemId));
-        if (!el) return;
+        const elRow = document.getElementById(DOM_IDS.row(data.itemId));
+        if (!elRow) return;
 
         if (data.title !== undefined && data.title !== "") {
-            const titleEl = el.querySelector(CLASS_SELECTORS.mediaResultTitleLabel);
+            const titleEl = elRow.querySelector(CLASS_SELECTORS.mediaResultTitleLabel);
             if (titleEl) {
                 titleEl.textContent = data.title;
                 titleEl.title = data.title;
@@ -215,7 +215,7 @@ export function handleRowPatch(event) {
         }
 
         if (data.visibility !== undefined) {
-            const visibilityEl = el.querySelector(CLASS_SELECTORS.mediaResultVisibility);
+            const visibilityEl = elRow.querySelector(CLASS_SELECTORS.mediaResultVisibility);
 
             if (visibilityEl) {
                 const oldClass = [...visibilityEl.classList]
@@ -239,22 +239,19 @@ export function handleRowPatch(event) {
         }
 
         if (data.hasShareLink !== undefined) {
-            const linkEl = el.querySelector(CLASS_SELECTORS.mediaResultShareLink);
+            const linkEl = elRow.querySelector(CLASS_SELECTORS.mediaResultShareLink);
             if (linkEl) {
                 linkEl.classList.toggle("hidden", !data.hasShareLink);
             }
         }
 
         if (data.watched !== undefined && data.watched) {
-            const watchedEl = el.querySelector(CLASS_SELECTORS.mediaResultRowThumbnailWatched);
-            if (watchedEl) {
-                watchedEl.classList.remove("hidden");
-            }
+            elRow.classList.add(CLASS_NAMES.mediaResultRowWatched);
         }
 
         if (data.watchPercent !== undefined) {
-            const progressEl = el.querySelector(CLASS_SELECTORS.thumbnailWatchProgress);
-            const progressValueEl = el.querySelector(CLASS_SELECTORS.thumbnailWatchProgressValue);
+            const progressEl = elRow.querySelector(CLASS_SELECTORS.thumbnailWatchProgress);
+            const progressValueEl = elRow.querySelector(CLASS_SELECTORS.thumbnailWatchProgressValue);
             if (progressEl && progressValueEl) {
                 const watchPercent = Number(data.watchPercent);
                 progressEl.classList.toggle(CLASS_NAMES.thumbnailWatchProgressHidden, watchPercent === 0);
@@ -266,7 +263,7 @@ export function handleRowPatch(event) {
         }
 
         if (data.viewCount !== undefined) {
-            const viewCountEl = el.querySelector(CLASS_SELECTORS.mediaResultViewCount);
+            const viewCountEl = elRow.querySelector(CLASS_SELECTORS.mediaResultViewCount);
             if (viewCountEl) {
                 viewCountEl.textContent = data.viewCount.text;
             }
@@ -281,10 +278,10 @@ export function handleRowStartRefreshing(event) {
         const data = JSON.parse(event.data);
         if (!data.itemId) return
 
-        const el = document.getElementById(DOM_IDS.row(data.itemId));
-        if (!el) return;
+        const elRow = document.getElementById(DOM_IDS.row(data.itemId));
+        if (!elRow) return;
 
-        el.classList.add(CLASS_NAMES.row.refreshing);
+        elRow.classList.add(CLASS_NAMES.row.refreshing);
     } catch (err) {
         console.error(`SSE "${event.type}" handler error:`, err);
     }
