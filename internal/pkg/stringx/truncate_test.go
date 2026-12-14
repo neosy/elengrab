@@ -89,6 +89,12 @@ func TestTruncateBytesWords(t *testing.T) {
 			maxBytes: 0,
 			want:     "",
 		},
+		{
+			name:     "handles long string without spaces",
+			input:    "Superlongstringwithoutspaces",
+			maxBytes: 10,
+			want:     "Superlongs",
+		},
 	}
 
 	for _, tt := range tests {

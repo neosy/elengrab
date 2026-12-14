@@ -38,7 +38,7 @@ func (uc *Executor) saveFile(
 
 	uniqueFileName := uniqueName + fileExt
 	if uc.storageOptions.IncludeTitleInFilename {
-		uniqueFileName = filename.BuildUnique(uniqueName, download.MediaTitle, fileExt)
+		uniqueFileName = filename.BuildUniqueSafe(download.MediaTitle, uniqueName, fileExt, uc.storageOptions.FilenameConversionMode)
 	}
 
 	// Size and hash must be taken before the move, while the source path still exists.

@@ -75,6 +75,7 @@ type downloader struct {
 	demoMode                        bool
 	appMode                         dtypes.AppMode
 	deleteDuplicatesUniquenessScope dtypes.UniquenessScope
+	mediaExportOptions              dtypes.MediaExportOptions
 }
 
 type Options struct {
@@ -83,6 +84,7 @@ type Options struct {
 	DeleteDuplicatesUniquenessScope dtypes.UniquenessScope
 	LogoUpdateInterval              time.Duration
 	MediaStorageOptions             dtypes.MediaStorageOptions
+	MediaExportOptions              dtypes.MediaExportOptions
 }
 
 func NewDownloader(
@@ -189,6 +191,7 @@ func NewDownloader(
 		demoMode:                        options.DemoMode,
 		appMode:                         options.AppMode,
 		deleteDuplicatesUniquenessScope: options.DeleteDuplicatesUniquenessScope,
+		mediaExportOptions:              options.MediaExportOptions,
 	}
 
 	mediaWatch := mediawatch.NewMediaWatch(
