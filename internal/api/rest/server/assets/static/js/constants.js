@@ -78,7 +78,7 @@ export const CLASS_NAMES = {
     },
 
     row: {
-        refreshing: "row--refreshing",
+        refreshing: "media-result__row--refreshing",
     },
 
     player: {

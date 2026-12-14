@@ -6,6 +6,7 @@ export const CLASS_NAMES = {
     rowRemoving: "row--removing",
 
     mediaResultRow: "media-result__row",
+    mediaResultRowWatched: "media-result__row--watched",
 
     contentTypeTabs: 'content-type-tabs',
     contentTypeTab: 'content-type-tab',
@@ -20,7 +21,6 @@ export const CLASS_NAMES = {
     mediaResultRowThumbnailImageWrapper: "media-result__thumbnail-image__wrapper",
     mediaResultRowThumbnailBackground: "media-result__thumbnail-bg",
     mediaResultThumbnailPlaceholder: "media-result__thumbnail-placeholder",
-    mediaResultRowThumbnailWatched: "media-result__thumbnail-watched",
 
     thumbnailWatchProgress: "thumbnail-watch-progress",
     thumbnailWatchProgressHidden: "thumbnail-watch-progress--hidden",

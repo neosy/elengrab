@@ -25,7 +25,7 @@
                                 {{- end }}
                                 <span class="media-result__thumbnail-duration-value" data-duration-formatted="{{ .Values.DurationFormatted }}">{{ .Values.DurationFormatted }}</span>
                             </div>
-                            <div class="media-result__thumbnail-watched{{- if not .Values.Watched }} hidden{{- end }}">{{ .Values.WatchedIcon }}</div>
+                            <div class="media-result__thumbnail-watched">{{ .Values.WatchedIcon }}</div>
                             <div class="media-result__thumbnail-controls">
                                 <button class="toggle-button-round media-result__thumbnail-toggle media-result__thumbnail-toggle--add-queue" type="button" title="Add to queue" aria-label="Add to queue">
                                     <div class="toggle-button-round__icon media-result__thumbnail-toggle__icon thumbnail-toggle__icon--add-queue">{{ .Values.AddToQueueIcon }}</div>
