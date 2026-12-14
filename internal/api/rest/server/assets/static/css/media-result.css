@@ -648,7 +648,7 @@ img[data-src] {
     visibility: hidden;
 
     position: absolute;
-    top: 35px;
+    top: 10px;
     right: 10px;
 
     width: 36px;
@@ -661,6 +661,10 @@ img[data-src] {
     transition:
         opacity 0.2s ease 0.3s,
         visibility 0s linear 0.5s;
+}
+
+.media-result__row--watched .media-result__thumbnail-controls {
+    top: 35px;
 }
 
 @media (hover: none) {
@@ -694,7 +698,7 @@ img[data-src] {
     background: rgba(0, 0, 0, 0.4);
 }
 
-.row--refreshing .media-result__thumbnail-overlay {
+.media-result__row--refreshing .media-result__thumbnail-overlay {
     display: flex;
 }
 
@@ -841,6 +845,7 @@ img[data-src] {
 }
 
 .media-result__thumbnail-watched {
+    display: none;
     z-index: 2;
 
     position: absolute;
@@ -859,6 +864,10 @@ img[data-src] {
 
     pointer-events: none;
     user-select: none;
+}
+
+.media-result__row--watched .media-result__thumbnail-watched{
+    display: block;
 }
 
 .media-result__thumbnail-watched svg path {
