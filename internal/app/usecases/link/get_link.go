@@ -6,10 +6,14 @@ import (
 	dlink "github.com/neosy/elengrab/internal/domain/link"
 )
 
-func (u *link) FindLastByShortCode(ctx context.Context, shortCode string) (*dlink.Link, error) {
-	return u.link.FindLastByShortCode(ctx, shortCode)
+func (u *link) FindLastByCode(ctx context.Context, code string) (*dlink.Link, error) {
+	return u.link.FindLastByLinkCode(ctx, code)
 }
 
-func (u *link) GetLastByShortCode(ctx context.Context, shortCode string) (*dlink.Link, error) {
-	return u.link.GetLastByShortCode(ctx, shortCode)
+func (u *link) GetLastByCode(ctx context.Context, code string) (*dlink.Link, error) {
+	return u.link.GetLastByLinkCode(ctx, code)
+}
+
+func (u *link) CountByOriginalURL(ctx context.Context, url string) (int, error) {
+	return u.link.CountByOriginalURL(ctx, url)
 }

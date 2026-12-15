@@ -6,6 +6,7 @@ import (
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/icons"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages"
 	ptypes "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages/types"
+	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/mappers"
 	qkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/query_keys"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/types"
 	"github.com/neosy/elengrab/internal/app/usecases/downloader"
@@ -20,6 +21,7 @@ func BuildPagesListValues(
 	queryFilters *types.QueryFilters,
 	contentTypeTabs []ptypes.ContentTypeTab,
 	downloader downloader.DownloaderAPI,
+	mappers *mappers.Mappers,
 ) pages.PagesListValues {
 	var (
 		userAvatarActionMode = "none"
@@ -77,5 +79,9 @@ func BuildPagesListValues(
 			PauseIcon:      icons.VideoPreviewPauseIcon.FileRaw(),
 			AddToQueueIcon: icons.MediaAddToQueueIcon.FileRaw(),
 		},
+
+		UploadFileDialog:   mappers.MapUploadFileDialogValues(),
+		DownloadListDialog: mappers.MapDownloadListDialogValues(),
+		ShareLinkDialog:    mappers.MapShareLinkDialogValues(),
 	}
 }

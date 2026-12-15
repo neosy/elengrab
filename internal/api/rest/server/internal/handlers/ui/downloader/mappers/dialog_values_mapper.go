@@ -37,7 +37,13 @@ func (m *Mappers) MapUploadFileDialogValues() pages.UploadFileDialogValues {
 
 func (m *Mappers) MapDownloadListDialogValues() pages.DownloadListDialogValues {
 	return pages.DownloadListDialogValues{
-		LogoIcon:          icons.DialogDownloadListIcon.FileRaw(),
-		GetListButtonIcon: icons.DialogDownloadListGetIcon.FileRaw(),
+		LogoIcon:          icons.DownloadListDialogIcon.FileRaw(),
+		GetListButtonIcon: icons.DownloadListGetDialogIcon.FileRaw(),
+	}
+}
+
+func (m *Mappers) MapShareLinkDialogValues() pages.ShareLinkDialogValues {
+	return pages.ShareLinkDialogValues{
+		LogoIcon: icons.ShareLinkDialogIcon.FileRaw(),
 	}
 }

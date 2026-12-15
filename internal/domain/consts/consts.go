@@ -22,3 +22,8 @@ const (
 	// SSEEventLogMaxLen is the maximum number of events stored in the SSE event log.
 	SSEEventLogMaxLen = 1000
 )
+
+const (
+	// SharePath is the path for the share endpoint.
+	SharePath = "/share"
+)

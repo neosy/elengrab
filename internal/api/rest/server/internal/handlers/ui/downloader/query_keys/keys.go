@@ -33,6 +33,7 @@ var (
 
 	PagePathKey = keys.add("pagePath", "ppath")
 
+	ShareCodeKey = keys.add("shareCode", "shc")
 	ShortCodeKey = keys.add("shortCode", "sc")
 	RedirectKey  = keys.add("redirect", "r")
 

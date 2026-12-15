@@ -37,6 +37,7 @@ const (
 	MediaItemDownloadRepeatPath  = MediaItemsPath + "/{itemId}/repeat"
 	MediaItemImagePath           = MediaItemsPath + "/{itemId}/image"
 	MediaItemMenuPath            = MediaItemsPath + "/{itemId}/menu"
+	MediaItemShareLinkPath       = MediaItemsPath + "/{itemId}/share"
 	MediaItemShortLinkPath       = MediaItemsPath + "/{itemId}/short-link"
 	MediaItemStreamPath          = MediaItemsPath + "/{itemId}/stream"
 	MediaItemEditPath            = MediaItemsPath + "/{itemId}/edit"

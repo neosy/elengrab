@@ -23,7 +23,7 @@ import (
 type renderMediaItemImageRequest struct {
 	downloadID uuid.UUID
 	authCtx    dauth.AuthContext
-	shortLink  *shortLink
+	shareLink  *shareLink
 }
 
 func (h *DownloaderHandlers) MediaItemImageHandler(ctx *fasthttp.RequestCtx) {
@@ -43,6 +43,23 @@ func (h *DownloaderHandlers) MediaItemImageHandler(ctx *fasthttp.RequestCtx) {
 	)
 }
 
+func (h *DownloaderHandlers) ShareLinkImageHandler(ctx *fasthttp.RequestCtx) {
+	_, downloadID, err := h.resolveShareLinkToDownloadID(ctx, false)
+	if err != nil {
+		nfasthttp.WriteErrorx(ctx, err)
+		return
+	}
+
+	h.renderMediaItemImage(ctx,
+		renderMediaItemImageRequest{
+			downloadID: downloadID,
+			shareLink: &shareLink{
+				shareType: shareLinkTypeShare,
+			},
+		},
+	)
+}
+
 func (h *DownloaderHandlers) ShortLinkImageHandler(ctx *fasthttp.RequestCtx) {
 	_, downloadID, err := h.resolveShortLinkToDownloadID(ctx, false)
 	if err != nil {
@@ -53,6 +70,9 @@ func (h *DownloaderHandlers) ShortLinkImageHandler(ctx *fasthttp.RequestCtx) {
 	h.renderMediaItemImage(ctx,
 		renderMediaItemImageRequest{
 			downloadID: downloadID,
+			shareLink: &shareLink{
+				shareType: shareLinkTypeShort,
+			},
 		},
 	)
 }
@@ -82,7 +102,14 @@ func (h *DownloaderHandlers) renderMediaItemImage(ctx *fasthttp.RequestCtx, req 
 		}
 	}
 
-	imageData, err := h.downloader.GetDownloadImage(ctx, req.authCtx, req.downloadID, imageSources)
+	var imageData *dtypes.ImageData
+	var err error
+
+	if req.shareLink == nil {
+		imageData, err = h.downloader.GetDownloadImage(ctx, req.authCtx, req.downloadID, imageSources)
+	} else {
+		imageData, err = h.downloader.GetDownloadImageUnrestricted(ctx, req.downloadID, imageSources)
+	}
 	if err == nil && imageData != nil && len(imageData.Raw) > 0 {
 		ctx.SetContentType(httpx.ContentTypeByExt(imageData.Format.String()))
 		ctx.Response.Header.Set("Cache-Control", "public, max-age=86400")

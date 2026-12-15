@@ -13,7 +13,9 @@ import { initChannelMenus as initMenu } from './pages-list.menu-configs.js';
 import * as view from './pages-list.view.js';
 import * as search from './pages-list.search.js';
 import { CLASS_NAMES, CLASS_SELECTORS, DOM_ELEMENTS, initDomElements } from "./channel-page.dom.js";
+import { initMessageDialog } from "./message-dialog.js"
 import { initConfirmDialog } from "./confirm-dialog.js"
+import { initShareLinkDialog } from "./share-link-dialog.js";
 
 // Global variables
 let searchInputClearButton = null;
@@ -45,7 +47,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Init dialogs
     dialog.initDialogs();
+    initMessageDialog();
     initConfirmDialog();
+    initShareLinkDialog();
 
     // Init tooltips
     tooltip.initTooltips();

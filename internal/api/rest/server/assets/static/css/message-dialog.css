@@ -1,0 +1,147 @@
+:root {
+    --dialog-text-color: var(--text-primary);
+    --dialog-button-primary-color: #2563c7;
+    --dialog-button-primary-bg: rgb(77 141 255 / 15%);
+}
+
+.dark {
+    --dialog-button-primary-color: #3ea6ff;
+    --dialog-button-primary-bg: rgb(63 125 255 / 22%);
+}
+
+.message-dialog--info {
+    --message-accent-color: var(--text-blue);
+    --message-accent-bg: color-mix(in srgb, var(--text-blue) 12%, transparent);
+}
+
+.message-dialog--warning {
+    --message-accent-color: var(--text-orange);
+    --message-accent-bg: color-mix(in srgb, var(--text-orange) 12%, transparent);
+}
+
+.message-dialog--error {
+    --message-accent-color: var(--text-red);
+    --message-accent-bg: color-mix(in srgb, var(--text-red) 12%, transparent);
+}
+
+.message-dialog {
+    width: 400px;
+}
+
+@media (max-width: 480px) {
+    .message-dialog {
+        width: calc(100% - 32px);
+    }
+}
+
+.message-dialog .modal-dialog__logo {
+    color: var(--message-accent-color);
+    background: var(--message-accent-bg);
+}
+
+.modal-dialog__logo:empty {
+    display: none;
+}
+
+.message-dialog .modal-dialog__title {
+    overflow: hidden;
+
+    color: var(--message-accent-color);
+
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+}
+
+.message-dialog .modal-dialog__body {
+    padding: 20px 20px;
+}
+
+.message-dialog .modal-dialog__footer {
+    padding: 10px;
+}
+
+.message-dialog .modal-dialog__button {
+    background: none;
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.message-dialog .modal-dialog__button--primary {
+    color: var(--dialog-button-primary-color)
+}
+
+.message-dialog .modal-dialog__button:not(:disabled):hover,
+.message-dialog .modal-dialog__button:not(:disabled):focus-visible {
+    background: var(--dialog-button-bg);
+}
+
+.message-dialog .modal-dialog__button--primary:not(:disabled):hover,
+.message-dialog .modal-dialog__button--primary:not(:disabled):focus-visible {
+    background: var(--dialog-button-primary-bg);
+}
+
+.modal-dialog__share-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.modal-dialog__share-link {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    color: var(--dialog-field-color);
+    background: var(--dialog-field-bg);
+    border: 1px solid var(--dialog-field-border-color);
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.modal-dialog__share-link:focus {
+    outline: none;
+    border-color: var(--dialog-field-focus-border-color);
+}
+
+.modal-dialog__copy-button {
+    display: grid;
+    flex: 0 0 40px;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    color: var(--dialog-text-color);
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.modal-dialog__copy-button svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.modal-dialog__copy-button svg:first-child {
+    display: block;
+}
+
+.modal-dialog__copy-button svg:last-child {
+    display: none;
+}
+
+.modal-dialog__copy-button.copied svg:first-child {
+    display: none;
+}
+
+.modal-dialog__copy-button.copied svg:last-child {
+    display: block;
+}

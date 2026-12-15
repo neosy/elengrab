@@ -38,6 +38,7 @@ type PagesListValues struct {
 	AboutDialog        AboutDialogValues
 	UploadFileDialog   UploadFileDialogValues
 	DownloadListDialog DownloadListDialogValues
+	ShareLinkDialog    ShareLinkDialogValues
 }
 
 type UserAvatar struct {

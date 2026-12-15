@@ -1,0 +1,23 @@
+{{- define "message-dialog-content" }}
+  <header class="modal-dialog__header">
+    <div class="modal-dialog__brand">
+      <span class="modal-dialog__logo" aria-hidden="true"></span>
+      <h2 class="modal-dialog__title" id="message-dialog-title"></h2>
+    </div>
+    <button class="modal-dialog__close" type="button" aria-label="Close" data-dialog-close>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+  </header>
+
+  <div class="modal-dialog__body">
+    <div class="modal-dialog__content" id="message-dialog-content"></div>
+  </div>
+
+  <footer class="modal-dialog__footer">
+    <div class="modal-dialog__actions">
+      <button class="modal-dialog__button modal-dialog__button--primary" type="button" data-dialog-ok>OK</button>
+    </div>
+  </footer>
+{{- end }}

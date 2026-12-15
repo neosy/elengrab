@@ -37,7 +37,7 @@ func (h *DownloaderHandlers) MediaItemRowMenuHandler(ctx *fasthttp.RequestCtx) {
 		errorMessage = *downloadInfo.MediaDownload.ErrorMessage
 	}
 
-	link, _ := h.linkWeb.ResolveURL(ctx, helper.BuildMediaWatchURL(ctx, downloadInfo.DownloadID))
+	link, _ := h.linkWeb.ResolveShortLinkByURL(ctx, helper.BuildMediaDownloadItemURL(ctx, downloadInfo.DownloadID))
 
 	extraData := make(map[string]any)
 	extraData[tkeys.MenuActionsKey] = menu.RowMenuActions(

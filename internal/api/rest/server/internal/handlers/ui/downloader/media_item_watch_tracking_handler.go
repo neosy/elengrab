@@ -49,6 +49,19 @@ func (h *DownloaderHandlers) ShortLinkWatchTrackingHandler(ctx *fasthttp.Request
 	h.watchTracking(ctx, authCtx, downloadID, true)
 }
 
+func (h *DownloaderHandlers) ShareLinkWatchTrackingHandler(ctx *fasthttp.RequestCtx) {
+	// Get user ID from context
+	authCtx := policy.ResolveUserOrAnonym(ctx)
+
+	_, downloadID, err := h.resolveShareLinkToDownloadID(ctx, false)
+	if err != nil {
+		fasthttpx.WriteErrorx(ctx, err)
+		return
+	}
+
+	h.watchTracking(ctx, authCtx, downloadID, true)
+}
+
 func (h *DownloaderHandlers) watchTracking(
 	ctx *fasthttp.RequestCtx,
 	authCtx dauth.AuthContext,

@@ -1,33 +1,41 @@
 package downloader
 
 import (
-	apierrors "github.com/neosy/elengrab/internal/api/errors"
+	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/policy"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/dto"
-	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/helper"
-	qkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/query_keys"
 	ucdto "github.com/neosy/elengrab/internal/app/usecases/dto"
+	ierrors "github.com/neosy/elengrab/internal/errors"
+	"github.com/neosy/elengrab/internal/pkg/fasthttpx"
 	nfasthttp "github.com/neosy/elengrab/internal/pkg/fasthttpx"
 	"github.com/neosy/elengrab/internal/pkg/idcodec"
 	"github.com/valyala/fasthttp"
 )
 
 func (h *DownloaderHandlers) DeleteShareLinkHandler(ctx *fasthttp.RequestCtx) {
-	downloadIDStr, ok := ctx.UserValue(qkeys.DownloadIDKey.String()).(string)
-	if !ok || downloadIDStr == "" {
-		nfasthttp.WriteErrorx(ctx, apierrors.ErrDownloadIDIsRequired)
-		return
-	}
-
-	downloadID, err := idcodec.DecodeUUIDBase64URL(downloadIDStr)
+	authCtx, err := policy.ResolveUserOrFallback(ctx, h.appMode)
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, apierrors.ErrDownloadIDIsIncorrect.Wrap(err))
+		nfasthttp.WriteErrorx(ctx, err)
 		return
 	}
 
-	err = h.linkWeb.DeleteShortLink(
-		ctx,
-		helper.BuildMediaWatchURL(ctx, downloadID),
-	)
+	if !h.downloader.HasWriteAccess(authCtx) {
+		fasthttpx.WriteErrorx(ctx, ierrors.ErrAccessDenied)
+		return
+	}
+
+	shareLink, downloadID, err := h.resolveShareLinkToDownloadID(ctx, false)
+	if err != nil {
+		fasthttpx.WriteErrorx(ctx, err)
+		return
+	}
+
+	err = h.downloader.ValidateDownloadEditAccess(ctx, authCtx, downloadID)
+	if err != nil {
+		fasthttpx.WriteErrorx(ctx, err)
+		return
+	}
+
+	err = h.linkWeb.DeleteByCode(ctx, shareLink.code)
 	if err != nil {
 		nfasthttp.WriteErrorx(ctx, err)
 		return

@@ -25,6 +25,8 @@ var (
 	ErrDownloadIDIsRequired  = errorx.NewMessage("downloadId is required", exceptions.INVALID_REQUEST)
 	ErrDownloadIDIsIncorrect = errorx.NewMessage("downloadId is incorrect", exceptions.INVALID_REQUEST)
 
+	ErrShareCodeIsRequired = errorx.NewMessage("shareCode is required", exceptions.INVALID_REQUEST)
+
 	ErrFileIDIsRequired  = errorx.NewMessage("fileId is required", exceptions.INVALID_REQUEST)
 	ErrFileIDIsIncorrect = errorx.NewMessage("fileId is incorrect", exceptions.INVALID_REQUEST)
 

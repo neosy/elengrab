@@ -17,6 +17,8 @@ type LinkRepository interface {
 	Update(ctx context.Context, link *dlink.Link) error
 	// Delete soft deleting a record
 	SoftDelete(ctx context.Context, linkId uuid.UUID) error
+	// Delete soft deleting a records
+	SoftDeleteByCode(ctx context.Context, code string) error
 	// Delete hard deleting a record
 	HardDelete(ctx context.Context, linkId uuid.UUID) error
 
@@ -28,6 +30,8 @@ type LinkRepository interface {
 	FindLastByShortCode(ctx context.Context, shortCode string) (*dlink.Link, error)
 	// ExistsActiveShortCode exists link by active shortCode
 	ExistsActiveShortCode(ctx context.Context, shortCode string) (bool, error)
+	// CountByOriginalURL
+	CountByOriginalURL(ctx context.Context, url string) (int, error)
 
-	WithoutDeleted() LinkRepository
+	WithDeleted() LinkRepository
 }

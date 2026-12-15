@@ -62,8 +62,9 @@ var (
 
 	DownloaderRowMenuPlayIcon            = newIcon("DownloaderRowMenuPlayIconName", "menu-play-icon.svg")
 	DownloaderRowMenuExternalLinkIcon    = newIcon("DownloaderRowMenuExternalLinkIconName", "menu-external-link-icon.svg")
-	DownloaderRowMenuShareLinkIcon       = newIcon("DownloaderRowMenuShareLinkIconName", "menu-share-link-icon.svg")
-	DownloaderRowMenuCopyLinkIcon        = newIcon("DownloaderRowMenuCopyLinkIconName", "menu-copy-link-icon.svg")
+	DownloaderRowMenuShareIcon           = newIcon("DownloaderRowMenuShareIconName", "share-2-icon.svg")
+	DownloaderRowMenuCopyLinkIcon        = newIcon("DownloaderRowMenuCopyLinkIconName", "copy-link-icon.svg")
+	DownloaderRowMenuShareViaIcon        = newIcon("DownloaderRowMenuShareViaIconName", "share-icon.svg")
 	DownloaderRowMenuDeleteLinkIcon      = newIcon("DownloaderRowMenuDeleteLinkIconName", "remove-link-icon.svg")
 	DownloaderRowMenuDeleteIcon          = newIcon("DownloaderRowMenuDeleteIconName", "download-delete-icon.svg")
 	DownloaderRowMenuEditIcon            = newIcon("DownloaderRowMenuEditIconName", "edit-icon.svg")
@@ -80,8 +81,9 @@ var (
 	VideoPreviewPlayIcon     = newIcon("VideoPreviewPlayIconName", "play-3-icon.svg")
 	VideoPreviewPauseIcon    = newIcon("VideoPreviewPauseIconName", "pause-icon.svg")
 
-	DialogDownloadListIcon    = newIcon("DialogDownloadListIconName", "download-list-icon.svg")
-	DialogDownloadListGetIcon = newIcon("DialogDownloadListGetIconName", "download-cloud-icon.svg")
+	DownloadListDialogIcon    = newIcon("DownloadListDialogIconName", "download-list-icon.svg")
+	DownloadListGetDialogIcon = newIcon("DownloadListGetDialogIconName", "download-cloud-icon.svg")
+	ShareLinkDialogIcon       = newIcon("DownloadListGetDialogIconName", "link-2-icon.svg")
 
 	DialogUploadFileIcon = newIcon("DialogUploadFileIconName", "upload-file-icon.svg")
 )

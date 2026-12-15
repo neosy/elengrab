@@ -65,6 +65,7 @@ func (h *DownloaderHandlers) renderIndexPage(
 			query.ContentType,
 		),
 		h.downloader,
+		h.mappers,
 	)
 	pagesListValues.ResultNoRows = rowsBuf.Len() == 0
 	pagesListValues.ResultRowsHTML = template.HTML(rowsBuf.String())
@@ -76,8 +77,6 @@ func (h *DownloaderHandlers) renderIndexPage(
 	pagesListValues.PauseIcon = icons.MediaAudioPauseIcon.FileRaw()
 
 	pagesListValues.AboutDialog = h.mappers.MapAboutDialogValues(systemInfo)
-	pagesListValues.UploadFileDialog = h.mappers.MapUploadFileDialogValues()
-	pagesListValues.DownloadListDialog = h.mappers.MapDownloadListDialogValues()
 
 	uploadMenu, err := h.renderUploadMenu(authCtx.Login, pagesListValues.HasCreateAccess)
 	if err != nil {

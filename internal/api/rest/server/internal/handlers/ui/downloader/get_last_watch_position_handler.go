@@ -1,10 +1,9 @@
 package downloader
 
 import (
-	apierrors "github.com/neosy/elengrab/internal/api/errors"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/policy"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/dto"
-	qkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/query_keys"
+	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/helper"
 	"github.com/neosy/elengrab/internal/pkg/fasthttpx"
 	"github.com/neosy/elengrab/internal/pkg/idcodec"
 	"github.com/valyala/fasthttp"
@@ -13,15 +12,9 @@ import (
 func (h *DownloaderHandlers) GetLastWatchPositionHandler(ctx *fasthttp.RequestCtx) {
 	authCtx := policy.ResolveUserOrAnonym(ctx)
 
-	downloadIDStr, ok := ctx.UserValue(qkeys.DownloadIDKey.String()).(string)
-	if !ok || downloadIDStr == "" {
-		fasthttpx.WriteErrorx(ctx, apierrors.ErrDownloadIDIsRequired)
-		return
-	}
-
-	downloadID, err := idcodec.DecodeUUIDBase64URL(downloadIDStr)
+	downloadID, err := helper.ExtractDownloadID(ctx)
 	if err != nil {
-		fasthttpx.WriteErrorx(ctx, apierrors.ErrDownloadIDIsIncorrect.Wrap(err))
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 

@@ -7,7 +7,7 @@ import (
 )
 
 // registerUIDownloader register UI douwnloader routes.
-func (r *routes) registerUIDownloader(handlers *downloader.DownloaderHandlers, shortLinkPrefix string) {
+func (r *routes) registerUIDownloader(handlers *downloader.DownloaderHandlers) {
 	// middlewareError renders an HTML error page only for failed GET requests
 	// (other methods, including HEAD, keep the JSON error as is).
 	middlewareError := r.middlewares.Error.WrapErrorHandler
@@ -50,9 +50,11 @@ func (r *routes) registerUIDownloader(handlers *downloader.DownloaderHandlers, s
 			g.HEAD(httppaths.DownloadFilePath, handlers.DownloadFileHandler)
 			g.GET(httppaths.DownloadFilePath, handlers.DownloadFileHandler)
 
-			g.HEAD(httppaths.MediaItemShortLinkPath, handlers.GetShareLinkHandler)
-			g.GET(httppaths.MediaItemShortLinkPath, handlers.GetShareLinkHandler)
-			g.POST(httppaths.MediaItemShortLinkPath, handlers.CreateShareLinkHandler)
+			g.POST(httppaths.MediaItemShareLinkPath, handlers.CreateShareLinkHandler)
+
+			g.HEAD(httppaths.MediaItemShortLinkPath, handlers.GetMediaDownloadShortLinkHandler)
+			g.GET(httppaths.MediaItemShortLinkPath, handlers.GetMediaDownloadShortLinkHandler)
+			g.POST(httppaths.MediaItemShortLinkPath, handlers.CreateShortLinkHandler)
 
 			g.HEAD(httppaths.MediaItemWatchPositionPath, handlers.GetLastWatchPositionHandler)
 			g.GET(httppaths.MediaItemWatchPositionPath, handlers.GetLastWatchPositionHandler)
@@ -89,15 +91,6 @@ func (r *routes) registerUIDownloader(handlers *downloader.DownloaderHandlers, s
 
 			g.POST(httppaths.ClearQueuePath, handlers.ClearQueueHandler)
 			g.POST(httppaths.ClearIncompletePath, handlers.ClearIncompleteHandler)
-		}
-
-		// With middleware (error, require auth mode)
-		// The error middleware renders an HTML error page only for failed GET requests;
-		// errors of other methods (POST, PATCH, DELETE, HEAD) stay JSON.
-		g = fasthttpx.NewRouterGroup(httppaths.DownloaderGroup, r.router)
-		g.Use(middlewareError, r.middlewares.Auth.RequireAuthMode)
-		{
-			g.DELETE(httppaths.MediaItemShortLinkPath, handlers.DeleteShareLinkHandler)
 		}
 
 		// With middleware (auth or anonym)
@@ -143,29 +136,16 @@ func (r *routes) registerUIDownloader(handlers *downloader.DownloaderHandlers, s
 		}
 	}
 
-	// Short link
+	// Share link
 	{
-		// With middleware (auth or anonym)
-		g := fasthttpx.NewRouterGroup(shortLinkPrefix, r.router)
-		g.Use(r.middlewares.Auth.AuthOrAnonym)
-		{
-			g.HEAD(httppaths.ShortLinkStreamPath, handlers.ShortLinkStreamHandler)
-			g.GET(httppaths.ShortLinkStreamPath, handlers.ShortLinkStreamHandler)
-
-			g.POST(httppaths.ShortLinkWatchTrackingPath, handlers.ShortLinkWatchTrackingHandler)
-		}
-
-		// With middleware (error, auth or anonym)
+		// With middleware (error, require auth mode)
 		// The error middleware renders an HTML error page only for failed GET requests;
 		// errors of other methods (POST, PATCH, DELETE, HEAD) stay JSON.
-		g = fasthttpx.NewRouterGroup(shortLinkPrefix, r.router)
-		g.Use(middlewareError, r.middlewares.Auth.AuthOrAnonym)
+		g := fasthttpx.NewRouterGroup(httppaths.DownloaderGroup, r.router)
+		g.Use(middlewareError, r.middlewares.Auth.RequireAuthMode)
 		{
-			g.HEAD(httppaths.ShortLinkPath, handlers.ResolveShortLinkHandler)
-			g.GET(httppaths.ShortLinkPath, handlers.ResolveShortLinkHandler)
-
-			g.HEAD(httppaths.ShortLinkImagePath, handlers.ShortLinkImageHandler)
-			g.GET(httppaths.ShortLinkImagePath, handlers.ShortLinkImageHandler)
+			g.DELETE(httppaths.MediaItemShareLinkPath, handlers.DeleteShareLinkHandler)
+			g.DELETE(httppaths.MediaItemShortLinkPath, handlers.DeleteShortLinkHandler)
 		}
 	}
 }

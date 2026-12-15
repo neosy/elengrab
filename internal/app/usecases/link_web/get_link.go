@@ -7,18 +7,18 @@ import (
 	"github.com/neosy/elengrab/internal/pkg/errorx"
 )
 
-func (u *linkWeb) FindLastByShortCode(ctx context.Context, shortCode string) (*dlink.Link, error) {
-	return u.link.FindLastByShortCode(ctx, shortCode)
+func (u *linkWeb) FindLastByCode(ctx context.Context, code string) (*dlink.Link, error) {
+	return u.link.FindLastByCode(ctx, code)
 }
 
-func (u *linkWeb) GetLastByShortCode(ctx context.Context, shortCode string) (*dlink.Link, error) {
-	return u.link.GetLastByShortCode(ctx, shortCode)
+func (u *linkWeb) GetLastByCode(ctx context.Context, code string) (*dlink.Link, error) {
+	return u.link.GetLastByCode(ctx, code)
 }
 
 func (u *linkWeb) FindLastShortURL(ctx context.Context, url string) (string, error) {
-	shortCode := u.link.GenerateShortCode(url, u.options.ShortCodeLength, true)
+	shortCode := u.generateShortCode(url)
 
-	link, err := u.link.FindLastByShortCode(ctx, shortCode)
+	link, err := u.link.FindLastByCode(ctx, shortCode)
 	if err != nil {
 		return "", errorx.Errorf(
 			"failed to get short link: %w", err,
@@ -34,9 +34,9 @@ func (u *linkWeb) FindLastShortURL(ctx context.Context, url string) (string, err
 }
 
 func (u *linkWeb) GetLastShortURL(ctx context.Context, url string) (string, error) {
-	shortCode := u.link.GenerateShortCode(url, u.options.ShortCodeLength, true)
+	shortCode := u.generateShortCode(url)
 
-	link, err := u.link.GetLastByShortCode(ctx, shortCode)
+	link, err := u.link.GetLastByCode(ctx, shortCode)
 	if err != nil {
 		return "", errorx.Errorf(
 			"failed to get short link: %w", err,
@@ -45,4 +45,8 @@ func (u *linkWeb) GetLastShortURL(ctx context.Context, url string) (string, erro
 	}
 
 	return u.shortURL(link.ShortCode), nil
+}
+
+func (u *linkWeb) CountByOriginalURL(ctx context.Context, url string) (int, error) {
+	return u.link.CountByOriginalURL(ctx, url)
 }

@@ -159,8 +159,8 @@ func (h *SSEHandler) handleDownloadPatch(
 		downloadChanged,
 		helper.BuildVisibilityResponse,
 		func(downloadID uuid.UUID) bool {
-			link, _ := h.linkWeb.ResolveURL(ctx, helper.BuildMediaWatchURL(ctx, downloadID))
-			return link != nil
+			count, _ := h.linkWeb.CountByOriginalURL(ctx, helper.BuildMediaDownloadItemURL(ctx, downloadID))
+			return count > 0
 		},
 	)
 

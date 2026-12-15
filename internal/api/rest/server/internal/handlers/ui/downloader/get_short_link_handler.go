@@ -1,31 +1,23 @@
 package downloader
 
 import (
-	apierrors "github.com/neosy/elengrab/internal/api/errors"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/dto"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/helper"
-	qkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/query_keys"
 	"github.com/neosy/elengrab/internal/pkg/fasthttpx"
 	"github.com/neosy/elengrab/internal/pkg/idcodec"
 	"github.com/valyala/fasthttp"
 )
 
-func (h *DownloaderHandlers) GetShareLinkHandler(ctx *fasthttp.RequestCtx) {
-	downloadIDStr, ok := ctx.UserValue(qkeys.DownloadIDKey.String()).(string)
-	if !ok || downloadIDStr == "" {
-		fasthttpx.WriteErrorx(ctx, apierrors.ErrDownloadIDIsRequired)
-		return
-	}
-
-	downloadID, err := idcodec.DecodeUUIDBase64URL(downloadIDStr)
+func (h *DownloaderHandlers) GetMediaDownloadShortLinkHandler(ctx *fasthttp.RequestCtx) {
+	downloadID, err := helper.ExtractDownloadID(ctx)
 	if err != nil {
-		fasthttpx.WriteErrorx(ctx, apierrors.ErrDownloadIDIsIncorrect.Wrap(err))
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 
 	url, err := h.linkWeb.GetLastShortURL(
 		ctx,
-		helper.BuildMediaWatchURL(ctx, downloadID),
+		helper.BuildMediaDownloadItemURL(ctx, downloadID),
 	)
 	if err != nil {
 		fasthttpx.WriteErrorx(ctx, err)
@@ -45,7 +37,7 @@ func (h *DownloaderHandlers) GetShareLinkHandler(ctx *fasthttp.RequestCtx) {
 
 	h.downloader.NotifyDownloadUpdated(ctx, downloadID)
 
-	resp := dto.GetShareLinkResponse{
+	resp := dto.ShareLinkResponse{
 		DownloadID: idcodec.EncodeUUIDBase64URL(downloadID),
 		URL:        url,
 	}

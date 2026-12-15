@@ -18,6 +18,7 @@ import (
 	ytdlpsrv "github.com/neosy/elengrab/internal/app/services/ytdlp"
 	"github.com/neosy/elengrab/internal/app/usecases"
 	appworkers "github.com/neosy/elengrab/internal/app/workers"
+	dconsts "github.com/neosy/elengrab/internal/domain/consts"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
 	nfile "github.com/neosy/elengrab/internal/pkg/filex"
 	"github.com/neosy/elengrab/internal/pkg/workerpool"
@@ -259,9 +260,11 @@ func (a *Application) initialize() error {
 
 		BaseURL: a.cfg.Elengrab.BaseURL,
 
-		BaseShortURL:    strings.TrimSuffix(a.cfg.Elengrab.BaseURL, "/") + a.cfg.Elengrab.ShortLinkPrefix,
-		ShortCodeLength: a.cfg.Elengrab.ShortLinkLength,
-		ShortLinkTTL:    time.Duration(a.cfg.Elengrab.ShortLinkTTLDays) * 24 * time.Hour,
+		BaseShareURL: strings.TrimSuffix(a.cfg.Elengrab.BaseURL, "/") + dconsts.SharePath,
+
+		BaseShortURL:    strings.TrimSuffix(a.cfg.Elengrab.BaseURL, "/") + a.cfg.Elengrab.ShortLink.Prefix,
+		ShortCodeLength: a.cfg.Elengrab.ShortLink.Length,
+		ShortLinkTTL:    time.Duration(a.cfg.Elengrab.ShortLink.TTLDays) * 24 * time.Hour,
 
 		DatabaseBackupsDir:  absPath(a.cfg.Elengrab.RootDir, a.cfg.SQLite.BackupsDir),
 		DatabaseBackupsKeep: a.cfg.Elengrab.Maintenance.DatabaseBackupsKeep,

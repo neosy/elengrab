@@ -33,7 +33,7 @@ func StartHTTPServer(logger *slog.Logger, cfg *iconfig.Config, app *app.Applicat
 		AppMode:         dtypes.MustParseAppMode(cfg.Elengrab.Mode),
 		ReverseProxy:    cfg.HTTPServer.ReverseProxy,
 		BaseURL:         cfg.Elengrab.BaseURL,
-		ShortLinkPrefix: cfg.Elengrab.ShortLinkPrefix,
+		ShortLinkPrefix: cfg.Elengrab.ShortLink.Prefix,
 		AssetsDir:       upaths.AbsPath(cfg.Elengrab.RootDir, cfg.Elengrab.AssetsDir),
 		MetricsEnabled:  cfg.AdminServer.Enable && cfg.AdminServer.DebugConfig.EnableMetrics,
 		MaxUploadSize:   cfg.Elengrab.Upload.MaxFileSize(),

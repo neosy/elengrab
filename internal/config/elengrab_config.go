@@ -19,12 +19,8 @@ type ElengrabConfig struct {
 	// Base URL used to build absolute application links.
 	BaseURL string `env:"BASE_URL" envDefault:""`
 
-	// Prefix used for generated short links.
-	ShortLinkPrefix string `env:"SHORT_LINK_PREFIX" envDefault:"/s"`
-	// Length of generated short link identifiers.
-	ShortLinkLength uint8 `env:"SHORT_LINK_LENGTH" envDefault:"6"`
-	// Lifetime of generated short links in days.
-	ShortLinkTTLDays uint16 `env:"SHORT_LINK_TTL_DAYS" envDefault:"180"`
+	// Short link configuration.
+	ShortLink ElengrabShortLink `envPrefix:"SHORT_LINK_"`
 
 	// AdminLogin is used to create the default administrator at first startup
 	AdminLogin string `env:"ADMIN_LOGIN" envDefault:""`
@@ -84,6 +80,18 @@ type ElengrabAboutDeveloper struct {
 
 	// ShowDonationLink controls whether the donation link is displayed.
 	ShowDonationLink bool `env:"SHOW_DONATION_LINK" envDefault:"false"`
+}
+
+// ElengrabShortLink contains the short link configuration.
+type ElengrabShortLink struct {
+	// Prefix used for generated short links.
+	Prefix string `env:"PREFIX" envDefault:"/s"`
+
+	// Length of generated short link identifiers.
+	Length uint8 `env:"LENGTH" envDefault:"6"`
+
+	// Lifetime of generated short links in days.
+	TTLDays uint16 `env:"TTL_DAYS" envDefault:"180"`
 }
 
 // ElengrabUploadConfig holds the settings for uploading media files from the user's device.

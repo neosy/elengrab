@@ -10,14 +10,16 @@ import (
 )
 
 type Link interface {
-	Create(ctx context.Context, req *dto.ShortLinkCreateRequest) (*dlink.Link, error)
+	Create(ctx context.Context, req *dto.LinkCreateRequest) (*dlink.Link, error)
 	SoftDelete(ctx context.Context, linkID uuid.UUID) error
+	SoftDeleteByCode(ctx context.Context, code string) error
 
-	FindLastByShortCode(ctx context.Context, shortCode string) (*dlink.Link, error)
-	GetLastByShortCode(ctx context.Context, shortCode string) (*dlink.Link, error)
+	FindLastByCode(ctx context.Context, code string) (*dlink.Link, error)
+	GetLastByCode(ctx context.Context, code string) (*dlink.Link, error)
+	CountByOriginalURL(ctx context.Context, url string) (int, error)
 
-	Click(ctx context.Context, req *dto.ShortLinkClickRequest) (*dlink.Link, error)
+	Click(ctx context.Context, req *dto.LinkClickRequest, opts ...LinkOption) (*dlink.Link, error)
 
-	GenerateShortCode(url string, length uint8, deterministic bool) string
-	ResolveShortCode(ctx context.Context, shortCode string) (*dlink.Link, error)
+	GenerateLinkCode(url string, uniquePrefix string, length uint8, deterministic bool) string
+	ResolveLinkCode(ctx context.Context, code string) (*dlink.Link, error)
 }

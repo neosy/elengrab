@@ -19,11 +19,17 @@ import (
 	"github.com/neosy/elengrab/internal/repository/sqlite/types"
 )
 
+type linkQueryOptions struct {
+	types.QueryOptions
+
+	includeDeleted bool
+}
+
 type LinkRepository struct {
 	mappers *mappers.Mappers
 	dbEntry persistence.DBEntry
 
-	queryOptions types.QueryOptions
+	queryOptions linkQueryOptions
 
 	// options
 	retryOptions dbexec.RetryOptions
@@ -36,7 +42,9 @@ func NewLinkRepository(dbEntry persistence.DBEntry) persistence.LinkRepositoryFa
 			mappers: mappers.NewMappers(),
 			dbEntry: dbEntry,
 
-			queryOptions: types.NewQueryOptions(),
+			queryOptions: linkQueryOptions{
+				QueryOptions: types.NewQueryOptions(),
+			},
 
 			// options
 			retryOptions: dbexec.RetryOptions{
@@ -120,6 +128,39 @@ func (r *LinkRepository) SoftDelete(ctx context.Context, linkID uuid.UUID) error
 	return nil
 }
 
+func (r *LinkRepository) SoftDeleteByCode(ctx context.Context, code string) error {
+	var eLink elink.Link
+
+	fieldsToUpdate := map[string]any{
+		eLink.FieldName(&eLink.DeletedAt): squirrel.Expr("CURRENT_TIMESTAMP"),
+	}
+
+	sqlWhere := squirrel.And{
+		squirrel.Eq{eLink.FieldName(&eLink.ShortCode): code},
+	}
+	sqlWhere = append(sqlWhere, squirrel.Eq{eLink.FieldName(&eLink.DeletedAt): nil})
+
+	// Generate SQL query with upsert logic
+	sqlQuery, args, err := squirrel.
+		Update(eLink.TableName()).
+		SetMap(fieldsToUpdate).
+		Where(sqlWhere).
+		PlaceholderFormat(squirrel.Dollar).
+		ToSql()
+	// If SQL generation failed — return an error
+	if err != nil {
+		return fmt.Errorf("failed to build SQL: %w", err)
+	}
+
+	// Execute the query
+	err = dbexec.ExecContext(ctx, r.dbEntry, sqlQuery, args, r.retryOptions)
+	if err != nil {
+		return fmt.Errorf("failed to save file: %v", err)
+	}
+
+	return nil
+}
+
 func (r *LinkRepository) HardDelete(ctx context.Context, linkID uuid.UUID) error {
 	var eLink elink.Link
 
@@ -148,6 +189,7 @@ func (r *LinkRepository) Find(ctx context.Context, linkID uuid.UUID) (*dlink.Lin
 
 	sqlWhere := squirrel.And{}
 	sqlWhere = append(sqlWhere, squirrel.Eq{eLink.FieldName(&eLink.LinkID): linkID.String()})
+	sqlWhere = r.applyDeletedFilter(sqlWhere)
 
 	for name, filter := range r.queryOptions.Filters {
 		if name != "" {
@@ -201,6 +243,7 @@ func (r *LinkRepository) Exists(ctx context.Context, linkID uuid.UUID) (bool, er
 
 	sqlWhere := squirrel.And{}
 	sqlWhere = append(sqlWhere, squirrel.Eq{eLink.FieldName(&eLink.LinkID): linkID.String()})
+	sqlWhere = r.applyDeletedFilter(sqlWhere)
 
 	for name, filter := range r.queryOptions.Filters {
 		if name != "" {
@@ -241,6 +284,7 @@ func (r *LinkRepository) FindLastByShortCode(ctx context.Context, shortCode stri
 
 	sqlWhere := squirrel.And{}
 	sqlWhere = append(sqlWhere, squirrel.Eq{eLink.FieldName(&eLink.ShortCode): shortCode})
+	sqlWhere = r.applyDeletedFilter(sqlWhere)
 
 	for name, filter := range r.queryOptions.Filters {
 		if name != "" {
@@ -297,12 +341,12 @@ func (r *LinkRepository) ExistsActiveShortCode(ctx context.Context, shortCode st
 
 	sqlWhere := squirrel.And{
 		squirrel.Eq{eLink.FieldName(&eLink.ShortCode): shortCode},
-		squirrel.Eq{eLink.FieldName(&eLink.DeletedAt): nil},
 		squirrel.Or{
 			squirrel.Eq{eLink.FieldName(&eLink.ExpiresAt): nil},
 			squirrel.Gt{eLink.FieldName(&eLink.ExpiresAt): time.Now().UTC()},
 		},
 	}
+	sqlWhere = r.applyDeletedFilter(sqlWhere)
 
 	for name, filter := range r.queryOptions.Filters {
 		if name != "" {
@@ -337,12 +381,54 @@ func (r *LinkRepository) ExistsActiveShortCode(ctx context.Context, shortCode st
 	return true, nil
 }
 
-func (r *LinkRepository) WithoutDeleted() persistence.LinkRepository {
+func (r *LinkRepository) CountByOriginalURL(ctx context.Context, url string) (int, error) {
 	var eLink elink.Link
 
-	r.queryOptions.Filters.Add(eLink.FieldName(&eLink.DeletedAt), nil)
+	sqlWhere := squirrel.And{}
 
+	sqlWhere = append(sqlWhere, squirrel.Eq{eLink.FieldName(&eLink.OriginalURL): url})
+	sqlWhere = r.applyDeletedFilter(sqlWhere)
+
+	sqlQuery, args, err := squirrel.Select("COUNT(*)").
+		From(eLink.TableName()).
+		Where(sqlWhere).
+		PlaceholderFormat(squirrel.Dollar).
+		ToSql()
+
+	if err != nil {
+		return 0, fmt.Errorf("error generating SQL: %v", err)
+	}
+
+	// Execute the query
+	var count int
+	db := dbexec.Resolve(ctx, r.dbEntry)
+	execQuery := func() error {
+		err := db.QueryRowContext(ctx, sqlQuery, args...).Scan(&count)
+		if err == sql.ErrNoRows {
+			return nil
+		}
+		return err
+	}
+	err = dbexec.ExecRetry(ctx, r.retryOptions, execQuery)
+	if err != nil {
+		return 0, err
+	}
+
+	return count, nil
+}
+
+func (r *LinkRepository) WithDeleted() persistence.LinkRepository {
+	r.queryOptions.includeDeleted = true
 	return r
+}
+
+func (r *LinkRepository) applyDeletedFilter(conditions []squirrel.Sqlizer) []squirrel.Sqlizer {
+	if !r.queryOptions.includeDeleted {
+		var eLink elink.Link
+		conditions = append(conditions, squirrel.Eq{eLink.FieldName(&eLink.DeletedAt): nil})
+	}
+
+	return conditions
 }
 
 func (r *LinkRepository) Tx(ctx context.Context, fn func(ctx context.Context) error) error {

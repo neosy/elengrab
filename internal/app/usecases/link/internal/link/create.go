@@ -6,18 +6,19 @@ import (
 	"uuid"
 
 	linkerr "github.com/neosy/elengrab/internal/app/usecases/link/errors"
+	linkcode "github.com/neosy/elengrab/internal/app/usecases/link/internal/link_code"
 	dlink "github.com/neosy/elengrab/internal/domain/link"
 	"github.com/neosy/elengrab/internal/pkg/errorx"
 	"github.com/neosy/elengrab/internal/pkg/errorx/exceptionx"
 )
 
-// maxGenShortCodeAttempts defines the maximum number of attempts
-const maxGenShortCodeAttempts = 2
+// maxGenLinkCodeAttempts defines the maximum number of attempts
+const maxGenLinkCodeAttempts = 2
 
 func (u *Link) Create(
 	ctx context.Context,
 	link *dlink.Link,
-	shortCodeLength uint8,
+	linkCodeLength uint8,
 	deterministic bool,
 ) (*dlink.Link, error) {
 	if link == nil {
@@ -30,32 +31,32 @@ func (u *Link) Create(
 		link.LinkID = uuid.New()
 	}
 
-	var existsShortCode bool
+	var existsLinkCode bool
 
 	if !deterministic {
-		// Attempt to generate a unique short code (shortCode)
-		// No more than maxGenShortCodeAttempts times
-		for range maxGenShortCodeAttempts {
-			// Generate the short code based on link ID and original URL
-			link.ShortCode = dlink.GenerateShortCode(link.LinkID, link.OriginalURL, shortCodeLength, deterministic)
+		// Attempt to generate a unique link code (linkCode)
+		// No more than maxGenLinkCodeAttempts times
+		for range maxGenLinkCodeAttempts {
+			// Generate the link code based on link ID and original URL
+			link.ShortCode = linkcode.GenerateLinkCode(link.LinkID.String(), link.OriginalURL, linkCodeLength, deterministic)
 
-			// Check if this short code already exists
-			existsShortCode, _ = u.linkRepo().ExistsActiveShortCode(ctx, link.ShortCode)
-			if !existsShortCode {
+			// Check if this link code already exists
+			existsLinkCode, _ = u.linkRepo().ExistsActiveShortCode(ctx, link.ShortCode)
+			if !existsLinkCode {
 				break
 			}
 		}
 
-		// If a unique shortCode could not be generated after all attempts
-		if existsShortCode {
+		// If a unique linkCode could not be generated after all attempts
+		if existsLinkCode {
 			u.logger.Warn(
-				"Failed to generate a unique shortCode",
+				"Failed to generate a unique linkCode",
 				"originalURL", link.OriginalURL,
-				"attempts", maxGenShortCodeAttempts,
+				"attempts", maxGenLinkCodeAttempts,
 			)
 		}
 	} else {
-		link.ShortCode = dlink.GenerateShortCode(link.LinkID, link.OriginalURL, shortCodeLength, deterministic)
+		link.ShortCode = linkcode.GenerateLinkCode("", link.OriginalURL, linkCodeLength, deterministic)
 	}
 
 	// Insert the link into the repository

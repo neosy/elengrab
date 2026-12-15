@@ -232,7 +232,7 @@ func EnsureAbsoluteURL(ctx *fasthttp.RequestCtx, rawURL string) (string, error) 
 	return strings.TrimSuffix(baseURL, "/") + "/" + strings.TrimPrefix(rawURL, "/"), nil
 }
 
-func BuildMediaWatchURL(ctx *fasthttp.RequestCtx, downloadID uuid.UUID) string {
+func BuildMediaDownloadItemURL(ctx *fasthttp.RequestCtx, downloadID uuid.UUID) string {
 	return strings.TrimSuffix(GetBaseURL(ctx), "/") +
 		httppaths.BuildMediaItemPath(downloadID)
 }
@@ -313,6 +313,29 @@ func ExtractDownloadID(ctx *fasthttp.RequestCtx) (uuid.UUID, error) {
 	}
 
 	return downloadID, nil
+}
+
+func ExtractDownloadIDFromQuery(ctx *fasthttp.RequestCtx) (uuid.UUID, error) {
+	encodedDownloadID := string(ctx.QueryArgs().Peek(qkeys.DownloadIDKey.String()))
+	if encodedDownloadID == "" {
+		return uuid.Nil(), apierrors.ErrDownloadIDIsRequired
+	}
+
+	downloadID, err := idcodec.DecodeUUIDBase64URL(encodedDownloadID)
+	if err != nil {
+		return uuid.Nil(), apierrors.ErrDownloadIDIsIncorrect.Wrap(err)
+	}
+
+	return downloadID, nil
+}
+
+func ExtractShareCode(ctx *fasthttp.RequestCtx) (string, error) {
+	shareCode, ok := ctx.UserValue(qkeys.ShareCodeKey.String()).(string)
+	if !ok || shareCode == "" {
+		return "", apierrors.ErrShareCodeIsRequired
+	}
+
+	return shareCode, nil
 }
 
 func ExtractFileID(ctx *fasthttp.RequestCtx) (uuid.UUID, error) {
