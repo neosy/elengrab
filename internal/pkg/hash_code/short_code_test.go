@@ -1,4 +1,4 @@
-package shcode
+package hashcode
 
 import (
 	"testing"
@@ -20,10 +20,10 @@ func TestGenerateShortCode(t *testing.T) {
 		{"test-id", 8, 8, false},
 
 		// Test 3: String with length 64 (check full base64 string length)
-		{"longer-test-id", 64, 40, false}, // base64 string will be length 40
+		{"longer-test-id", 64, maxShortCodeLength, false}, // base64 string will be length 40
 
 		// Test 4: Length greater than base64 length (ensure it is not truncated incorrectly)
-		{"another-id", 100, 40, false},
+		{"another-id", 100, maxShortCodeLength, false},
 
 		// Test 5: String with UUID, URL, and timestamp
 		{
@@ -53,7 +53,7 @@ func TestGenerateShortCode(t *testing.T) {
 		{
 			id:             "9c858901-8a57-4791-81fe-4c455b099bc9:https://example.org:1713222222222222222",
 			length:         0, // no limit
-			expectedLength: 8,
+			expectedLength: maxShortCodeLength,
 			expectedErr:    false,
 		},
 	}

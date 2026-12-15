@@ -5,12 +5,12 @@ import (
 	"strings"
 )
 
-func (u *linkWeb) isAbsBaseShortURL() bool {
-	if u.options.BaseShortURL == "" {
+func (u *linkWeb) isAbsURL(baseURL string) bool {
+	if baseURL == "" {
 		return false
 	}
 
-	parsedURL, err := url.Parse(u.options.BaseShortURL)
+	parsedURL, err := url.Parse(baseURL)
 	if err != nil {
 		return false
 	}
@@ -20,4 +20,8 @@ func (u *linkWeb) isAbsBaseShortURL() bool {
 
 func (u *linkWeb) shortURL(shortCode string) string {
 	return strings.TrimSuffix(u.options.BaseShortURL, "/") + "/" + shortCode
+}
+
+func (u *linkWeb) shareURL(shortCode string) string {
+	return strings.TrimSuffix(u.options.BaseShareURL, "/") + "/" + shortCode
 }

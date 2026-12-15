@@ -201,7 +201,7 @@ body:is(.has-user-downloads-in-progress) .menu-action--my-downloads .menu-action
 
 .menu-action--logout:hover,
 .menu-action--delete:hover,
-.menu-action--delete-link:hover {
+.menu-action--delete-short-link:hover {
     background: var(--menu-action-hover-bg-red);
 }
 
@@ -210,20 +210,21 @@ body:is(.has-user-downloads-in-progress) .menu-action--my-downloads .menu-action
     background: var(--menu-action-hover-bg-orange);
 }
 
-.menu-action--share-link .menu-action__content-icon {
-    color: var(--menu-action-icon-blue);
-}
-
-.menu-action--create-link .menu-action__content-icon {
+.menu-action--create-short-link .menu-action__content-icon {
     color: var(--menu-action-icon-violet);
 }
 
-.menu-action--copy-link .menu-action__content-icon {
+.menu-action--copy-short-link .menu-action__content-icon {
     color: var(--menu-action-icon-violet);
 }
 
-.menu-action--delete-link .menu-action__content-icon {
+.menu-action--delete-short-link .menu-action__content-icon {
     color: var(--menu-action-icon-red);
+}
+
+.menu-action--share .menu-action__content-icon,
+.menu-action--share-via .menu-action__content-icon {
+    color: var(--menu-action-icon-blue);
 }
 
 .menu-action--open-original .menu-action__content-icon {

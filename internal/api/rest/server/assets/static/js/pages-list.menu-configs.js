@@ -4,6 +4,10 @@ import { initMenu, positionFloatingMenu} from './menu.js';
 import * as notify from './notifications.js';
 import * as view from './pages-list.view.js';
 import { DOM_IDS as GRAB_FORM_DOM_IDS } from './pages-list.grab-form.js';
+import { DIALOG_RESULTS }from "./dialog.js";
+import { showLinkSharedDialog } from "./message-dialog.js"
+import { openShareLinkDialog } from "./share-link-dialog.js";
+
 
 const CLASS_NAMES = {
   ...CONSTS_CLASS_NAMES,
@@ -112,12 +116,123 @@ const rowMenuConfig = {
       }
     },
 
-    async shareLink(item) {
-      const result = await share.shareLink({
+    async createShortLink(item) {
+      const res = await fetch(item.dataset.url, { method: 'POST' });
+      if (!res.ok) {
+        const data = await res.json();
+        if (data && typeof data === "object" && "message" in data) {
+            notify.show(data.message, notify.notifyType.ERROR);
+        }
+        throw new Error('Request failed');
+      }
+
+      const data = await res.json();
+
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(data.url);
+        notify.show("Link copied.", notify.notifyType.SUCCESS);
+        console.log('Link copied:', data.url);
+      } else {
+        notify.show("Clipboard API not supported", notify.notifyType.ERROR);
+        notify.show('Copy this link: ' + data.url, notify.notifyType.INFO, 8000);
+        console.log('Link not copied (Clipboard API not supported):', data.url);
+        //alert('Clipboard API not supported');
+      }
+    },
+
+    async copyShortLink(item) {
+      const res = await fetch(item.dataset.url, { method: 'GET' });
+      if (!res.ok) {
+        const data = await res.json();
+        if (data && typeof data === "object" && "message" in data) {
+            notify.show(data.message, notify.notifyType.ERROR);
+        }
+        throw new Error('Request failed');
+      }
+
+      const data = await res.json();
+
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(data.url);
+        notify.show("Link copied.", notify.notifyType.SUCCESS);
+        console.log('Link copied:', data.url);
+      } else {
+        notify.show("Clipboard API not supported", notify.notifyType.ERROR);
+        notify.show('Copy this link: ' + data.url, notify.notifyType.INFO, 8000);
+        console.log('Link not copied (Clipboard API not supported):', data.url);
+      }
+    },
+
+    async deleteShortLink(item) {
+      const res = await fetch(item.dataset.url, { method: 'DELETE' });
+      if (!res.ok) {
+        const data = await res.json();
+        if (data && typeof data === "object" && "message" in data) {
+            notify.show(data.message, notify.notifyType.ERROR);
+        }
+        throw new Error('Request failed');
+      }
+
+      notify.show("Link deleted.", notify.notifyType.SUCCESS);
+    },
+
+    async share(item) {
+      const dialogResult = await openShareLinkDialog({
+          title: "Create share link",
+          name: "Allow everyone who has the link to view",
+          submitText: "Create link",
+      });
+
+      if (dialogResult.result !== DIALOG_RESULTS.ok) {
+          return;
+      }
+
+      const { expiresAt, ttlDays } = dialogResult;
+
+      const result = await share.share({
+        endpoint: item.dataset.url,
+        method: 'POST',
+        fetchOptions: {
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              ttlDays: ttlDays,
+              nonDeterministic: true,
+            })
+        }
+      });      
+
+      switch (result.status) {
+        case 'shared':
+          notify.show("Link shared", notify.notifyType.SUCCESS);
+          console.log('Shared:', result.url);
+          await showLinkSharedDialog(result.url);
+          break;
+
+        case 'error':
+          if (result.error !== "") {
+            notify.show(result.error.message, notify.notifyType.ERROR);  
+          } else {
+            notify.show("Failed to share link", notify.notifyType.ERROR);  
+          }
+          console.error('Share error:', result.error);
+          break;
+      }
+    },
+
+    async shareVia(item) {
+      const result = await share.shareVia({
         endpoint: item.dataset.url,
         method: 'POST',
         title: "Elengrab",
-        text: ''
+        text: '',
+        fetchOptions: {
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({})
+        }
       });      
 
       switch (result.status) {
@@ -145,66 +260,6 @@ const rowMenuConfig = {
           console.error('Share error:', result.error);
           break;
       }
-    },
-
-    async createLink(item) {
-      const res = await fetch(item.dataset.url, { method: 'POST' });
-      if (!res.ok) {
-        const data = await res.json();
-        if (data && typeof data === "object" && "message" in data) {
-            notify.show(data.message, notify.notifyType.ERROR);
-        }
-        throw new Error('Request failed');
-      }
-
-      const data = await res.json();
-
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(data.url);
-        notify.show("Link copied.", notify.notifyType.SUCCESS);
-        console.log('Link copied:', data.url);
-      } else {
-        notify.show("Clipboard API not supported", notify.notifyType.ERROR);
-        notify.show('Copy this link: ' + data.url, notify.notifyType.INFO, 8000);
-        console.log('Link not copied (Clipboard API not supported):', data.url);
-        //alert('Clipboard API not supported');
-      }
-    },
-
-    async copyLink(item) {
-      const res = await fetch(item.dataset.url, { method: 'GET' });
-      if (!res.ok) {
-        const data = await res.json();
-        if (data && typeof data === "object" && "message" in data) {
-            notify.show(data.message, notify.notifyType.ERROR);
-        }
-        throw new Error('Request failed');
-      }
-
-      const data = await res.json();
-
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(data.url);
-        notify.show("Link copied.", notify.notifyType.SUCCESS);
-        console.log('Link copied:', data.url);
-      } else {
-        notify.show("Clipboard API not supported", notify.notifyType.ERROR);
-        notify.show('Copy this link: ' + data.url, notify.notifyType.INFO, 8000);
-        console.log('Link not copied (Clipboard API not supported):', data.url);
-      }
-    },
-
-    async deleteLink(item) {
-      const res = await fetch(item.dataset.url, { method: 'DELETE' });
-      if (!res.ok) {
-        const data = await res.json();
-        if (data && typeof data === "object" && "message" in data) {
-            notify.show(data.message, notify.notifyType.ERROR);
-        }
-        throw new Error('Request failed');
-      }
-
-      notify.show("Link deleted.", notify.notifyType.SUCCESS);
     },
 
     async refresh(item) {

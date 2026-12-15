@@ -42,6 +42,11 @@
     --dialog-option-border: #ebebeb;
     --dialog-option-label-bg: #ebebeb;
     --dialog-option-select-bg: #fff;
+
+    --dialog-field-color: #174b87;
+    --dialog-field-bg: #dceaff;
+    --dialog-field-border-color: var(--text-light-gray);
+    --dialog-field-focus-border-color: #6ba8f5;
 }
 
 .dark {
@@ -69,6 +74,11 @@
     --dialog-option-border: #3e3e3e;
     --dialog-option-label-bg: #1f1f1f;
     --dialog-option-select-bg: #3e3e3e;
+
+    --dialog-field-color: #e0efff;
+    --dialog-field-bg: #1f2939;
+    --dialog-field-border-color: #526170;
+    --dialog-field-focus-border-color: #9ac0f8;
 }
 
 .modal-dialog {
@@ -272,7 +282,6 @@
 /* Footer */
 
 .modal-dialog__footer {
-    margin: 0 20px;
     padding: 18px 0 20px;
 
     color: var(--dialog-muted-color);

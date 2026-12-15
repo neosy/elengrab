@@ -47,7 +47,13 @@
     {{- template "video-preview" . }}
     {{- template "media-player" . }}
     {{- template "about-dialog" . }}
+    {{- template "message-dialog" . }}
     {{- template "confirm-dialog" . }}
     {{- template "upload-file-dialog" . }}
     {{- template "download-list-dialog" . }}
+    {{- template "share-link-dialog" . }}
+{{- end }}
+
+{{- define "templates" }}
+  {{- template "shared-link-dialog-template" }}
 {{- end }}

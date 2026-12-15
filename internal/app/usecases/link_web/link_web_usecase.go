@@ -5,7 +5,10 @@ import (
 	"time"
 
 	"github.com/neosy/elengrab/internal/app/usecases/link"
-	pservices "github.com/neosy/elengrab/internal/ports/services"
+)
+
+const (
+	defaultRefreshThreshold = 7 * 24 * time.Hour
 )
 
 type Dependencies struct {
@@ -15,8 +18,9 @@ type Dependencies struct {
 
 type Options struct {
 	BaseShortURL     string
+	BaseShareURL     string
 	ShortCodeLength  uint8
-	LinkTTL          time.Duration
+	ShortLinkTTL     time.Duration
 	RefreshThreshold time.Duration
 }
 
@@ -24,13 +28,17 @@ type linkWeb struct {
 	logger *slog.Logger
 
 	// services
-	link pservices.ShortLink
+	link link.Link
 
 	// options
 	options Options
 }
 
-func NewLinkWeb(logger *slog.Logger, deps Dependencies, opts Options) *linkWeb {
+func NewLinkWeb(logger *slog.Logger, deps Dependencies, options Options) *linkWeb {
+	if options.RefreshThreshold == 0 {
+		options.RefreshThreshold = defaultRefreshThreshold
+	}
+
 	return &linkWeb{
 		logger: logger,
 
@@ -38,6 +46,6 @@ func NewLinkWeb(logger *slog.Logger, deps Dependencies, opts Options) *linkWeb {
 		link: deps.Link,
 
 		// options
-		options: opts,
+		options: options,
 	}
 }

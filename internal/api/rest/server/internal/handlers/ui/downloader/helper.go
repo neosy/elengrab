@@ -21,13 +21,28 @@ import (
 	"github.com/valyala/fasthttp"
 )
 
-type shortLink struct {
-	code string
+type shareLinkType uint8
 
-	shortURL   string
-	pathSuffix string
+const (
+	shareLinkTypeNone shareLinkType = iota
+	shareLinkTypeShare
+	shareLinkTypeShort
+)
+
+type shareLink struct {
+	shareType shareLinkType
+
+	prefixPath string
+	code       string
+
+	shareLinkURLParts
 
 	originalURL string
+}
+
+type shareLinkURLParts struct {
+	linkURL    string
+	pathSuffix string
 }
 
 func (h *DownloaderHandlers) redirectIfAuthRequired(ctx *fasthttp.RequestCtx) bool {
@@ -42,8 +57,8 @@ func (h *DownloaderHandlers) redirectIfAuthRequired(ctx *fasthttp.RequestCtx) bo
 }
 
 func (h *DownloaderHandlers) hasShareLink(ctx *fasthttp.RequestCtx, downloadID uuid.UUID) bool {
-	link, _ := h.linkWeb.ResolveURL(ctx, helper.BuildMediaWatchURL(ctx, downloadID))
-	return link != nil
+	count, _ := h.linkWeb.CountByOriginalURL(ctx, helper.BuildMediaDownloadItemURL(ctx, downloadID))
+	return count != 0
 }
 
 func (h *DownloaderHandlers) buildChannelPageData(
@@ -104,17 +119,22 @@ func (h *DownloaderHandlers) buildChannelHeaderPageData(ctx context.Context, cha
 	}
 }
 
-func (h *DownloaderHandlers) resolveShortLink(ctx *fasthttp.RequestCtx, clickShortLink bool) (*shortLink, error) {
-	shortCode, ok := ctx.UserValue(qkeys.ShortCodeKey.String()).(string)
-	if !ok || shortCode == "" {
-		return nil, errorx.NewHTTPMessage("shortCode is required", fasthttp.StatusBadRequest)
+func (h *DownloaderHandlers) resolveLink(
+	ctx *fasthttp.RequestCtx,
+	extractURL func(url string) shareLinkURLParts,
+	codeKey qkeys.QueryKey,
+	clickLink bool,
+) (*shareLink, error) {
+	code, ok := ctx.UserValue(codeKey.String()).(string)
+	if !ok || code == "" {
+		return nil, errorx.NewHTTPMessage("share code is required", fasthttp.StatusBadRequest)
 	}
 
 	url, ipAddress, userAgent, referrer := helper.ExtractRequestMeta(ctx)
 
-	shortURL, pathSuffix := h.extractShortURL(url)
-	if shortURL == "" {
-		return nil, errorx.NewHTTPMessage("short link URL is invalid", fasthttp.StatusBadRequest)
+	linkParts := extractURL(url)
+	if linkParts.linkURL == "" {
+		return nil, errorx.NewHTTPMessage("share link URL is invalid", fasthttp.StatusBadRequest)
 	}
 
 	var (
@@ -122,10 +142,10 @@ func (h *DownloaderHandlers) resolveShortLink(ctx *fasthttp.RequestCtx, clickSho
 		err  error
 	)
 
-	if clickShortLink {
-		link, err = h.linkWeb.ShortLinkClick(ctx, shortURL, ipAddress, userAgent, referrer)
+	if clickLink {
+		link, err = h.linkWeb.Click(ctx, linkParts.linkURL, ipAddress, userAgent, referrer)
 	} else {
-		link, err = h.linkWeb.GetLastByShortCode(ctx, shortCode)
+		link, err = h.linkWeb.GetLastByCode(ctx, code)
 	}
 
 	if err != nil {
@@ -133,35 +153,72 @@ func (h *DownloaderHandlers) resolveShortLink(ctx *fasthttp.RequestCtx, clickSho
 	}
 
 	if link == nil {
-		return nil, errorx.NewMessage("short link not found.", exceptionx.NOT_FOUND)
+		return nil, errorx.NewMessage("share link not found.", exceptionx.NOT_FOUND)
 	}
 
-	return &shortLink{
-		code: shortCode,
+	return &shareLink{
+		code: code,
 
-		shortURL:   shortURL,
-		pathSuffix: pathSuffix,
+		shareLinkURLParts: linkParts,
 
 		originalURL: link.OriginalURL,
 	}, nil
 }
 
-func (h *DownloaderHandlers) resolveShortLinkToDownloadID(ctx *fasthttp.RequestCtx, clickShortLink bool) (*shortLink, uuid.UUID, error) {
-	shortLink, err := h.resolveShortLink(ctx, clickShortLink)
+func (h *DownloaderHandlers) resolveShortLink(ctx *fasthttp.RequestCtx, clickLink bool) (*shareLink, error) {
+	shareLink, err := h.resolveLink(ctx, h.extractShortURL, qkeys.ShortCodeKey, clickLink)
+	if err != nil {
+		return nil, err
+	}
+
+	shareLink.shareType = shareLinkTypeShort
+	shareLink.prefixPath = httppaths.ShareGroup
+
+	return shareLink, err
+}
+
+func (h *DownloaderHandlers) resolveShareLink(ctx *fasthttp.RequestCtx, clickLink bool) (*shareLink, error) {
+	shareLink, err := h.resolveLink(ctx, h.extractShareURL, qkeys.ShareCodeKey, clickLink)
+	if err != nil {
+		return nil, err
+	}
+
+	shareLink.shareType = shareLinkTypeShare
+	shareLink.prefixPath = h.shortLinkPrefix
+
+	return shareLink, err
+}
+
+func (h *DownloaderHandlers) resolveShortLinkToDownloadID(ctx *fasthttp.RequestCtx, clickLink bool) (*shareLink, uuid.UUID, error) {
+	shortLink, err := h.resolveShortLink(ctx, clickLink)
 	if err != nil {
 		return nil, uuid.Nil(), err
 	}
 
-	downloadID := helper.StripUUIDFromIDPath(shortLink.originalURL)
-	if downloadID == uuid.Nil() {
+	downloadID, err := helper.ExtractUUIDFromURL(shortLink.originalURL)
+	if err != nil {
 		return nil, uuid.Nil(), errorx.Errorf(
-			"failed short link %v, originalURL: %v", shortLink.shortURL, shortLink.originalURL,
-			exceptionx.WRONG_DATA,
-			errorx.WithErrorMessage("Short link is invalid."),
+			"failed to extract download ID from short link %v: %w", shortLink.linkURL, err,
 		)
 	}
 
 	return shortLink, downloadID, nil
+}
+
+func (h *DownloaderHandlers) resolveShareLinkToDownloadID(ctx *fasthttp.RequestCtx, clickLink bool) (*shareLink, uuid.UUID, error) {
+	shareLink, err := h.resolveShareLink(ctx, clickLink)
+	if err != nil {
+		return nil, uuid.Nil(), err
+	}
+
+	downloadID, err := helper.ExtractUUIDFromURL(shareLink.originalURL)
+	if err != nil {
+		return nil, uuid.Nil(), errorx.Errorf(
+			"failed to extract download ID from share link %v: %w", shareLink.linkURL, err,
+		)
+	}
+
+	return shareLink, downloadID, nil
 }
 
 func (h *DownloaderHandlers) prepareSearchQueryFilters(ctx context.Context, queryFilters *types.QueryFilters) (*types.QueryFilters, error) {
@@ -233,19 +290,42 @@ func (h *DownloaderHandlers) restoreSearchQueryFilters(ctx context.Context, sear
 	return queryFilters, nil
 }
 
-func (h *DownloaderHandlers) extractShortURL(rawURL string) (string, string) {
+func (h *DownloaderHandlers) extractShortURL(rawURL string) shareLinkURLParts {
 	u, err := url.Parse(rawURL)
 	if err != nil {
-		return "", ""
+		return shareLinkURLParts{}
 	}
 
 	parts := strings.Split(strings.Trim(u.Path, "/"), "/")
 	if len(parts) < 2 || "/"+parts[0] != h.shortLinkPrefix {
-		return "", ""
+		return shareLinkURLParts{}
 	}
 
 	shortURL := u.Scheme + "://" + u.Host + "/" + strings.Join(parts[:2], "/")
 	pathSuffix := strings.Join(parts[2:], "/")
 
-	return shortURL, pathSuffix
+	return shareLinkURLParts{
+		linkURL:    shortURL,
+		pathSuffix: pathSuffix,
+	}
+}
+
+func (h *DownloaderHandlers) extractShareURL(rawURL string) shareLinkURLParts {
+	u, err := url.Parse(rawURL)
+	if err != nil {
+		return shareLinkURLParts{}
+	}
+
+	parts := strings.Split(strings.Trim(u.Path, "/"), "/")
+	if len(parts) < 2 || "/"+parts[0] != httppaths.ShareGroup {
+		return shareLinkURLParts{}
+	}
+
+	shareURL := u.Scheme + "://" + u.Host + "/" + strings.Join(parts[:2], "/")
+	pathSuffix := strings.Join(parts[2:], "/")
+
+	return shareLinkURLParts{
+		linkURL:    shareURL,
+		pathSuffix: pathSuffix,
+	}
 }

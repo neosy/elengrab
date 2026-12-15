@@ -32,7 +32,7 @@ type renderWatchPageRequest struct {
 	showBackButton bool
 
 	authCtx   dauth.AuthContext
-	shortLink *shortLink
+	shareLink *shareLink
 }
 
 func (h *DownloaderHandlers) renderMediaItemPage(
@@ -41,7 +41,7 @@ func (h *DownloaderHandlers) renderMediaItemPage(
 ) {
 	var downloadInfo *dto.MediaDownloadInfo
 
-	if req.shortLink != nil {
+	if req.shareLink != nil {
 		var err error
 		downloadInfo, err = h.downloader.GetDownloadInfoUnrestricted(ctx, req.downloadID)
 		if err != nil {
@@ -50,7 +50,7 @@ func (h *DownloaderHandlers) renderMediaItemPage(
 		}
 	}
 
-	if req.shortLink == nil {
+	if req.shareLink == nil {
 		var err error
 		downloadInfo, err = h.downloader.GetDownloadInfo(ctx, req.authCtx, req.downloadID)
 		if err != nil {
@@ -138,21 +138,34 @@ func (h *DownloaderHandlers) renderMediaItemPage(
 		titleImageURL string
 	)
 
-	if req.shortLink != nil {
-		streamURLPath = httppaths.BuildShortLinkStreamPath(h.shortLinkPrefix, req.shortLink.code)
+	if req.shareLink != nil {
+		switch req.shareLink.shareType {
+		case shareLinkTypeShare:
+			streamURLPath = httppaths.BuildShareLinkStreamPath(req.shareLink.code)
+			titleImageURL = httppaths.BuildShareLinkImagePath(
+				req.shareLink.code,
+				downloadInfo.ImageMetaHash(),
+				[]dtypes.ImageSource{
+					dtypes.ImageSourceChannel,
+					dtypes.ImageSourceSite,
+				},
+			)
+		case shareLinkTypeShort:
+			streamURLPath = httppaths.BuildShortLinkStreamPath(req.shareLink.prefixPath, req.shareLink.code)
+			titleImageURL = httppaths.BuildShortLinkImagePath(
+				req.shareLink.prefixPath,
+				req.shareLink.code,
+				downloadInfo.ImageMetaHash(),
+				[]dtypes.ImageSource{
+					dtypes.ImageSourceChannel,
+					dtypes.ImageSourceSite,
+				},
+			)
+		}
 
-		titleImageURL = httppaths.BuildShortLinkImagePath(
-			h.shortLinkPrefix,
-			req.shortLink.code,
-			downloadInfo.ImageMetaHash(),
-			[]dtypes.ImageSource{
-				dtypes.ImageSourceChannel,
-				dtypes.ImageSourceSite,
-			},
-		)
 	}
 
-	if req.shortLink == nil {
+	if req.shareLink == nil {
 		streamURLPath = httppaths.BuildMediaItemStreamPath(req.downloadID)
 
 		titleImageURL = httppaths.BuildMediaItemImagePath(
@@ -238,7 +251,7 @@ func (h *DownloaderHandlers) renderMediaItemPage(
 
 	shortURL, _ := h.linkWeb.FindLastShortURL(
 		ctx,
-		helper.BuildMediaWatchURL(ctx, downloadInfo.DownloadID),
+		helper.BuildMediaDownloadItemURL(ctx, downloadInfo.DownloadID),
 	)
 	if shortURL != "" {
 		mediaParameters = append(mediaParameters,

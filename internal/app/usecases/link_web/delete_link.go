@@ -4,13 +4,17 @@ import (
 	"context"
 )
 
-func (u *linkWeb) DeleteShortLink(ctx context.Context, url string) error {
-	shortCode := u.link.GenerateShortCode(url, u.options.ShortCodeLength, true)
+func (u *linkWeb) DeleteShortLinkByURL(ctx context.Context, url string) error {
+	shortCode := u.generateShortCode(url)
 
-	link, err := u.link.GetLastByShortCode(ctx, shortCode)
+	link, err := u.link.GetLastByCode(ctx, shortCode)
 	if err != nil {
 		return err
 	}
 
 	return u.link.SoftDelete(ctx, link.LinkID)
+}
+
+func (u *linkWeb) DeleteByCode(ctx context.Context, code string) error {
+	return u.link.SoftDeleteByCode(ctx, code)
 }

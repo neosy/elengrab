@@ -247,7 +247,7 @@
     --content-type-text-active: #0f0f0f;
     --content-type-indicator-bg: #0f0f0f;
     --content-type-indicator-hover-bg: var(--text-secondary);
-    --content-type-border-color: rgba(0, 0, 0, 0.2);;
+    --content-type-border-color: rgba(0, 0, 0, 0.2);
     --content-type-focus: #065fd4;
 
     --toggle-button-round-color: #fff;

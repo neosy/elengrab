@@ -5,12 +5,12 @@ import (
 	dlink "github.com/neosy/elengrab/internal/domain/link"
 )
 
-// MapShortLinkClickRequestToDomain converting dto ShortLinkClickRequest to domain LinkClick
-func (m *Mappers) MapShortLinkClickRequestToDomain(req *dto.ShortLinkClickRequest) *dlink.LinkClick {
+// MapLinkClickRequestToDomain converting dto LinkClickRequest to domain LinkClick
+func (m *Mappers) MapLinkClickRequestToDomain(req *dto.LinkClickRequest) *dlink.LinkClick {
 	return &dlink.LinkClick{
 		ClickedBy: req.ClickedBy,
 		IPAddress: req.IPAddress,
-		ShortURL:  req.ShortURL,
+		ShortURL:  req.LinkURL,
 		UserAgent: req.UserAgent,
 		Referrer:  req.Referrer,
 	}

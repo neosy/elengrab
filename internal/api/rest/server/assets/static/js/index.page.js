@@ -17,9 +17,11 @@ import * as grabForm from './pages-list.grab-form.js';
 import * as search from './pages-list.search.js';
 import { CONTENT_TYPES, VIEW_MODES } from './pages-list.dom.js';
 import {  CLASS_NAMES, CLASS_SELECTORS, DOM_ELEMENTS, initDomElements } from "./index-page.dom.js";
+import { initMessageDialog } from "./message-dialog.js"
 import { initConfirmDialog } from "./confirm-dialog.js"
 import { initUploadFileDialog } from "./upload-file-dialog.js";
 import { initDownloadListDialog } from "./download-list-dialog.js";
+import { initShareLinkDialog } from "./share-link-dialog.js";
 
 // Global variables
 let searchInputClearButton = null;
@@ -59,12 +61,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Init dialogs
     dialog.initDialogs();
+    initMessageDialog();
     initConfirmDialog();
     const uploadFileDialog = initUploadFileDialog(API_PATHS.downloaderUpload);
     initDownloadListDialog({
         fetchUrl: API_PATHS.downloaderExtract,
         submitUrl: API_PATHS.downloaderGrabList,
     });
+    initShareLinkDialog();
 
     // Init tooltips
     tooltip.initTooltips();

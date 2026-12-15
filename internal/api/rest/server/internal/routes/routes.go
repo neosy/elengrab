@@ -27,7 +27,9 @@ func NewRoutes(
 	routes.registerUIRoot(handlers.UI.Downloader)
 	routes.registerUIAdmin(handlers.UI.Admin)
 	routes.registerUIAuth(handlers.UI.Downloader)
-	routes.registerUIDownloader(handlers.UI.Downloader, shortLinkPrefix)
+	routes.registerUIDownloader(handlers.UI.Downloader)
+	routes.registerShareLink(handlers.UI.Downloader)
+	routes.registerShortLink(handlers.UI.Downloader, shortLinkPrefix)
 	routes.registerAPI(handlers.API.V1)
 
 	return routes

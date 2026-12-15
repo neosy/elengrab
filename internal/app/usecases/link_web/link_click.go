@@ -8,9 +8,9 @@ import (
 	"github.com/neosy/elengrab/internal/pkg/errorx"
 )
 
-func (u *linkWeb) ShortLinkClick(
+func (u *linkWeb) Click(
 	ctx context.Context,
-	shortURL string,
+	linkURL string,
 	ipAddress string,
 	userAgent string,
 	referrer string,
@@ -27,15 +27,15 @@ func (u *linkWeb) ShortLinkClick(
 
 	link, err := u.link.Click(
 		ctx,
-		&dto.ShortLinkClickRequest{
-			ShortURL:  shortURL,
+		&dto.LinkClickRequest{
+			LinkURL:   linkURL,
 			IPAddress: ipAddress,
 			UserAgent: userAgentPtr,
 			Referrer:  referrerPtr,
 		},
 	)
 	if err != nil {
-		return nil, errorx.Errorf("failed to process click on short link: %w", err)
+		return nil, errorx.Errorf("failed to process click on link: %w", err)
 	}
 
 	return link, nil

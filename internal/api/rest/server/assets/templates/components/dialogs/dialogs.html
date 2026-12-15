@@ -16,8 +16,20 @@
 </dialog>
 {{- end }}
 
+{{- define "message-dialog" }}
+<dialog class="modal-dialog message-dialog" id="message-dialog" aria-labelledby="message-dialog-title" data-dialog-static>
+    {{- block "message-dialog-content" . }}{{- end }}
+</dialog>
+{{- end }}
+
 {{- define "confirm-dialog" }}
 <dialog class="modal-dialog confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-dialog-title" data-dialog-static>
     {{- block "confirm-dialog-content" . }}{{- end }}
+</dialog>
+{{- end }}
+
+{{- define "share-link-dialog" }}
+<dialog class="modal-dialog share-link-dialog" id="share-link-dialog" aria-labelledby="share-link-dialog-title" data-dialog-static>
+    {{- block "share-link-dialog-content" . }}{{- end }}
 </dialog>
 {{- end }}

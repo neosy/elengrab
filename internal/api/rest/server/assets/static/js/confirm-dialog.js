@@ -1,4 +1,3 @@
-
 const CLASS_NAMES = {
     title: "modal-dialog__title",
     message: "modal-dialog__message",

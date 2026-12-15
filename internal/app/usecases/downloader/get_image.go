@@ -6,12 +6,26 @@ import (
 
 	"uuid"
 
+	"github.com/neosy/elengrab/internal/app/usecases/dto"
 	dauth "github.com/neosy/elengrab/internal/domain/auth"
 	dmedia "github.com/neosy/elengrab/internal/domain/media"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
 	"github.com/neosy/elengrab/internal/pkg/errorx"
 	"github.com/neosy/elengrab/internal/pkg/httpx"
 )
+
+func (uc *downloader) GetDownloadImageUnrestricted(
+	ctx context.Context,
+	downloadID uuid.UUID,
+	sources []dtypes.ImageSource,
+) (*dtypes.ImageData, error) {
+	downloadInfo, err := uc.GetDownloadInfoUnrestricted(ctx, downloadID)
+	if err != nil {
+		return nil, err
+	}
+
+	return uc.getDownloadImage(ctx, downloadInfo, sources)
+}
 
 func (uc *downloader) GetDownloadImage(
 	ctx context.Context,
@@ -24,6 +38,14 @@ func (uc *downloader) GetDownloadImage(
 		return nil, err
 	}
 
+	return uc.getDownloadImage(ctx, downloadInfo, sources)
+}
+
+func (uc *downloader) getDownloadImage(
+	ctx context.Context,
+	downloadInfo *dto.MediaDownloadInfo,
+	sources []dtypes.ImageSource,
+) (*dtypes.ImageData, error) {
 	if len(sources) == 0 {
 		sources = []dtypes.ImageSource{
 			dtypes.ImageSourceThumbnail,
@@ -33,6 +55,7 @@ func (uc *downloader) GetDownloadImage(
 	}
 
 	var imageData *dtypes.ImageData
+	var err error
 
 	for _, src := range sources {
 		switch src {

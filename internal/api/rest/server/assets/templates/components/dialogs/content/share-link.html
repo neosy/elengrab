@@ -1,0 +1,63 @@
+
+{{- define "share-link-dialog-content" }}
+  {{- with .Values.ShareLinkDialog }}
+  <header class="modal-dialog__header">
+    <div class="modal-dialog__brand">
+      <span class="modal-dialog__logo" aria-hidden="true">{{ .LogoIcon }}</span>
+      <h2 class="modal-dialog__title" id="share-link-dialog-title"></h2>
+    </div>
+
+    <button class="modal-dialog__close" type="button" aria-label="Close" data-dialog-close>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+  </header>
+
+  <div class="modal-dialog__body">
+    <div class="modal-dialog__field">
+      <div class="modal-dialog__label">Link name</div>
+      <div class="modal-dialog__value" id="share-link-name"></div>
+    </div>
+
+    <div class="modal-dialog__field">
+      <div class="modal-dialog__label">Expires at</div>
+
+      <div class="modal-dialog__date-wrapper">
+        <div class="modal-dialog__date" id="share-link-expiry">
+          <span contenteditable="true" inputmode="numeric" data-date-part="day">dd</span>
+          <span class="modal-dialog__date-separator">.</span>
+          <span contenteditable="true" inputmode="numeric" data-date-part="month">mm</span>
+          <span class="modal-dialog__date-separator">.</span>
+          <span contenteditable="true" inputmode="numeric" data-date-part="year">yyyy</span>
+        </div>
+
+        <button class="modal-dialog__date-picker" type="button" aria-label="Open calendar" data-date-picker>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2" />
+            <path d="M16 3v4M8 3v4M3 11h18" />
+          </svg>
+        </button>
+
+        <input type="date" id="share-link-date-picker" class="modal-dialog__date-picker-input" tabindex="-1" aria-hidden="true">
+      </div>
+
+      <div class="modal-dialog__presets">
+        <button class="modal-dialog__preset" type="button" data-expiry-preset="never">Never</button>
+        <button class="modal-dialog__preset" type="button" data-expiry-preset="1d">In 1 day</button>
+        <button class="modal-dialog__preset" type="button" data-expiry-preset="7d">In 7 days</button>
+        <button class="modal-dialog__preset" type="button" data-expiry-preset="30d">In 30 days</button>
+        <button class="modal-dialog__preset" type="button" data-expiry-preset="3m">In 3 months</button>
+        <button class="modal-dialog__preset" type="button" data-expiry-preset="1y">In 1 year</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="modal-dialog__footer">
+    <div class="modal-dialog__actions">
+      <button class="modal-dialog__button modal-dialog__button--secondary" type="button" data-dialog-cancel>Cancel</button>
+      <button class="modal-dialog__button modal-dialog__button--primary" type="button" data-dialog-submit></button>
+    </div>
+  </footer>
+  {{- end }}
+{{- end }}
