@@ -17,6 +17,9 @@
   - Added an option to control title inclusion in stored filenames.
   - Added `original`, `ascii`, `transliterate`, and `transliterate_ascii` filename modes.
   - Applied filename conversion to both stored filenames and browser download names.  
+- Added configurable share links with custom expiration times. [L237]
+  - Added a dedicated sharing dialog for creating long URLs.
+  - Renamed `Share` to `Share via...` for the system sharing interface.
 
 ### 🖥️ UI / Frontend
 - Added external thumbnail support for In Progress downloads in list view when available. [L224]

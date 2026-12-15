@@ -6,7 +6,7 @@ import (
 )
 
 func (h *DownloaderHandlers) ResolveShortLinkHandler(ctx *fasthttp.RequestCtx) {
-	shortLink, downloadID, err := h.resolveShortLinkToDownloadID(ctx, true)
+	shareLink, downloadID, err := h.resolveShortLinkToDownloadID(ctx, true)
 	if err != nil {
 		nfasthttp.WriteErrorx(ctx, err)
 		return
@@ -14,12 +14,12 @@ func (h *DownloaderHandlers) ResolveShortLinkHandler(ctx *fasthttp.RequestCtx) {
 
 	h.renderMediaItemPage(ctx,
 		renderWatchPageRequest{
-			pageURL:    shortLink.shortURL,
+			pageURL:    shareLink.linkURL,
 			downloadID: downloadID,
 
 			showBackButton: false,
 
-			shortLink: shortLink,
+			shareLink: shareLink,
 		},
 	)
 }

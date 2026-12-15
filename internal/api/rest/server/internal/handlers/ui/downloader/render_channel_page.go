@@ -79,6 +79,7 @@ func (h *DownloaderHandlers) renderChannelPage(
 			query.ContentType,
 		),
 		h.downloader,
+		h.mappers,
 	)
 	pagesListValues.ItemsCount = itemsCount
 	pagesListValues.ResultNoRows = rowsBuf.Len() == 0

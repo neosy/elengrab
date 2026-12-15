@@ -63,17 +63,6 @@ func (uc *downloader) getActualDownloadWithViewAccess(
 	return download, nil
 }
 
-// CheckDownloadVisibilityAccess checks whether the user can view the download based on its visibility.
-func (uc *downloader) CheckDownloadVisibilityAccess(
-	ctx context.Context,
-	authCtx dauth.AuthContext,
-	downloadID uuid.UUID,
-) error {
-	_, err := uc.getActualDownloadWithViewAccess(ctx, authCtx, downloadID)
-
-	return err
-}
-
 // GetDownloadInfo retrieves download information by download ID for a specific user.
 func (uc *downloader) GetDownloadInfo(
 	ctx context.Context,

@@ -26,11 +26,11 @@ type rowMenuAction struct {
 }
 
 const (
-	rowMenuActionErrorInfo  = "error-info"
-	rowMenuActionCopyLink   = "copy-link"
-	rowMenuActionCreateLink = "create-link"
-	rowMenuActionDeleteLink = "delete-link"
-	rowMenuActionEdit       = "edit"
+	rowMenuActionErrorInfo       = "error-info"
+	rowMenuActionCreateShortLink = "create-short-link"
+	rowMenuActionCopyShortLink   = "copy-short-link"
+	rowMenuActionDeleteShortLink = "delete-short-link"
+	rowMenuActionEdit            = "edit"
 )
 
 var rowMenuActions = []rowMenuAction{
@@ -82,20 +82,34 @@ var rowMenuActions = []rowMenuAction{
 
 	{
 		RenderType: renderTypeAction,
-		Action:     "share-link",
+		Action:     "share",
 		Title:      "Share",
 		Link: linkOptions{
-			URLTemplate: httppaths.DownloaderGroup + httppaths.MediaItemShortLinkPath,
+			URLTemplate: httppaths.DownloaderGroup + httppaths.MediaItemShareLinkPath,
 			Placeholder: RowMenuActionItemIDKey,
 		},
 
-		icon:            icons.DownloaderRowMenuShareLinkIcon,
+		icon:              icons.DownloaderRowMenuShareIcon,
+		visibleStatuses:   dtypes.MediaDownloadCompletedStatuses(),
+		requireEditAccess: true,
+	},
+
+	{
+		RenderType: renderTypeAction,
+		Action:     "share-via",
+		Title:      "Share via…",
+		Link: linkOptions{
+			URLTemplate: httppaths.DownloaderGroup + httppaths.MediaItemShareLinkPath,
+			Placeholder: RowMenuActionItemIDKey,
+		},
+
+		icon:            icons.DownloaderRowMenuShareViaIcon,
 		visibleStatuses: dtypes.MediaDownloadCompletedStatuses(),
 	},
 
 	{
 		RenderType: renderTypeAction,
-		Action:     rowMenuActionCreateLink,
+		Action:     rowMenuActionCreateShortLink,
 		Title:      "Copy short link",
 		Link: linkOptions{
 			URLTemplate: httppaths.DownloaderGroup + httppaths.MediaItemShortLinkPath,
@@ -108,7 +122,7 @@ var rowMenuActions = []rowMenuAction{
 
 	{
 		RenderType: renderTypeAction,
-		Action:     rowMenuActionCopyLink,
+		Action:     rowMenuActionCopyShortLink,
 		Title:      "Copy short link",
 		Link: linkOptions{
 			URLTemplate: httppaths.DownloaderGroup + httppaths.MediaItemShortLinkPath,
@@ -121,7 +135,7 @@ var rowMenuActions = []rowMenuAction{
 
 	{
 		RenderType: renderTypeAction,
-		Action:     rowMenuActionDeleteLink,
+		Action:     rowMenuActionDeleteShortLink,
 		Title:      "Delete short link",
 		Link: linkOptions{
 			URLTemplate: httppaths.DownloaderGroup + httppaths.MediaItemShortLinkPath,
@@ -230,15 +244,15 @@ func RowMenuActions(
 		}
 
 		switch a.Action {
-		case rowMenuActionCreateLink:
+		case rowMenuActionCreateShortLink:
 			if options.HasShareLink {
 				continue
 			}
-		case rowMenuActionCopyLink:
+		case rowMenuActionCopyShortLink:
 			if !options.HasShareLink {
 				continue
 			}
-		case rowMenuActionDeleteLink:
+		case rowMenuActionDeleteShortLink:
 			if !options.HasShareLink {
 				continue
 			}

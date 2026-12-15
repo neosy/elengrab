@@ -38,6 +38,16 @@ func (h *DownloaderHandlers) ShortLinkStreamHandler(ctx *fasthttp.RequestCtx) {
 	h.stream(ctx, dauth.AuthContext{}, downloadID, true)
 }
 
+func (h *DownloaderHandlers) ShareLinkStreamHandler(ctx *fasthttp.RequestCtx) {
+	_, downloadID, err := h.resolveShareLinkToDownloadID(ctx, false)
+	if err != nil {
+		fasthttpx.WriteErrorx(ctx, err)
+		return
+	}
+
+	h.stream(ctx, dauth.AuthContext{}, downloadID, true)
+}
+
 func (h *DownloaderHandlers) stream(
 	ctx *fasthttp.RequestCtx,
 	authCtx dauth.AuthContext,

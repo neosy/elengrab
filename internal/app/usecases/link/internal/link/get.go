@@ -15,9 +15,7 @@ func (u *Link) FindByLinkID(ctx context.Context, linkID uuid.UUID) (*dlink.Link,
 		return nil, nil
 	}
 
-	repo := u.linkRepo().WithoutDeleted()
-
-	link, err := repo.Find(ctx, linkID)
+	link, err := u.linkRepo().Find(ctx, linkID)
 	if err != nil {
 		u.logger.Warn("Failed get link", "error", err)
 		return nil, errorx.NewFromError(err, exceptionx.ERROR)
@@ -40,36 +38,38 @@ func (u *Link) GetByLinkID(ctx context.Context, linkID uuid.UUID) (*dlink.Link, 
 	return link, nil
 }
 
-func (u *Link) FindLastByShortCode(ctx context.Context, shortCode string) (*dlink.Link, error) {
-	if shortCode == "" {
+func (u *Link) FindLastByLinkCode(ctx context.Context, linkCode string) (*dlink.Link, error) {
+	if linkCode == "" {
 		return nil, nil
 	}
 
-	repo := u.linkRepo().WithoutDeleted()
-
-	link, err := repo.FindLastByShortCode(ctx, shortCode)
+	link, err := u.linkRepo().FindLastByShortCode(ctx, linkCode)
 	if err != nil {
-		u.logger.Warn("Failed get link", "shortCode", shortCode, "error", err)
+		u.logger.Warn("Failed get link", "linkCode", linkCode, "error", err)
 		return nil, errorx.NewFromError(err, exceptionx.ERROR)
 	}
 
 	return link, nil
 }
 
-func (u *Link) GetLastByShortCode(ctx context.Context, shortCode string) (*dlink.Link, error) {
-	link, err := u.FindLastByShortCode(ctx, shortCode)
+func (u *Link) GetLastByLinkCode(ctx context.Context, linkCode string) (*dlink.Link, error) {
+	link, err := u.FindLastByLinkCode(ctx, linkCode)
 	if err != nil {
 		return nil, err
 	}
 
 	if link == nil {
-		u.logger.Debug("Link not found", "shortCode", shortCode)
+		u.logger.Debug("Link not found", "linkCode", linkCode)
 		return nil, errorx.New(
 			"link not found",
 			exceptionx.NOT_FOUND,
-			errorx.WithErrorMessage("Short link not found"),
+			errorx.WithErrorMessage("Link not found"),
 		)
 	}
 
 	return link, nil
+}
+
+func (u *Link) CountByOriginalURL(ctx context.Context, url string) (int, error) {
+	return u.linkRepo().CountByOriginalURL(ctx, url)
 }

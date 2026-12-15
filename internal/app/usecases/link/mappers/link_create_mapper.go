@@ -6,11 +6,11 @@ import (
 )
 
 func (m *Mappers) MapLinkCreateRequestDtoToDomain(
-	req *dto.ShortLinkCreateRequest,
+	req *dto.LinkCreateRequest,
 ) *dlink.Link {
 	return &dlink.Link{
 		OriginalURL:     req.OriginalURL,
-		IsMatchShortURL: req.IsMatchShortURL,
+		IsMatchShortURL: req.MatchLinkURL,
 		MaxClicks:       req.MaxClicks,
 		AllowedUserIDs:  req.AllowedUserIDs,
 		AllowedIPs:      req.AllowedIPs,

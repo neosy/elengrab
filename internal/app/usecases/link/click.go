@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/neosy/elengrab/internal/app/usecases/dto"
+	linkcode "github.com/neosy/elengrab/internal/app/usecases/link/internal/link_code"
 	dlink "github.com/neosy/elengrab/internal/domain/link"
 	"github.com/neosy/elengrab/internal/pkg/errorx"
 	"github.com/neosy/elengrab/internal/pkg/errorx/exceptionx"
@@ -15,30 +16,34 @@ import (
 
 // Click handles a click on a short link: validates the request, checks link availability,
 // and records the click in the database. Returns the created click record.
-func (u *link) Click(ctx context.Context, req *dto.ShortLinkClickRequest) (*dlink.Link, error) {
-	linkClick := u.mappers.MapShortLinkClickRequestToDomain(req)
-	return u.click(ctx, linkClick)
+//   - opts - optional link configuration; WithBaseURL allows overriding the base URL.
+func (u *link) Click(ctx context.Context, req *dto.LinkClickRequest, opts ...LinkOption) (*dlink.Link, error) {
+	options := newLinkOptions(opts...)
+	linkClick := u.mappers.MapLinkClickRequestToDomain(req)
+
+	return u.click(ctx, linkClick, options.BaseURL)
 }
 
 func (u *link) click(
 	ctx context.Context,
 	linkClickDraft *dlink.LinkClick,
+	baseURL string,
 ) (*dlink.Link, error) {
 	// Copy the draft to avoid modifying the original
 	linkClick := uptr.Clone(linkClickDraft)
 
-	// Extract shortCode from the provided URL
-	shortCode := dlink.GetShortCodeFromURL(linkClick.ShortURL)
-	if shortCode == "" {
+	// Extract linkCode from the provided URL
+	linkCode := linkcode.GetLinkCodeFromURL(linkClick.ShortURL)
+	if linkCode == "" {
 		return nil, errorx.New(
-			"shortCode is not correct",
+			"linkCode is not correct",
 			exceptionx.VALIDATE,
 			errorx.WithErrorMessage("Invalid short code"),
 		)
 	}
 
-	// Find the latest active link by shortCode
-	link, err := u.link.GetLastByShortCode(ctx, shortCode)
+	// Find the latest active link by linkCode
+	link, err := u.link.GetLastByLinkCode(ctx, linkCode)
 	if err != nil {
 		return nil, err
 	}
@@ -46,7 +51,7 @@ func (u *link) click(
 	linkClick.LinkID = link.LinkID
 
 	// Validate if the link can be clicked
-	err = u.validateClick(ctx, link, linkClick)
+	err = u.validateClick(ctx, link, linkClick, baseURL)
 	if err != nil {
 		return nil, err
 	}
@@ -64,6 +69,7 @@ func (u *link) validateClick(
 	ctx context.Context,
 	link *dlink.Link,
 	linkClick *dlink.LinkClick,
+	baseURL string,
 ) error {
 	// Check if the link has been soft-deleted (DeletedAt set)
 	if link.DeletedAt != nil {
@@ -77,8 +83,8 @@ func (u *link) validateClick(
 		return errorx.NewHTTPMessage("the link has expired and is no longer valid", fasthttp.StatusGone)
 	}
 
-	// Check full match of ShortURL if required
-	if u.shouldMatchShortURL(link) && u.shortURL(link.ShortCode) != linkClick.ShortURL {
+	// Check full match of LinkURL if required
+	if u.shouldMatchLinkURL(link, baseURL) && u.linkURL(link.ShortCode, baseURL) != linkClick.ShortURL {
 		return errorx.NewHTTP(
 			"short URL does not match the expected value",
 			fasthttp.StatusBadRequest,

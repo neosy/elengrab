@@ -9,8 +9,8 @@ import (
 	"github.com/valyala/fasthttp"
 )
 
-func (u *link) ResolveShortCode(ctx context.Context, shortCode string) (*dlink.Link, error) {
-	link, err := u.link.FindLastByShortCode(ctx, shortCode)
+func (u *link) ResolveLinkCode(ctx context.Context, code string) (*dlink.Link, error) {
+	link, err := u.link.FindLastByLinkCode(ctx, code)
 	if err != nil {
 		return nil, err
 	}

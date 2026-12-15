@@ -5,21 +5,31 @@ const defaultShortCodeLength = 8
 type LinkOption func(*LinkOptions)
 
 type LinkOptions struct {
-	// Base URL for short links
+	// Base URL for links
 	BaseURL string
 
-	// Length of the generated short code
-	ShortCodeLength uint8
+	// Length of the generated link code
+	LinkCodeLength uint8
 
-	// Determines whether the short code generation is deterministic or not
+	// Determines whether the link code generation is deterministic or not
 	Deterministic bool
 }
 
 func DefaultLinkOptions() LinkOptions {
 	return LinkOptions{
-		ShortCodeLength: defaultShortCodeLength,
-		Deterministic:   false,
+		LinkCodeLength: defaultShortCodeLength,
+		Deterministic:  false,
 	}
+}
+
+func newLinkOptions(opts ...LinkOption) LinkOptions {
+	options := LinkOptions{}
+
+	for _, opt := range opts {
+		opt(&options)
+	}
+
+	return options
 }
 
 func WithBaseURL(url string) LinkOption {
@@ -28,9 +38,9 @@ func WithBaseURL(url string) LinkOption {
 	}
 }
 
-func WithShortCodeLength(length uint8) LinkOption {
+func WithLinkCodeLength(length uint8) LinkOption {
 	return func(o *LinkOptions) {
-		o.ShortCodeLength = length
+		o.LinkCodeLength = length
 	}
 }
 

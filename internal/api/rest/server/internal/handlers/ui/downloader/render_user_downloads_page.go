@@ -89,6 +89,7 @@ func (h *DownloaderHandlers) renderUserDownloadsPage(
 			query.ContentType,
 		),
 		h.downloader,
+		h.mappers,
 	)
 	pagesListValues.Actions = actions.BuildUserDownloadsPageActions(authCtx, query.ContentType, isCurrentUserPage)
 	pagesListValues.ItemsCount = itemsCount
@@ -103,8 +104,6 @@ func (h *DownloaderHandlers) renderUserDownloadsPage(
 	pagesListValues.PauseIcon = icons.MediaAudioPauseIcon.FileRaw()
 
 	pagesListValues.AboutDialog = h.mappers.MapAboutDialogValues(systemInfo)
-	pagesListValues.UploadFileDialog = h.mappers.MapUploadFileDialogValues()
-	pagesListValues.DownloadListDialog = h.mappers.MapDownloadListDialogValues()
 
 	if pagesListValues.HasCreateAccess {
 		uploadMenu, err := h.renderUploadMenu(authCtx.Login, true)

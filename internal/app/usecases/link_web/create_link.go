@@ -5,69 +5,58 @@ import (
 	"time"
 
 	"github.com/neosy/elengrab/internal/app/usecases/dto"
+	dlink "github.com/neosy/elengrab/internal/domain/link"
 	"github.com/neosy/elengrab/internal/pkg/errorx"
 )
 
-const (
-	refreshThresholdDefault = 7 * 24 * time.Hour
-)
-
-func (u *linkWeb) CreateShortLink(ctx context.Context, url string) (string, error) {
-	shortCode := u.link.GenerateShortCode(url, u.options.ShortCodeLength, true)
-
-	link, err := u.link.FindLastByShortCode(ctx, shortCode)
+func (u *linkWeb) findOrCreateLink(
+	ctx context.Context,
+	url string,
+	linkCode string,
+	ttl time.Duration,
+	deterministic bool,
+) (*dlink.Link, error) {
+	link, err := u.link.FindLastByCode(ctx, linkCode)
 	if err != nil {
-		return "", errorx.Errorf(
-			"failed to get short link: %w", err,
-			errorx.WithErrorMessage("Failed to find short link"),
+		return nil, errorx.Errorf(
+			"failed to get link: %w", err,
+			errorx.WithErrorMessage("Failed to find link"),
 		)
 	}
-
-	shortURL := u.options.BaseShortURL + "/" + shortCode
 
 	now := time.Now().UTC()
 
 	if link != nil {
 		if link.ExpiresAt == nil {
-			return shortURL, nil
+			return link, nil
 		}
 
-		refreshThreshold := refreshThresholdDefault
-		if u.options.RefreshThreshold != 0 {
-			refreshThreshold = u.options.RefreshThreshold
-		}
-
-		// if link has more than shortCodeRefreshThreshold remaining, reuse existing short URL
-		if !link.IsExpired(now.Add(refreshThreshold)) {
-			return u.shortURL(link.ShortCode), nil
+		// if link has more than refreshThreshold remaining, reuse existing link URL
+		if !link.IsExpired(now.Add(u.options.RefreshThreshold)) {
+			return link, nil
 		}
 	}
 
 	var expiresAt *time.Time
-	if u.options.LinkTTL != 0 {
-		expiresAt = new(now.Add(u.options.LinkTTL))
-	}
-
-	var shortCodeLength *uint8
-	if u.options.ShortCodeLength != 0 {
-		shortCodeLength = &u.options.ShortCodeLength
+	if ttl > 0 {
+		expiresAt = new(now.Add(ttl))
 	}
 
 	link, err = u.link.Create(
 		ctx,
-		&dto.ShortLinkCreateRequest{
-			OriginalURL:     url,
-			ExpiresAt:       expiresAt,
-			ShortCodeLength: shortCodeLength,
-			Deterministic:   new(true),
+		&dto.LinkCreateRequest{
+			OriginalURL:    url,
+			ExpiresAt:      expiresAt,
+			LinkCodeLength: new(uint8(len(linkCode))),
+			Deterministic:  &deterministic,
 		},
 	)
 	if err != nil {
-		return "", errorx.Errorf(
-			"failed to create short link: %w", err,
-			errorx.WithErrorMessage("Failed to create short link"),
+		return nil, errorx.Errorf(
+			"failed to create link: %w", err,
+			errorx.WithErrorMessage("Failed to create link"),
 		)
 	}
 
-	return u.shortURL(link.ShortCode), nil
+	return link, nil
 }

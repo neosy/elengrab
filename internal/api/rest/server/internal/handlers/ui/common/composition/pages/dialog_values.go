@@ -6,8 +6,13 @@ import (
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages/types"
 )
 
+type DialogValues struct {
+	LogoIcon template.HTML
+}
+
 type AboutDialogValues struct {
-	LogoIcon   template.HTML
+	DialogValues
+
 	DonateIcon template.HTML
 
 	VersionLinkEnabled bool
@@ -23,13 +28,18 @@ type AboutDialogValues struct {
 }
 
 type UploadFileDialogValues struct {
-	LogoIcon template.HTML
+	DialogValues
 
 	VisibilityList []types.VisibilityOption
 	Visibility     string
 }
 
 type DownloadListDialogValues struct {
-	LogoIcon          template.HTML
+	DialogValues
+
 	GetListButtonIcon template.HTML
+}
+
+type ShareLinkDialogValues struct {
+	DialogValues
 }

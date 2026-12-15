@@ -1,7 +1,9 @@
 package downloader
 
 import (
+	"context"
 	"slices"
+	"uuid"
 
 	apperrors "github.com/neosy/elengrab/internal/app/errors"
 	"github.com/neosy/elengrab/internal/app/usecases/downloader/internal/authz"
@@ -181,4 +183,32 @@ func (uc *downloader) HasDownloadEditAccess(authCtx dauth.AuthContext, download 
 // HasDownloadDeleteAccess reports whether the user is allowed to delete the specified download.
 func (uc *downloader) HasDownloadDeleteAccess(authCtx dauth.AuthContext, download *ddownload.MediaDownload) bool {
 	return uc.validateDownloadDeleteAccess(authCtx, download) == nil
+}
+
+// ValidateDownloadVisibilityAccess checks whether the user can view the download based on its visibility.
+func (uc *downloader) ValidateDownloadVisibilityAccess(
+	ctx context.Context,
+	authCtx dauth.AuthContext,
+	downloadID uuid.UUID,
+) error {
+	_, err := uc.getActualDownloadWithViewAccess(ctx, authCtx, downloadID)
+
+	return err
+}
+
+func (uc *downloader) ValidateDownloadEditAccess(
+	ctx context.Context,
+	authCtx dauth.AuthContext,
+	downloadID uuid.UUID,
+) error {
+	downloadInfo, err := uc.GetDownloadInfo(ctx, authCtx, downloadID)
+	if err != nil {
+		return err
+	}
+
+	if !downloadInfo.HasEditAccess {
+		return ierrors.ErrAccessDenied
+	}
+
+	return nil
 }

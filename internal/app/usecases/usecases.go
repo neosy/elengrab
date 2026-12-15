@@ -44,6 +44,9 @@ type Options struct {
 
 	BaseURL string
 
+	// Share link
+	BaseShareURL string
+
 	// Short link
 	BaseShortURL    string
 	ShortCodeLength uint8
@@ -233,9 +236,10 @@ func NewUsecases(ctx context.Context, logger *slog.Logger, deps *Dependencies, o
 			logger,
 			linkweb.Dependencies{Link: link},
 			linkweb.Options{
+				BaseShareURL:    options.BaseShareURL,
 				BaseShortURL:    options.BaseShortURL,
 				ShortCodeLength: options.ShortCodeLength,
-				LinkTTL:         options.ShortLinkTTL,
+				ShortLinkTTL:    options.ShortLinkTTL,
 			},
 		),
 		Thumbnail: thumbnail,
