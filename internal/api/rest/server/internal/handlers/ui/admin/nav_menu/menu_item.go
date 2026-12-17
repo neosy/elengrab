@@ -30,7 +30,7 @@ func (m *MenuItem) LogoSymbolHTML() template.HTML {
 }
 
 func (m *MenuItem) LogoIconHTML() template.HTML {
-	return m.logoIcon.FileRaw()
+	return m.logoIcon.FileHTML()
 }
 
 func (m *MenuItem) LogoHTML() template.HTML {

@@ -81,6 +81,7 @@ func (h *DownloaderHandlers) renderUserDownloadsPage(
 	baseValues := pages.NewBaseValues()
 	baseValues.Title = fmt.Sprintf("%s - %s", userDisplayName, pages.AppName)
 	baseValues.MetaOgItems = pagesdata.BuildMetaOgItems(helper.GetBaseURL(ctx))
+	baseValues.SVGSymbolsHTML = icons.UserDownloadsPageSVGSymbols.RenderSVGSymbols()
 
 	pagesListValues := pagesdata.BuildPagesListValues(
 		authCtx, query, queryFilters,
@@ -96,12 +97,12 @@ func (h *DownloaderHandlers) renderUserDownloadsPage(
 	pagesListValues.HasCreateAccess = isCurrentUserPage && pagesListValues.HasCreateAccess
 	pagesListValues.ResultNoRows = rowsBuf.Len() == 0
 	pagesListValues.ResultRowsHTML = template.HTML(rowsBuf.String())
-	pagesListValues.VideoPlayerMinimizeIcon = icons.VideoPlayerMinimizeIcon.FileRaw()
-	pagesListValues.VideoPlayingIcon = icons.MediaVideoPlayingIcon.FileRaw()
-	pagesListValues.AudioPlayingIcon = icons.MediaAudioPlayingIcon.FileRaw()
-	pagesListValues.AudioNoteIcon = icons.MediaAudioNoteIcon.FileRaw()
-	pagesListValues.PlayIcon = icons.MediaAudioPlayIcon.FileRaw()
-	pagesListValues.PauseIcon = icons.MediaAudioPauseIcon.FileRaw()
+	pagesListValues.VideoPlayerMinimizeIcon = icons.VideoPlayerMinimizeIcon.FileHTML()
+	pagesListValues.VideoPlayingIcon = icons.MediaVideoPlayingIcon.FileHTML()
+	pagesListValues.AudioPlayingIcon = icons.MediaAudioPlayingIcon.FileHTML()
+	pagesListValues.AudioNoteIcon = icons.MediaAudioNoteIcon.FileHTML()
+	pagesListValues.PlayIcon = icons.MediaAudioPlayIcon.FileHTML()
+	pagesListValues.PauseIcon = icons.MediaAudioPauseIcon.FileHTML()
 
 	pagesListValues.AboutDialog = h.mappers.MapAboutDialogValues(systemInfo)
 
@@ -130,9 +131,9 @@ func (h *DownloaderHandlers) renderUserDownloadsPage(
 
 			GrabForm: pages.MediaGrabForm{
 				InputPlaceholder:   pages.IndexGrabFormInputPlaceholder,
-				SettingsButtonIcon: icons.IndexGrabSettingsButtonIcon.FileRaw(),
+				SettingsButtonIcon: icons.IndexGrabSettingsButtonIcon.FileHTML(),
 				GetButtonTitle:     pages.IndexGrabGetButtonTitle,
-				GetButtonIcon:      icons.IndexGrabGetButtonIcon.FileRaw(),
+				GetButtonIcon:      icons.IndexGrabGetButtonIcon.FileHTML(),
 			},
 
 			UserHeader: userHeaderPageData,

@@ -251,11 +251,11 @@ func BuildVisibilityResponse(info *ucdto.MediaDownloadInfo) *dto.VisibilityRespo
 
 	switch info.Visibility {
 	case dtypes.MediaVisibilityPrivate:
-		response.Icon = icons.MediaPrivateIcon.FileRaw()
+		response.Icon = icons.MediaPrivateIcon.FileHTML()
 	case dtypes.MediaVisibilityAuthenticated:
-		response.Icon = icons.MediaAuthenticatedIcon.FileRaw()
+		response.Icon = icons.MediaAuthenticatedIcon.FileHTML()
 	case dtypes.MediaVisibilityPublic:
-		response.Icon = icons.MediaPublicIcon.FileRaw()
+		response.Icon = icons.MediaPublicIcon.FileHTML()
 	}
 
 	return response

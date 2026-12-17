@@ -24,7 +24,7 @@ func (p *Page) LogoSymbolHTML() template.HTML {
 }
 
 func (p *Page) LogoIconHTML() template.HTML {
-	return p.LogoIcon.FileRaw()
+	return p.LogoIcon.FileHTML()
 }
 
 func (p *Page) LogoHTML() template.HTML {

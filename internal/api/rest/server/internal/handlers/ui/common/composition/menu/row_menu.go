@@ -278,7 +278,7 @@ func RowMenuActions(
 		action := &actions[len(actions)-1]
 
 		if action.icon.FileName() != "" {
-			action.IconSvg = action.icon.FileRaw()
+			action.IconSvg = action.icon.FileHTML()
 		}
 
 		if key := action.Link.Placeholder; key != "" {

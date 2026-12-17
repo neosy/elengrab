@@ -29,7 +29,7 @@ func SettingsMenuActions() []settingsMenuAction {
 	actions := append([]settingsMenuAction(nil), settingsMenuActions...)
 	for _, action := range actions {
 		if action.icon != nil {
-			action.IconSvg = action.icon.FileRaw()
+			action.IconSvg = action.icon.FileHTML()
 		}
 	}
 	return actions
