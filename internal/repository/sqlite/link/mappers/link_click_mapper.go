@@ -12,7 +12,7 @@ func (m *Mappers) MapLinkClickDomainToEntity(linkClick *dlink.LinkClick) (*elink
 		IPAddress:   linkClick.IPAddress,
 		ShortURL:    linkClick.ShortURL,
 		ClickedBy:   linkClick.ClickedBy,
-		ClickedAt:   linkClick.ClickedAt,
+		ClickedAt:   linkClick.ClickedAt.UTC(),
 		UserAgent:   linkClick.UserAgent,
 		Referrer:    linkClick.Referrer,
 	}, nil

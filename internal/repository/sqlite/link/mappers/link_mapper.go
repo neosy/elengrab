@@ -3,6 +3,7 @@ package mappers
 import (
 	"encoding/json"
 	"fmt"
+	"time"
 
 	dlink "github.com/neosy/elengrab/internal/domain/link"
 	"github.com/neosy/elengrab/internal/pkg/fnx"
@@ -34,6 +35,11 @@ func (m *Mappers) MapLinkDomainToEntity(link *dlink.Link) (*elink.Link, error) {
 		maxClicks = uptr.Any(int(*link.MaxClicks))
 	}
 
+	var expiresAt *time.Time
+	if link.ExpiresAt != nil {
+		expiresAt = new(link.ExpiresAt.UTC())
+	}
+
 	return &elink.Link{
 		LinkID:          link.LinkID,
 		OriginalURL:     link.OriginalURL,
@@ -42,7 +48,7 @@ func (m *Mappers) MapLinkDomainToEntity(link *dlink.Link) (*elink.Link, error) {
 		MaxClicks:       maxClicks,
 		AllowedUserIDs:  allowedUserIDs,
 		AllowedIPs:      allowedIPs,
-		ExpiresAt:       link.ExpiresAt,
+		ExpiresAt:       expiresAt,
 	}, nil
 }
 

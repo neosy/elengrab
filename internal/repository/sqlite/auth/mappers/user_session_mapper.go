@@ -10,7 +10,7 @@ func (m *Mappers) MapUserSessionDomainToEntity(session *dauth.UserSession) (*eau
 		SessionID:    session.SessionID,
 		UserID:       session.UserID,
 		SessionToken: session.SessionToken,
-		ExpiresAt:    session.ExpiresAt,
+		ExpiresAt:    session.ExpiresAt.UTC(),
 	}, nil
 }
 
