@@ -2,7 +2,6 @@ package downloader
 
 import (
 	"bytes"
-	"encoding/json"
 
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages/actions"
 	ptypes "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages/types"
@@ -14,7 +13,6 @@ import (
 	"github.com/neosy/elengrab/internal/pkg/errorx"
 	"github.com/neosy/elengrab/internal/pkg/errorx/exceptionx"
 	"github.com/neosy/elengrab/internal/pkg/fasthttpx"
-	nfasthttp "github.com/neosy/elengrab/internal/pkg/fasthttpx"
 	"github.com/valyala/fasthttp"
 )
 
@@ -29,35 +27,34 @@ func (h *DownloaderHandlers) SearchHandler(ctx *fasthttp.RequestCtx) {
 	if string(ctx.Request.Header.ContentType()) == "application/json" {
 		var req dto.SearchRequest
 
-		err := json.Unmarshal(ctx.PostBody(), &req)
-		if err != nil {
-			fasthttpx.WriteErrorx(ctx, errorx.NewFromError(err, exceptionx.VALIDATE))
+		if err := helper.DecodeJSONRequestBody(ctx, &req); err != nil {
+			fasthttpx.WriteErrorx(ctx, err)
 			return
 		}
 
 		err = h.validators.Validate.Struct(req)
 		if err != nil {
-			nfasthttp.WriteErrorx(ctx, errorx.NewFromError(err, exceptionx.VALIDATE))
+			fasthttpx.WriteErrorx(ctx, errorx.NewFromError(err, exceptionx.VALIDATE))
 			return
 		}
 
 		searchValues, err = h.mappers.MapSearchRequestToSearchValues(req)
 		if err != nil {
-			nfasthttp.WriteErrorx(ctx, errorx.NewFromError(err, exceptionx.VALIDATE))
+			fasthttpx.WriteErrorx(ctx, errorx.NewFromError(err, exceptionx.VALIDATE))
 			return
 		}
 
 	} else {
 		searchValues, err = helper.ParseSearchPostRequest(ctx)
 		if err != nil {
-			nfasthttp.WriteErrorx(ctx, errorx.NewFromError(err, exceptionx.VALIDATE))
+			fasthttpx.WriteErrorx(ctx, errorx.NewFromError(err, exceptionx.VALIDATE))
 			return
 		}
 	}
 
 	searchValues.Filters, err = h.restoreSearchQueryFilters(ctx, searchValues.Filters)
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, err)
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 

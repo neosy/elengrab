@@ -1,8 +1,6 @@
 package downloader
 
 import (
-	"encoding/json"
-	"net/http"
 	"time"
 
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/policy"
@@ -26,8 +24,8 @@ func (h *DownloaderHandlers) CreateShareLinkHandler(ctx *fasthttp.RequestCtx) {
 	}
 
 	var receivedReq dto.CreateShareLinkRequest
-	if err := json.Unmarshal(ctx.PostBody(), &receivedReq); err != nil {
-		fasthttpx.WriteErrorx(ctx, errorx.NewHTTPMessage("Invalid JSON request body", http.StatusBadRequest, err))
+	if err := helper.DecodeJSONRequestBody(ctx, &receivedReq); err != nil {
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 

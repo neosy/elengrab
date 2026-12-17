@@ -1,14 +1,14 @@
 package downloader
 
 import (
-	nfasthttp "github.com/neosy/elengrab/internal/pkg/fasthttpx"
+	"github.com/neosy/elengrab/internal/pkg/fasthttpx"
 	"github.com/valyala/fasthttp"
 )
 
 func (h *DownloaderHandlers) ResolveShareLinkHandler(ctx *fasthttp.RequestCtx) {
 	shareLink, downloadID, err := h.resolveShareLinkToDownloadID(ctx, true)
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, err)
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 

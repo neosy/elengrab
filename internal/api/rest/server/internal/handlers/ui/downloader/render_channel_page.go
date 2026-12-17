@@ -17,7 +17,7 @@ import (
 	qkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/query_keys"
 	udto "github.com/neosy/elengrab/internal/app/usecases/dto"
 	dauth "github.com/neosy/elengrab/internal/domain/auth"
-	nfasthttp "github.com/neosy/elengrab/internal/pkg/fasthttpx"
+	"github.com/neosy/elengrab/internal/pkg/fasthttpx"
 	"github.com/neosy/elengrab/internal/pkg/idcodec"
 	"github.com/valyala/fasthttp"
 )
@@ -31,7 +31,7 @@ func (h *DownloaderHandlers) renderChannelPage(
 	var rowsBuf bytes.Buffer
 	err := h.renderDownloadItemList(ctx, &rowsBuf, authCtx, query)
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, err)
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 
@@ -39,7 +39,7 @@ func (h *DownloaderHandlers) renderChannelPage(
 
 	cssPaths, err := h.assetPaths.ChannelPageCssPaths()
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, err)
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 
@@ -47,13 +47,13 @@ func (h *DownloaderHandlers) renderChannelPage(
 
 	jsScripts, err := h.assetPaths.ChannelPageJsPaths(caps.IsLegacyWebKit)
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, err)
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 
 	pwaManifestPath, err := h.assetPaths.PwaManifestPath()
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, err)
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 
@@ -112,7 +112,7 @@ func (h *DownloaderHandlers) renderChannelPage(
 
 	// Execute template with PageTitle
 	if err := h.templates.Pages[pages.ChannelPage.Key()].ExecuteTemplate(ctx, pages.ChannelPage.Key(), pageData); err != nil {
-		nfasthttp.WriteErrorx(ctx, helper.ErrTemplateExecution(err))
+		fasthttpx.WriteErrorx(ctx, helper.ErrTemplateExecution(err))
 		return
 	}
 }
