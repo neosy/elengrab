@@ -14,7 +14,7 @@ import (
 	pagesdata "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/pages_data"
 	udto "github.com/neosy/elengrab/internal/app/usecases/dto"
 	dauth "github.com/neosy/elengrab/internal/domain/auth"
-	nfasthttp "github.com/neosy/elengrab/internal/pkg/fasthttpx"
+	"github.com/neosy/elengrab/internal/pkg/fasthttpx"
 	"github.com/neosy/elengrab/internal/pkg/humanize"
 	"github.com/valyala/fasthttp"
 )
@@ -27,13 +27,13 @@ func (h *DownloaderHandlers) renderIndexPage(
 	var rowsBuf bytes.Buffer
 	err := h.renderDownloadItemList(ctx, &rowsBuf, authCtx, query)
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, err)
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 
 	cssPaths, err := h.assetPaths.IndexPageCssPaths()
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, err)
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 
@@ -41,13 +41,13 @@ func (h *DownloaderHandlers) renderIndexPage(
 
 	jsScripts, err := h.assetPaths.IndexPageJsPaths(caps.IsLegacyWebKit)
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, err)
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 
 	pwaManifestPath, err := h.assetPaths.PwaManifestPath()
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, err)
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 
@@ -80,7 +80,7 @@ func (h *DownloaderHandlers) renderIndexPage(
 
 	uploadMenu, err := h.renderUploadMenu(authCtx.Login, pagesListValues.HasCreateAccess)
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, err)
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 
@@ -116,7 +116,7 @@ func (h *DownloaderHandlers) renderIndexPage(
 
 	// Execute template with PageTitle
 	if err := h.templates.Pages[pages.IndexPage.Key()].ExecuteTemplate(ctx, pages.IndexPage.Key(), pageData); err != nil {
-		nfasthttp.WriteErrorx(ctx, helper.ErrTemplateExecution(err))
+		fasthttpx.WriteErrorx(ctx, helper.ErrTemplateExecution(err))
 		return
 	}
 }

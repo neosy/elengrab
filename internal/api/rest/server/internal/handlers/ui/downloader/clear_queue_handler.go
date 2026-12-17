@@ -1,37 +1,34 @@
 package downloader
 
 import (
-	"encoding/json"
-
 	apierrors "github.com/neosy/elengrab/internal/api/errors"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/policy"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/dto"
+	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/helper"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/types"
 	"github.com/neosy/elengrab/internal/pkg/errorx"
 	"github.com/neosy/elengrab/internal/pkg/errorx/exceptionx"
 	"github.com/neosy/elengrab/internal/pkg/fasthttpx"
-	nfasthttp "github.com/neosy/elengrab/internal/pkg/fasthttpx"
 	"github.com/valyala/fasthttp"
 )
 
 func (h *DownloaderHandlers) ClearQueueHandler(ctx *fasthttp.RequestCtx) {
 	authCtx, err := policy.EnsureUser(ctx)
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, err)
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 
 	var req dto.ClearQueueRequest
 
-	err = json.Unmarshal(ctx.PostBody(), &req)
-	if err != nil {
-		fasthttpx.WriteErrorx(ctx, errorx.NewFromError(err, exceptionx.VALIDATE))
+	if err := helper.DecodeJSONRequestBody(ctx, &req); err != nil {
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 
 	err = h.validators.Validate.Struct(req)
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, errorx.NewFromError(err, exceptionx.VALIDATE))
+		fasthttpx.WriteErrorx(ctx, errorx.NewFromError(err, exceptionx.VALIDATE))
 		return
 	}
 
@@ -46,17 +43,17 @@ func (h *DownloaderHandlers) ClearQueueHandler(ctx *fasthttp.RequestCtx) {
 		}
 		err = h.downloader.ClearUserDownloadQueue(ctx, authCtx, user.UserID)
 		if err != nil {
-			nfasthttp.WriteErrorx(ctx, err)
+			fasthttpx.WriteErrorx(ctx, err)
 			return
 		}
 	case types.ClearScopeAll:
 		err := h.downloader.ClearAllDownloadQueues(ctx, authCtx)
 		if err != nil {
-			nfasthttp.WriteErrorx(ctx, err)
+			fasthttpx.WriteErrorx(ctx, err)
 			return
 		}
 	default:
-		nfasthttp.WriteErrorx(ctx, errorx.NewHTTPMessage("Invalid clear queue scope", fasthttp.StatusBadRequest))
+		fasthttpx.WriteErrorx(ctx, errorx.NewHTTPMessage("Invalid clear queue scope", fasthttp.StatusBadRequest))
 		return
 	}
 

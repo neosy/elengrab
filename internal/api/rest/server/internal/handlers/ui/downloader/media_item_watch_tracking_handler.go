@@ -1,13 +1,12 @@
 package downloader
 
 import (
-	"encoding/json"
-	"net/http"
 	"uuid"
 
 	apierrors "github.com/neosy/elengrab/internal/api/errors"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/policy"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/dto"
+	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/helper"
 	qkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/query_keys"
 	dauth "github.com/neosy/elengrab/internal/domain/auth"
 	"github.com/neosy/elengrab/internal/pkg/errorx"
@@ -70,8 +69,8 @@ func (h *DownloaderHandlers) watchTracking(
 
 ) {
 	var receivedReq dto.MediaItemWatchTrackingRequest
-	if err := json.Unmarshal(ctx.PostBody(), &receivedReq); err != nil {
-		fasthttpx.WriteErrorx(ctx, errorx.NewHTTPMessage("Invalid JSON request body", http.StatusBadRequest, err))
+	if err := helper.DecodeJSONRequestBody(ctx, &receivedReq); err != nil {
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 

@@ -18,6 +18,8 @@ var (
 
 	ErrHTTPSRequired = errorx.NewHTTPMessage("HTTPS is required", fasthttp.StatusUpgradeRequired)
 
+	ErrInvalidJSONRequestBody = errorx.NewMessage("Invalid JSON request body", exceptions.INVALID_REQUEST)
+
 	ErrFileNotFound        = ierrors.ErrFileNotFound
 	ErrUserNameIsRequired  = errorx.NewMessage("user name is required", exceptions.INVALID_REQUEST)
 	ErrUserNameIsIncorrect = errorx.NewMessage("user name is incorrect", exceptions.INVALID_REQUEST)

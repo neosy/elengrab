@@ -1,15 +1,12 @@
 package downloader
 
 import (
-	"encoding/json"
-	"net/http"
-
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/policy"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/dto"
+	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/helper"
 	"github.com/neosy/elengrab/internal/pkg/errorx"
 	"github.com/neosy/elengrab/internal/pkg/errorx/exceptionx"
 	"github.com/neosy/elengrab/internal/pkg/fasthttpx"
-	nfasthttp "github.com/neosy/elengrab/internal/pkg/fasthttpx"
 	"github.com/valyala/fasthttp"
 )
 
@@ -21,8 +18,8 @@ func (h *DownloaderHandlers) ExtractPlaylistByURLHandler(ctx *fasthttp.RequestCt
 	}
 
 	var receivedReq dto.ExtractPlaylistByURLRequest
-	if err := json.Unmarshal(ctx.PostBody(), &receivedReq); err != nil {
-		nfasthttp.WriteErrorx(ctx, errorx.NewHTTPMessage("Invalid JSON request body", http.StatusBadRequest, err))
+	if err := helper.DecodeJSONRequestBody(ctx, &receivedReq); err != nil {
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 

@@ -37,6 +37,7 @@
 
 ### 🧩 Refactor
 - Added warning logs to the PWA share target handler to improve error diagnostics.
+- Decode JSON request bodies directly from streams instead of buffering them entirely in memory. [L239]
 
 ### 🐛 Fix
 - Fixed video codec detection by ignoring embedded images in media files. [L226]

@@ -6,7 +6,6 @@ import (
 	ucdto "github.com/neosy/elengrab/internal/app/usecases/dto"
 	ierrors "github.com/neosy/elengrab/internal/errors"
 	"github.com/neosy/elengrab/internal/pkg/fasthttpx"
-	nfasthttp "github.com/neosy/elengrab/internal/pkg/fasthttpx"
 	"github.com/neosy/elengrab/internal/pkg/idcodec"
 	"github.com/valyala/fasthttp"
 )
@@ -14,7 +13,7 @@ import (
 func (h *DownloaderHandlers) DeleteShareLinkHandler(ctx *fasthttp.RequestCtx) {
 	authCtx, err := policy.ResolveUserOrFallback(ctx, h.appMode)
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, err)
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 
@@ -37,7 +36,7 @@ func (h *DownloaderHandlers) DeleteShareLinkHandler(ctx *fasthttp.RequestCtx) {
 
 	err = h.linkWeb.DeleteByCode(ctx, shareLink.code)
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, err)
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 
@@ -51,5 +50,5 @@ func (h *DownloaderHandlers) DeleteShareLinkHandler(ctx *fasthttp.RequestCtx) {
 		DownloadID: idcodec.EncodeUUIDBase64URL(downloadID),
 	}
 
-	nfasthttp.WriteResponse(ctx, resp)
+	fasthttpx.WriteResponse(ctx, resp)
 }

@@ -2,7 +2,6 @@ package downloader
 
 import (
 	"bytes"
-	"encoding/json"
 	"fmt"
 	"strings"
 
@@ -73,13 +72,12 @@ func (h *DownloaderHandlers) mediaItemsPost(ctx *fasthttp.RequestCtx) {
 	ctxUser := policy.ResolveUserOrAnonym(ctx)
 
 	var postReq dto.MediaItemsRequest
-	err := json.Unmarshal(ctx.PostBody(), &postReq)
-	if err != nil {
-		fasthttpx.WriteErrorx(ctx, errorx.NewFromError(err, exceptionx.VALIDATE))
+	if err := helper.DecodeJSONRequestBody(ctx, &postReq); err != nil {
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 
-	err = h.validators.Validate.Struct(postReq)
+	err := h.validators.Validate.Struct(postReq)
 	if err != nil {
 		fasthttpx.WriteErrorx(ctx, errorx.NewFromError(err, exceptionx.VALIDATE))
 		return

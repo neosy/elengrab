@@ -15,7 +15,7 @@ import (
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
 	"github.com/neosy/elengrab/internal/pkg/errorx"
 	"github.com/neosy/elengrab/internal/pkg/errorx/exceptionx"
-	nfasthttp "github.com/neosy/elengrab/internal/pkg/fasthttpx"
+	"github.com/neosy/elengrab/internal/pkg/fasthttpx"
 	"github.com/neosy/elengrab/internal/pkg/httpx"
 	"github.com/valyala/fasthttp"
 )
@@ -31,7 +31,7 @@ func (h *DownloaderHandlers) MediaItemImageHandler(ctx *fasthttp.RequestCtx) {
 
 	downloadID, err := helper.ExtractDownloadID(ctx)
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, err)
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 
@@ -46,7 +46,7 @@ func (h *DownloaderHandlers) MediaItemImageHandler(ctx *fasthttp.RequestCtx) {
 func (h *DownloaderHandlers) ShareLinkImageHandler(ctx *fasthttp.RequestCtx) {
 	_, downloadID, err := h.resolveShareLinkToDownloadID(ctx, false)
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, err)
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 
@@ -63,7 +63,7 @@ func (h *DownloaderHandlers) ShareLinkImageHandler(ctx *fasthttp.RequestCtx) {
 func (h *DownloaderHandlers) ShortLinkImageHandler(ctx *fasthttp.RequestCtx) {
 	_, downloadID, err := h.resolveShortLinkToDownloadID(ctx, false)
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, err)
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 
@@ -91,7 +91,7 @@ func (h *DownloaderHandlers) renderMediaItemImage(ctx *fasthttp.RequestCtx, req 
 			}
 
 			if err := h.validators.Validate.Var(src, "required,imageSource"); err != nil {
-				nfasthttp.WriteErrorx(ctx, errorx.NewFromError(err, exceptionx.VALIDATE))
+				fasthttpx.WriteErrorx(ctx, errorx.NewFromError(err, exceptionx.VALIDATE))
 				return
 			}
 
