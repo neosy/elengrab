@@ -28,7 +28,7 @@
 }
 
 .share-link-dialog .modal-dialog__logo {
-    color: var(--dialog-text-color);
+    color: var(--text-blue);
     background: transparent;
 }
 
@@ -62,7 +62,7 @@
 .share-link-dialog .modal-dialog__value {
     overflow: hidden;
     color: var(--dialog-text-color);
-    font-size: 14px;
+    font-size: 16px;
     text-overflow: ellipsis;
 }
 
