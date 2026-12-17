@@ -2,7 +2,6 @@ package icons
 
 import (
 	"context"
-	"html/template"
 	"time"
 
 	memsimple "github.com/neosy/elengrab/internal/pkg/cache/memory/simple"
@@ -14,7 +13,8 @@ const iconCacheTTL = 0 * time.Hour
 var iconRep = newIconRepository(iconCacheTTL)
 
 type iconEntry struct {
-	raw template.HTML
+	raw    []byte
+	symbol []byte
 }
 
 func (icon *iconEntry) Clone() *iconEntry {
@@ -95,15 +95,4 @@ func (r *iconRepository) Exists(ctx context.Context, fileName string) (bool, err
 		return r.cache.Exists(fileName), nil
 	}
 	return r.Repository.Exists(ctx, exists)
-}
-
-// CleanExpired cleans expired entries from the repository.
-func (r *iconRepository) CleanExpired(ctx context.Context) error {
-	// Define a clean function to remove expired entries from the cache.
-	clean := func() error {
-		r.cache.CleanExpired()
-		return nil
-	}
-	// Call the base repository's CleanExpired method with the custom clean function.
-	return r.Repository.CleanExpired(ctx, clean)
 }

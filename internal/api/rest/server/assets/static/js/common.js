@@ -91,3 +91,22 @@ export function speedBytesPerSec(bytes) {
             return `${bytes} B/s`;
     }
 }
+
+/**
+ * Sets an SVG icon on the specified element.
+ * @param {HTMLElement} element
+ * @param {string} iconId
+ */
+export function setSVGIcon(element, iconId) {
+    if (!element || !iconId) {
+        return;
+    }
+
+    const symbol = document.getElementById(iconId);
+
+    if (!symbol || symbol.tagName.toLowerCase() !== "symbol") {
+        return;
+    }
+
+    element.innerHTML = `<svg width="1em" height="1em" color="inherit"><use href="#${iconId}"></use></svg>`;
+}

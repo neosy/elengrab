@@ -10,18 +10,18 @@
 }
 
 .message-dialog--info {
-    --message-accent-color: var(--text-blue);
-    --message-accent-bg: color-mix(in srgb, var(--text-blue) 12%, transparent);
+    --message-logo-color: var(--text-blue);
+    --message-title-color: var(--dialog-text-color);
 }
 
 .message-dialog--warning {
-    --message-accent-color: var(--text-orange);
-    --message-accent-bg: color-mix(in srgb, var(--text-orange) 12%, transparent);
+    --message-logo-color: var(--text-orange);
+    --message-title-color: var(--dialog-text-color);
 }
 
 .message-dialog--error {
-    --message-accent-color: var(--text-red);
-    --message-accent-bg: color-mix(in srgb, var(--text-red) 12%, transparent);
+    --message-logo-color: var(--text-red);
+    --message-title-color: var(--dialog-text-color);
 }
 
 .message-dialog {
@@ -35,8 +35,8 @@
 }
 
 .message-dialog .modal-dialog__logo {
-    color: var(--message-accent-color);
-    background: var(--message-accent-bg);
+    color: var(--message-logo-color);
+    font-size: 32px;
 }
 
 .modal-dialog__logo:empty {
@@ -46,7 +46,7 @@
 .message-dialog .modal-dialog__title {
     overflow: hidden;
 
-    color: var(--message-accent-color);
+    color: var(--message-title-color);
 
     font-size: 24px;
     font-weight: 600;

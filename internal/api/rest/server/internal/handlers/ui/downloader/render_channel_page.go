@@ -71,6 +71,7 @@ func (h *DownloaderHandlers) renderChannelPage(
 
 	baseValues := pages.NewBaseValues()
 	baseValues.MetaOgItems = pagesdata.BuildMetaOgItems(helper.GetBaseURL(ctx))
+	baseValues.SVGSymbolsHTML = icons.ChannelPageSVGSymbols.RenderSVGSymbols()
 
 	pagesListValues := pagesdata.BuildPagesListValues(
 		authCtx, query, queryFilters,
@@ -85,12 +86,12 @@ func (h *DownloaderHandlers) renderChannelPage(
 	pagesListValues.ResultNoRows = rowsBuf.Len() == 0
 	pagesListValues.ResultRowsHTML = template.HTML(rowsBuf.String())
 	pagesListValues.AboutDialog = h.mappers.MapAboutDialogValues(systemInfo)
-	pagesListValues.VideoPlayerMinimizeIcon = icons.VideoPlayerMinimizeIcon.FileRaw()
-	pagesListValues.VideoPlayingIcon = icons.MediaVideoPlayingIcon.FileRaw()
-	pagesListValues.AudioPlayingIcon = icons.MediaAudioPlayingIcon.FileRaw()
-	pagesListValues.AudioNoteIcon = icons.MediaAudioNoteIcon.FileRaw()
-	pagesListValues.PlayIcon = icons.MediaAudioPlayIcon.FileRaw()
-	pagesListValues.PauseIcon = icons.MediaAudioPauseIcon.FileRaw()
+	pagesListValues.VideoPlayerMinimizeIcon = icons.VideoPlayerMinimizeIcon.FileHTML()
+	pagesListValues.VideoPlayingIcon = icons.MediaVideoPlayingIcon.FileHTML()
+	pagesListValues.AudioPlayingIcon = icons.MediaAudioPlayingIcon.FileHTML()
+	pagesListValues.AudioNoteIcon = icons.MediaAudioNoteIcon.FileHTML()
+	pagesListValues.PlayIcon = icons.MediaAudioPlayIcon.FileHTML()
+	pagesListValues.PauseIcon = icons.MediaAudioPauseIcon.FileHTML()
 
 	pageData := pages.ChannelPageData{
 		BasePaths:  paths.NewHttpPaths(),

@@ -118,3 +118,11 @@ export const MEDIA_WATCH = {
     // Interval between periodic watch-tracking events
     heartbeatIntervalMs: 5000,
 };
+
+export const ICONS_ID = {
+    info: "icon-info",
+    warning: "icon-warning",
+    error: "icon-error",
+    linkSingleHorizontal: "icon-link-single-horizontal",
+    linkDoubleDiagonalIcon: "icon-link-double-diagonal",
+}

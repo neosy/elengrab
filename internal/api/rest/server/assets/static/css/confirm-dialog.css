@@ -16,6 +16,11 @@
     border-bottom: none;
 }
 
+
+.confirm-dialog .modal-dialog__logo {
+    font-size: 32px;
+}
+
 .confirm-dialog .modal-dialog__title {
     overflow: hidden;
     font-size: 18px;

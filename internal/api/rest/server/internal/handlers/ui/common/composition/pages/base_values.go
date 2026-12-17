@@ -35,6 +35,8 @@ type baseValues struct {
 	AuthLoginTitle    string
 
 	LogoIcon template.HTML
+
+	SVGSymbolsHTML template.HTML
 }
 
 func NewBaseValues() baseValues {
@@ -48,7 +50,9 @@ func NewBaseValues() baseValues {
 		Header:     Header,
 		AppVersion: iconfig.AppVersion,
 
-		LogoIcon: icons.LogoIcon.FileRaw(),
+		LogoIcon: icons.LogoIcon.FileHTML(),
+
+		SVGSymbolsHTML: icons.CommonSVGSymbols.RenderSVGSymbols(),
 	}
 }
 

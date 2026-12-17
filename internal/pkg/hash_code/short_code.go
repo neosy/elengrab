@@ -7,6 +7,7 @@ import (
 	"encoding/base64"
 	"hash/fnv"
 	"math/rand"
+	"strconv"
 	"strings"
 )
 
@@ -44,9 +45,9 @@ func GenerateShortCode(key string, length uint8, deterministic bool) string {
 
 	var code string
 	if length <= 5 {
-		code = hashFnv32ToBase62(key, length)
+		code = hashFnv32ToBase62(key, length, deterministic)
 	} else if length <= 8 {
-		code = hashFnv64ToBase62(key, length)
+		code = hashFnv64ToBase62(key, length, deterministic)
 	} else if length <= 40 {
 		code = hashSha256ToBase62(key, length, deterministic)
 	} else {
@@ -82,9 +83,9 @@ func GenerateHMACShortCode(key string, length uint8, deterministic bool, secret 
 
 	var code string
 	if length <= 5 {
-		code = hashHMACFnv32ToBase62(key, length, secret)
+		code = hashHMACFnv32ToBase62(key, length, deterministic, secret)
 	} else if length <= 8 {
-		code = hashHMACFnv64ToBase62(key, length, secret)
+		code = hashHMACFnv64ToBase62(key, length, deterministic, secret)
 	} else if length <= 40 {
 		code = hashHMACSHA256ToBase62(key, length, deterministic, secret)
 	} else {
@@ -101,7 +102,11 @@ func randomChar() string {
 
 // hashFnv32ToBase62
 // Length up to 6 characters
-func hashFnv32ToBase62(key string, length uint8) string {
+func hashFnv32ToBase62(key string, length uint8, deterministic bool) string {
+	if !deterministic {
+		key += strconv.FormatUint(rand.Uint64(), 16)
+	}
+
 	// FNV-1a 32-bit hash
 	h := fnv.New32a() // hash.Hash32
 	h.Write([]byte(key))
@@ -111,7 +116,11 @@ func hashFnv32ToBase62(key string, length uint8) string {
 
 // hashHMACFnv32ToBase62
 // Length up to 6 characters
-func hashHMACFnv32ToBase62(key string, length uint8, secret []byte) string {
+func hashHMACFnv32ToBase62(key string, length uint8, deterministic bool, secret []byte) string {
+	if !deterministic {
+		key += strconv.FormatUint(rand.Uint64(), 16)
+	}
+
 	// HMAC-SHA256 with FNV-1a 32-bit hash
 	mac := hmac.New(sha256.New, secret)
 	_, err := mac.Write([]byte(key))
@@ -157,7 +166,11 @@ func encodeUint64ToBase62(num uint64, length uint8, maxLength int) string {
 
 // hashFnv64ToBase62
 // Length up to 11 characters
-func hashFnv64ToBase62(key string, length uint8) string {
+func hashFnv64ToBase62(key string, length uint8, deterministic bool) string {
+	if !deterministic {
+		key += strconv.FormatUint(rand.Uint64(), 16)
+	}
+
 	// FNV-1a 64-bit hash
 	h := fnv.New64a() // hash.Hash64
 	h.Write([]byte(key))
@@ -167,7 +180,11 @@ func hashFnv64ToBase62(key string, length uint8) string {
 
 // hashHMACFnv64ToBase62
 // Length up to 11 characters
-func hashHMACFnv64ToBase62(key string, length uint8, secret []byte) string {
+func hashHMACFnv64ToBase62(key string, length uint8, deterministic bool, secret []byte) string {
+	if !deterministic {
+		key += strconv.FormatUint(rand.Uint64(), 16)
+	}
+
 	// HMAC-SHA256 with FNV-1a 64-bit hash
 	mac := hmac.New(sha256.New, secret)
 	_, err := mac.Write([]byte(key))

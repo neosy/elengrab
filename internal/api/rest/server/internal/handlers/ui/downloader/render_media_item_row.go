@@ -102,7 +102,7 @@ func (h *DownloaderHandlers) renderMediaItemRow(
 
 	if mediaInfo := params.downloadInfo.MediaInfo; mediaInfo != nil {
 		if mediaInfo.FormatType == dtypes.FormatTypeAudioOnly {
-			audioNoteIcon = icons.MediaAudioNoteIcon.FileRaw()
+			audioNoteIcon = icons.MediaAudioNoteIcon.FileHTML()
 		}
 
 		if params.downloadInfo.FileSize != nil && *params.downloadInfo.FileSize > 0 {
@@ -227,20 +227,20 @@ func (h *DownloaderHandlers) renderMediaItemRow(
 		IsDownloadEvent:        params.isDownloadEvent,
 		ResultRowStatusTitle:   params.downloadInfo.StatusText,
 
-		RefreshingIcon:            icons.DownloadRefreshingIcon.FileRaw(),
-		MetaUserNameSeparatorIcon: icons.DownloadMetaUserNameSeparatorIcon.FileRaw(),
+		RefreshingIcon:            icons.DownloadRefreshingIcon.FileHTML(),
+		MetaUserNameSeparatorIcon: icons.DownloadMetaUserNameSeparatorIcon.FileHTML(),
 
 		VisibilityIcon: visibility.Icon,
 
 		AudioNoteIcon: audioNoteIcon,
-		ShareLinkIcon: icons.MediaShareLinkIcon.FileRaw(),
-		WatchedIcon:   icons.MediaWatchedIcon.FileRaw(),
+		ShareLinkIcon: icons.MediaShareLinkIcon.FileHTML(),
+		WatchedIcon:   icons.MediaWatchedIcon.FileHTML(),
 
-		AddToQueueIcon: icons.MediaAddToQueueIcon.FileRaw(),
+		AddToQueueIcon: icons.MediaAddToQueueIcon.FileHTML(),
 
-		DownloaderResultItemSourceLinkIcon: icons.DownloadSourceLinkIcon.FileRaw(),
-		DownloaderResultItemStatusIcon:     icons.DownloaderIconByStatus(params.downloadInfo.Status).FileRaw(),
-		DownloaderResultItemDeleteIcon:     icons.DownloadDeleteIcon.FileRaw(),
+		DownloaderResultItemSourceLinkIcon: icons.DownloadSourceLinkIcon.FileHTML(),
+		DownloaderResultItemStatusIcon:     icons.DownloaderIconByStatus(params.downloadInfo.Status).FileHTML(),
+		DownloaderResultItemDeleteIcon:     icons.DownloadDeleteIcon.FileHTML(),
 
 		ResultRowFade:      params.ResultRowFade,
 		ResultMediaUrlFade: "",
@@ -251,7 +251,7 @@ func (h *DownloaderHandlers) renderMediaItemRow(
 
 	if params.downloadInfo.Status == dtypes.MediaDownloadStatusFailed {
 		data.DownloaderResultItemStatusFailedIcon = template.HTML(
-			icons.DownloadRepeatIcon.FileRaw(),
+			icons.DownloadRepeatIcon.FileHTML(),
 		)
 	}
 

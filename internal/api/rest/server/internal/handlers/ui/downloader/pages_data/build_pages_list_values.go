@@ -44,17 +44,17 @@ func BuildPagesListValues(
 	searchParamFilters := searchParam.QueryFilters()
 
 	return pages.PagesListValues{
-		HeaderActionsSearchButtonIcon:   icons.UserMenuSearchIcon.FileRaw(),
-		HeaderActionsDownloadButtonIcon: icons.UserMenuDownloadIcon.FileRaw(),
+		HeaderActionsSearchButtonIcon:   icons.UserMenuSearchIcon.FileHTML(),
+		HeaderActionsDownloadButtonIcon: icons.UserMenuDownloadIcon.FileHTML(),
 		HeaderActionsAvatarTitle:        userMenuAvatarTitle,
 
 		UserAvatar: pages.UserAvatar{
-			Icon:       icons.UserAvatarIconByType(authCtx.UserType()).FileRaw(),
+			Icon:       icons.UserAvatarIconByType(authCtx.UserType()).FileHTML(),
 			ActionMode: userAvatarActionMode,
 		},
 
 		ShowHistorySearch:   true,
-		SearchBackArrowIcon: icons.SearchBackArrowIcon.FileRaw(),
+		SearchBackArrowIcon: icons.SearchBackArrowIcon.FileHTML(),
 
 		HasCreateAccess:         downloader.CanCreateMediaDownload(authCtx),
 		HasWriteOperationAccess: downloader.HasWriteAccess(authCtx),
@@ -73,11 +73,11 @@ func BuildPagesListValues(
 		SearchParameters:     template.HTML(searchParam.EncodeShortQueryValue()),
 
 		VideoPreview: pages.VideoPreview{
-			SoundOnIcon:    icons.VideoPreviewSoundOnIcon.FileRaw(),
-			SoundOffIcon:   icons.VideoPreviewSoundOffIcon.FileRaw(),
-			PlayIcon:       icons.VideoPreviewPlayIcon.FileRaw(),
-			PauseIcon:      icons.VideoPreviewPauseIcon.FileRaw(),
-			AddToQueueIcon: icons.MediaAddToQueueIcon.FileRaw(),
+			SoundOnIcon:    icons.VideoPreviewSoundOnIcon.FileHTML(),
+			SoundOffIcon:   icons.VideoPreviewSoundOffIcon.FileHTML(),
+			PlayIcon:       icons.VideoPreviewPlayIcon.FileHTML(),
+			PauseIcon:      icons.VideoPreviewPauseIcon.FileHTML(),
+			AddToQueueIcon: icons.MediaAddToQueueIcon.FileHTML(),
 		},
 
 		UploadFileDialog:   mappers.MapUploadFileDialogValues(),

@@ -3,6 +3,13 @@
     --dialog-bg: var(--body-bg);
     --dialog-hover-bg: var(--body-hover-bg);
 
+    --dialog-logo-bg-gradient: linear-gradient(
+        135deg,
+        var(--dialog-logo-bg-start),
+        #ef4444 48%,
+        var(--dialog-logo-bg-end)
+    );
+
     --dialog-title-color: var(--text-primary);
     --dialog-text-color: #010202;
     --dialog-muted-color: #4250af;
@@ -141,9 +148,13 @@
 
 .modal-dialog__brand {
     display: flex;
-    align-items: center;
     gap: 12px;
+
     min-width: 0;
+
+    align-items: center;
+
+    font-size: 23px;
 }
 
 .modal-dialog__logo {
@@ -156,14 +167,9 @@
     border-radius: 9px;
 
     color: #ffffff;
-    background: linear-gradient(
-        135deg,
-        var(--dialog-logo-bg-start),
-        #ef4444 48%,
-        var(--dialog-logo-bg-end)
-    );
+    background: transparent;
 
-    font-size: 23px;
+    font-size: 24px;
     font-weight: 800;
     line-height: 1;
 }

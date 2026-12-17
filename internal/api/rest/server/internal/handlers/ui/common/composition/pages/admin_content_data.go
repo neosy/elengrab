@@ -59,13 +59,13 @@ type (
 
 func NewAdminIcons() *AdminIcons {
 	return &AdminIcons{
-		Users: icons.AdminUsersIcon.FileRaw(),
+		Users: icons.AdminUsersIcon.FileHTML(),
 	}
 }
 
 func NewAdminUserIcons() *AdminUserIcons {
 	return &AdminUserIcons{
-		UserEdit: icons.AdminUserEditIcon.FileRaw(),
+		UserEdit: icons.AdminUserEditIcon.FileHTML(),
 	}
 }
 

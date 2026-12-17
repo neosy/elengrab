@@ -30,6 +30,7 @@
 .share-link-dialog .modal-dialog__logo {
     color: var(--text-blue);
     background: transparent;
+    font-size: 32px;
 }
 
 .share-link-dialog .modal-dialog__title {
