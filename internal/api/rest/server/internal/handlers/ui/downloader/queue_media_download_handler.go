@@ -7,7 +7,7 @@ import (
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/policy"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/dto"
 	ddownload "github.com/neosy/elengrab/internal/domain/download"
-	nfasthttp "github.com/neosy/elengrab/internal/pkg/fasthttpx"
+	"github.com/neosy/elengrab/internal/pkg/fasthttpx"
 	"github.com/neosy/elengrab/internal/pkg/idcodec"
 	"github.com/valyala/fasthttp"
 )
@@ -15,19 +15,19 @@ import (
 func (h *DownloaderHandlers) QueueMediaDownloadByURLHandler(ctx *fasthttp.RequestCtx) {
 	authCtx, err := policy.ResolveUserOrFallback(ctx, h.appMode)
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, err)
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 
 	url := string(ctx.FormValue(formFieldMediaURLKey))
 	url = strings.TrimSpace(url)
 	if url == "" {
-		nfasthttp.WriteErrorx(ctx, apierrors.ErrURLIsRequired)
+		fasthttpx.WriteErrorx(ctx, apierrors.ErrURLIsRequired)
 		return
 	}
 
 	if err := h.validators.Validate.Var(url, "url"); err != nil {
-		nfasthttp.WriteErrorx(ctx, apierrors.ErrInvalidURL.Wrap(err))
+		fasthttpx.WriteErrorx(ctx, apierrors.ErrInvalidURL.Wrap(err))
 		return
 	}
 
@@ -49,12 +49,12 @@ func (h *DownloaderHandlers) QueueMediaDownloadByURLHandler(ctx *fasthttp.Reques
 		},
 	)
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, err)
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 
 	if scheduleResp == nil {
-		nfasthttp.WriteErrorx(ctx, apierrors.ErrEmptyResponse)
+		fasthttpx.WriteErrorx(ctx, apierrors.ErrEmptyResponse)
 		return
 	}
 
@@ -64,5 +64,5 @@ func (h *DownloaderHandlers) QueueMediaDownloadByURLHandler(ctx *fasthttp.Reques
 	}
 
 	ctx.SetStatusCode(fasthttp.StatusCreated)
-	nfasthttp.WriteResponse(ctx, dataResponse)
+	fasthttpx.WriteResponse(ctx, dataResponse)
 }

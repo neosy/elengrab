@@ -7,7 +7,7 @@ import (
 
 	errormw "github.com/neosy/elengrab/internal/api/rest/server/internal/middleware/error"
 	appenv "github.com/neosy/elengrab/internal/pkg/config/app_env"
-	nfasthttp "github.com/neosy/elengrab/internal/pkg/fasthttpx"
+	"github.com/neosy/elengrab/internal/pkg/fasthttpx"
 	"github.com/valyala/fasthttp"
 )
 
@@ -16,10 +16,10 @@ func (h *DownloaderHandlers) ErrorPageHandler(ctx *fasthttp.RequestCtx) {
 	var (
 		isDebugMode    bool
 		debugErrorData []byte
-		errorxResp     nfasthttp.WriteErrorxResponse
+		errorxResp     fasthttpx.WriteErrorxResponse
 	)
 
-	userValue, ok := ctx.UserValue(nfasthttp.AppConfigCtxKey).(appenv.AppEnv)
+	userValue, ok := ctx.UserValue(fasthttpx.AppConfigCtxKey).(appenv.AppEnv)
 	if ok {
 		switch userValue {
 		case appenv.AppEnvDevelop, appenv.AppEnvLocal, appenv.AppEnvTest:
@@ -29,7 +29,7 @@ func (h *DownloaderHandlers) ErrorPageHandler(ctx *fasthttp.RequestCtx) {
 
 	errorText, _ := ctx.UserValue(errormw.ErrorTextKey).(string)
 	if isDebugMode {
-		errorxResp, ok = ctx.UserValue(errormw.ErrorxResponseKey).(nfasthttp.WriteErrorxResponse)
+		errorxResp, ok = ctx.UserValue(errormw.ErrorxResponseKey).(fasthttpx.WriteErrorxResponse)
 		if ok {
 			data, err := json.MarshalIndent(errorxResp, "", " ")
 			if err == nil {

@@ -6,7 +6,6 @@ import (
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/helper"
 	ucdto "github.com/neosy/elengrab/internal/app/usecases/dto"
 	"github.com/neosy/elengrab/internal/pkg/fasthttpx"
-	nfasthttp "github.com/neosy/elengrab/internal/pkg/fasthttpx"
 	"github.com/neosy/elengrab/internal/pkg/idcodec"
 	"github.com/valyala/fasthttp"
 )
@@ -14,7 +13,7 @@ import (
 func (h *DownloaderHandlers) DeleteShortLinkHandler(ctx *fasthttp.RequestCtx) {
 	authCtx, err := policy.ResolveUserOrFallback(ctx, h.appMode)
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, err)
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 
@@ -35,7 +34,7 @@ func (h *DownloaderHandlers) DeleteShortLinkHandler(ctx *fasthttp.RequestCtx) {
 		helper.BuildMediaDownloadItemURL(ctx, downloadID),
 	)
 	if err != nil {
-		nfasthttp.WriteErrorx(ctx, err)
+		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
 
@@ -49,5 +48,5 @@ func (h *DownloaderHandlers) DeleteShortLinkHandler(ctx *fasthttp.RequestCtx) {
 		DownloadID: idcodec.EncodeUUIDBase64URL(downloadID),
 	}
 
-	nfasthttp.WriteResponse(ctx, resp)
+	fasthttpx.WriteResponse(ctx, resp)
 }
