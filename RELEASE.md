@@ -1,6 +1,6 @@
 # Releases
 
-## v0.30.0 — 2026-12-15
+## v0.30.0 — 2026-12-18
 
 ### ✨ Features
 - Added support for sharing media files with Elengrab PWA on Android. [L225]
@@ -32,6 +32,7 @@
 
 ### 🔄 Changed
 - Changed duplicate removal to preserve the first registered file and remove subsequent duplicates. [L229]
+- Restricted short link creation to users with full access. [L238]
 
 ### 🧩 Refactor
 - Added warning logs to the PWA share target handler to improve error diagnostics.
