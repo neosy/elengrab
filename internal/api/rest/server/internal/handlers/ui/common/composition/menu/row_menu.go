@@ -116,8 +116,9 @@ var rowMenuActions = []rowMenuAction{
 			Placeholder: RowMenuActionItemIDKey,
 		},
 
-		icon:            icons.DownloaderRowMenuCopyLinkIcon,
-		visibleStatuses: dtypes.MediaDownloadCompletedStatuses(),
+		icon:              icons.DownloaderRowMenuCopyLinkIcon,
+		visibleStatuses:   dtypes.MediaDownloadCompletedStatuses(),
+		requireEditAccess: true,
 	},
 
 	{

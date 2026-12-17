@@ -19,7 +19,7 @@ func (h *DownloaderHandlers) CreateShortLinkHandler(ctx *fasthttp.RequestCtx) {
 		return
 	}
 
-	err = h.downloader.ValidateDownloadVisibilityAccess(ctx, authCtx, downloadID)
+	err = h.downloader.ValidateDownloadEditAccess(ctx, authCtx, downloadID)
 	if err != nil {
 		fasthttpx.WriteErrorx(ctx, err)
 		return
