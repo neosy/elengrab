@@ -29,6 +29,7 @@
   - Kept the element in the DOM and toggled its visibility.
   - Disabled action buttons when no items are available.
 - Opened the video player in minimized mode in place of the active audio player when selecting a video. [L234]
+- Unified circular action button styles in dialogs.
 
 ### 🔄 Changed
 - Changed duplicate removal to preserve the first registered file and remove subsequent duplicates. [L229]

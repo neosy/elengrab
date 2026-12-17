@@ -181,9 +181,9 @@
     text-overflow: ellipsis;
 }
 
-/* Close button */
+/* Round button */
 
-.modal-dialog__close {
+.modal-dialog__round-button {
     display: grid;
     place-items: center;
     flex: 0 0 40px;
@@ -205,17 +205,17 @@
         transform 0.5s ease;
 }
 
-.modal-dialog__close:hover {
+.modal-dialog__round-button:hover {
     color: var(--dialog-close-hover-color);
     background: var(--dialog-close-hover-bg);
 }
 
-.modal-dialog__close:focus-visible {
+.modal-dialog__round-button:focus-visible {
     outline: 2px solid var(--dialog-link-color);
     outline-offset: 2px;
 }
 
-.modal-dialog__close svg {
+.modal-dialog__round-button svg {
     width: 20px;
     height: 20px;
     fill: none;
