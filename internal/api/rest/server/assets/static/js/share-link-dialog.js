@@ -1,3 +1,5 @@
+import * as notify from "./notifications.js";
+
 const CLASS_NAMES = {
     title: "modal-dialog__title",
     name: "modal-dialog__value",
@@ -202,7 +204,22 @@ function resetDialog(ctx) {
 function handleDateInput(element, placeholder, maxLength) {
     const value = element.textContent.replace(/\D/g, "").slice(0, maxLength);
 
-    element.textContent = value || placeholder;
+    if (element.textContent !== value) {
+        element.textContent = value || placeholder;
+    }
+}
+
+function isDateBeforeOrEqualToday(value) {
+    const date = parseDate(value);
+
+    if (!date) {
+        return true;
+    }
+
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+    return date <= today;
 }
 
 /* ------------------------------------------------------------------ */
@@ -213,21 +230,28 @@ function bindEvents(ctx) {
     const { dialog, elements, state } = ctx;
 
     elements.submitButton.addEventListener("click", () => {
-        const expiresAt = getDate(ctx);
+        const { dateParts } = elements;
 
-        if (
-            Object.values(elements.dateParts).some((element) =>
-                element.textContent === TEXTS.dateParts[
-                    element.dataset.datePart
-                ]
-            )
-        ) {
+        const isDateEmpty = Object.values(dateParts).every((element) =>
+            element.textContent === TEXTS.dateParts[element.dataset.datePart]
+        );
+
+        if (isDateEmpty) {
             dialog.close(DIALOG_RESULTS.ok);
             return;
         }
 
+        const expiresAt = getDate(ctx);
+
         if (!expiresAt) {
-            elements.dateParts.day.focus();
+            notify.show("Please enter a valid expiration date", notify.notifyType.ERROR);
+            dateParts.day.focus();
+            return;
+        }
+
+        if (isDateBeforeOrEqualToday(expiresAt)) {
+            notify.show("Expiration date must be at least one day in the future", notify.notifyType.ERROR);
+            dateParts.day.focus();
             return;
         }
 
