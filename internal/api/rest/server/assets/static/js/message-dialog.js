@@ -1,3 +1,6 @@
+import * as common from "./common.js";
+import { ICONS_ID } from "./constants.js";
+
 const TEXTS = {
     titleDefault: "Information",
     okDefault: "OK",
@@ -23,6 +26,7 @@ let dialogContext = null;
  */
 function getDomElements(dialog) {
     const elements = {
+        logo: dialog.querySelector(".modal-dialog__logo"),
         title: dialog.querySelector("#message-dialog-title"),
         content: dialog.querySelector("#message-dialog-content"),
         closeButton: dialog.querySelector("[data-dialog-close]"),
@@ -97,9 +101,21 @@ export function initMessageDialog() {
 }
 
 /**
+ * Reset message dialog content and state.
+ * @param {Object} elements
+ */
+function resetMessageDialog(elements) {
+    elements.title.textContent = TEXTS.titleDefault;
+    elements.content.replaceChildren();
+    elements.logo.replaceChildren();
+    elements.okButton.textContent = TEXTS.okDefault;
+}
+
+/**
  * Open message dialog
  * @param {Object} [options]
  * @param {"info"|"warning"|"error"} [options.type="info"] - Message type.
+ * @param {string} [options.iconId] - SVG symbol ID.
  * @param {string} [options.title="Information"]
  * @param {string|HTMLElement} [options.content] - Dialog content.
  * @param {boolean} [options.html=false] - Render content as HTML.
@@ -117,6 +133,8 @@ export async function showMessageDialog(options = {}) {
         return { result: DIALOG_RESULTS.cancel };
     }
 
+    resetMessageDialog(elements);
+
     const type = Object.hasOwn(DIALOG_TYPES, options.type)
         ? options.type
         : DIALOG_TYPES.info;
@@ -130,6 +148,22 @@ export async function showMessageDialog(options = {}) {
 
     elements.title.textContent = options.title ?? TEXTS.titleDefault;
     elements.okButton.textContent = options.okText ?? TEXTS.okDefault;
+
+    if (options.iconId) {
+        common.setSVGIcon(elements.logo, options.iconId);
+    } else {
+        switch (type) {
+        case DIALOG_TYPES.info:
+            common.setSVGIcon(elements.logo, ICONS_ID.info);
+            break;
+        case DIALOG_TYPES.warning:
+            common.setSVGIcon(elements.logo, ICONS_ID.warning);
+            break;
+        case DIALOG_TYPES.error:
+            common.setSVGIcon(elements.logo, ICONS_ID.error);
+            break;
+        }
+    }
 
     const content = options.content ?? "";
 
@@ -202,6 +236,7 @@ export async function showLinkSharedDialog(url) {
     try {
         await showMessageDialog({
             type: "info",
+            iconId: ICONS_ID.linkSingleHorizontal,
             title: "Link shared",
             content,
         });

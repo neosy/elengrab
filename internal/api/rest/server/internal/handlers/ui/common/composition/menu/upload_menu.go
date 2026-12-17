@@ -97,7 +97,7 @@ func UploadMenuActions(userLogin string, hasCreateAccess bool) []uploadMenuActio
 		}
 
 		if action.icon != nil {
-			action.IconSvg = action.icon.FileRaw()
+			action.IconSvg = action.icon.FileHTML()
 		}
 
 		actions = append(actions, action)

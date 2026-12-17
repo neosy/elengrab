@@ -12,6 +12,7 @@ var (
 )
 
 type Icon struct {
+	iconId   string
 	key      string
 	fileName string
 }
@@ -20,6 +21,7 @@ func newIcon(key, fileName string) Icon {
 	iconFileNamesByKey[key] = fileName
 
 	return Icon{
+		iconId:   keyToId(key),
 		key:      key,
 		fileName: fileName,
 	}
@@ -37,8 +39,12 @@ func (icon Icon) FileName() string {
 	return icon.fileName
 }
 
-func (icon Icon) FileRaw() template.HTML {
-	return FileRaw(icon.fileName, iconsDir)
+func (icon Icon) FileRaw() []byte {
+	return FileRaw(icon.iconId, icon.fileName, iconsDir)
+}
+
+func (icon Icon) FileHTML() template.HTML {
+	return FileHTML(icon.iconId, icon.fileName, iconsDir)
 }
 
 func (icon *Icon) URLPath() string {
@@ -47,4 +53,8 @@ func (icon *Icon) URLPath() string {
 
 func FileNamesByKey() map[string]string {
 	return iconFileNamesByKey
+}
+
+func (icon *Icon) svgSymbolRaw() []byte {
+	return readIcon(icon.iconId, icon.fileName, iconsDir).symbol
 }
