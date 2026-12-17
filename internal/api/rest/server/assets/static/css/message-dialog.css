@@ -106,30 +106,6 @@
     border-color: var(--dialog-field-focus-border-color);
 }
 
-.modal-dialog__copy-button {
-    display: grid;
-    flex: 0 0 40px;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    color: var(--dialog-text-color);
-    background: transparent;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-.modal-dialog__copy-button svg {
-    width: 20px;
-    height: 20px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
 .modal-dialog__copy-button svg:first-child {
     display: block;
 }
