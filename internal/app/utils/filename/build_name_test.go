@@ -3,8 +3,8 @@ package filename
 import (
 	"strings"
 	"testing"
+	"uuid"
 
-	"github.com/google/uuid"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
 )
 

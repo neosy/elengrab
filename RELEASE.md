@@ -42,6 +42,9 @@
 - Fixed Shorts detection for videos with rotation metadata by extracting and storing video rotation.
 - Fixed request timeout and body size limits for PWA share target uploads.
 
+### ⚙️ Config
+- Removed the default 180-day expiration period for short links. Short links no longer expire by default.
+
 ---
 
 ## v0.29.3 — 2026-12-08

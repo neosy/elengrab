@@ -90,8 +90,8 @@ type ElengrabShortLink struct {
 	// Length of generated short link identifiers.
 	Length uint8 `env:"LENGTH" envDefault:"6"`
 
-	// Lifetime of generated short links in days.
-	TTLDays uint16 `env:"TTL_DAYS" envDefault:"180"`
+	// Lifetime of generated short links in days (0 = unlimited).
+	TTLDays uint16 `env:"TTL_DAYS" envDefault:"0"`
 }
 
 // ElengrabUploadConfig holds the settings for uploading media files from the user's device.

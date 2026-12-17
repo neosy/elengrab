@@ -26,7 +26,7 @@ func (m *Mappers) MapDownloadDomainToEntity(download *ddownload.MediaDownload) (
 
 	var downloadedAt *string
 	if download.DownloadedAt != nil {
-		downloadedAt = uptr.String(download.DownloadedAt.Format(dbutils.SQLiteDateTimeFormat))
+		downloadedAt = uptr.String(download.DownloadedAt.UTC().Format(dbutils.SQLiteDateTimeFormat))
 	}
 
 	var channelID *string
@@ -118,7 +118,7 @@ func (m *Mappers) MapDownloadEntityToDomain(
 		if err != nil {
 			return nil, err
 		}
-		downloadedAt = &t
+		downloadedAt = new(t.UTC())
 	}
 
 	visibility, err := dtypes.ParseMediaVisibility(eDownload.Visibility)
