@@ -27,7 +27,6 @@ import (
 	pstorage "github.com/neosy/elengrab/internal/ports/storage"
 	inmemoryrep "github.com/neosy/elengrab/internal/repository/in_memory"
 	sqliterep "github.com/neosy/elengrab/internal/repository/sqlite"
-	sqlitetypes "github.com/neosy/elengrab/internal/repository/sqlite/types"
 )
 
 const (
@@ -462,74 +461,21 @@ func (a *Application) cookiesDir() string {
 }
 
 func (a *Application) initSQLiteRepositories() (*sqliterep.Repositories, error) {
-	var err error
-
 	// Initialize SQLite database
 	sqliteDir := absPath(a.cfg.Elengrab.RootDir, a.cfg.SQLite.DataDir)
-	a.dbAuth, err = newDB(a.logger, sqliterep.AuthSchema.Path(sqliteDir))
+	dbEntries, err := sqliterep.NewDBEntries(a.logger, sqliteDir)
 	if err != nil {
 		return nil, err
 	}
-
-	a.dbMain, err = newDB(a.logger, sqliterep.MainSchema.Path(sqliteDir))
-	if err != nil {
-		return nil, err
-	}
-
-	a.dbMedia, err = newDB(a.logger, sqliterep.MediaSchema.Path(sqliteDir))
-	if err != nil {
-		return nil, err
-	}
-
-	a.dbLink, err = newDB(a.logger, sqliterep.LinkSchema.Path(sqliteDir))
-	if err != nil {
-		return nil, err
-	}
-
-	a.dbWatchEvent, err = newDB(a.logger, sqliterep.WatchEventSchema.Path(sqliteDir))
-	if err != nil {
-		return nil, err
-	}
-
-	a.dbSearchIndex, err = newDB(a.logger, sqliterep.SearchIndexSchema.Path(sqliteDir))
-	if err != nil {
-		return nil, err
-	}
-
-	var (
-		authEntry        = sqlitetypes.NewDBEntry(sqliterep.AuthSchema, a.dbAuth)
-		mainEntry        = sqlitetypes.NewDBEntry(sqliterep.MainSchema, a.dbMain)
-		mediaEntry       = sqlitetypes.NewDBEntry(sqliterep.MediaSchema, a.dbMedia)
-		linkEntry        = sqlitetypes.NewDBEntry(sqliterep.LinkSchema, a.dbLink)
-		watchEventEntry  = sqlitetypes.NewDBEntry(sqliterep.WatchEventSchema, a.dbWatchEvent)
-		searchIndexEntry = sqlitetypes.NewDBEntry(sqliterep.SearchIndexSchema, a.dbSearchIndex)
-
-		entries = []persistence.DBEntry{
-			authEntry,
-			mainEntry,
-			mediaEntry,
-			linkEntry,
-			watchEventEntry,
-			searchIndexEntry,
-		}
-	)
 
 	// Apply all up migrations
-	err = applyMigrations(
-		a.logger, a.cfg,
-		authEntry,
-		mainEntry,
-		mediaEntry,
-		linkEntry,
-		watchEventEntry,
-		searchIndexEntry,
-	)
+	err = applyMigrations(a.logger, a.cfg, dbEntries.List())
 	if err != nil {
 		return nil, err
 	}
 
 	// Create SQLite repositories
-	return sqliterep.New(entries), nil
+	return sqliterep.New(dbEntries.List()), nil
 }
 
 func (a *Application) initInMemoryRepositories() *inmemoryrep.Repositories {

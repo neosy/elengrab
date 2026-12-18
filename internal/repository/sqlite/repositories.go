@@ -7,6 +7,7 @@ import (
 	"github.com/neosy/elengrab/internal/repository/sqlite/link"
 	"github.com/neosy/elengrab/internal/repository/sqlite/media"
 	searchindex "github.com/neosy/elengrab/internal/repository/sqlite/search_index"
+	"github.com/neosy/elengrab/internal/repository/sqlite/sqlutil"
 	"github.com/neosy/elengrab/internal/repository/sqlite/types"
 	watchevent "github.com/neosy/elengrab/internal/repository/sqlite/watch_event"
 )
@@ -119,4 +120,32 @@ func (r *Repositories) SchemasByName() map[string]persistence.DBSchema {
 
 func (r *Repositories) EntriesByName() map[string]persistence.DBEntry {
 	return r.dbRegistry.EntriesByName()
+}
+
+func (r *Repositories) CloseAllDB() {
+	for _, entry := range r.EntriesByName() {
+		sqlutil.CloseDB(entry.DB())
+	}
+}
+
+func (r *Repositories) FlushWAL() error {
+	for _, entry := range r.EntriesByName() {
+		err := sqlutil.FlushWAL(entry.DB())
+		if err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (r *Repositories) FlushAndTruncateWAL() error {
+	for _, entry := range r.EntriesByName() {
+		err := sqlutil.FlushAndTruncateWAL(entry.DB())
+		if err != nil {
+			return err
+		}
+	}
+
+	return nil
 }
