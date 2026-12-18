@@ -1,0 +1,58 @@
+package sharelink
+
+import (
+	"context"
+
+	"github.com/neosy/elengrab/internal/app/usecases/dto"
+)
+
+func (u *shareLink) GetOrCreateShortLink(ctx context.Context, req dto.CreateShortLinkRequest) (string, error) {
+	linkCode := u.generateShortCode(req.URL)
+
+	link, err := u.findValidLastLinkByCode(ctx, linkCode)
+	if err != nil {
+		return "", err
+	}
+
+	if link != nil {
+		return u.shareURL(link.ShortCode), nil
+	}
+
+	link, err = u.createLink(ctx,
+		createLinkRequest{
+			url:           req.URL,
+			linkCode:      linkCode,
+			ttl:           u.options.ShortLinkTTL,
+			deterministic: true,
+		},
+	)
+	if err != nil {
+		return "", err
+	}
+
+	share, err := u.share.FindByLinkID(ctx, link.LinkID)
+	if err != nil {
+		u.link.SoftDelete(ctx, link.LinkID)
+		return "", err
+	}
+
+	shareURL := u.shareURL(link.ShortCode)
+
+	if share != nil {
+		return shareURL, nil
+	}
+
+	share, err = u.mappers.MapCreateShortLinkRequestToShare(req, link.LinkID)
+	if err != nil {
+		u.link.SoftDelete(ctx, link.LinkID)
+		return "", err
+	}
+
+	err = u.share.Save(ctx, share)
+	if err != nil {
+		u.link.SoftDelete(ctx, link.LinkID)
+		return "", err
+	}
+
+	return shareURL, nil
+}

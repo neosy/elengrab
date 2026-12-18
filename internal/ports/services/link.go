@@ -12,7 +12,7 @@ type LinkClickRequest struct {
 	Referrer  *string
 }
 
-type LinkCreateRequest struct {
+type CreateLinkRequest struct {
 	OriginalURL    string
 	LinkCodeLength *uint8
 	MatchLinkURL   bool

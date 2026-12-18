@@ -10,4 +10,5 @@ func (m *migrations) initMigrations() {
 	m.Add("07_fill_download_code", m.fillDownloadCode)
 	m.Add("08_update_search_index", m.updateSearchIndex)
 	m.Add("09_update_source_type_search_index", m.updateSourceTypeInSearchIndex)
+	m.Add("10_fill_shares_from_links", m.fillSharesFromLinks)
 }

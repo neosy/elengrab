@@ -15,6 +15,9 @@ const (
 
 	QueryFilterNameSearchQuery QueryFilterName = "searchQuery"
 	QueryFilterNameDownloadIDs QueryFilterName = "downloadIDs"
+
+	QueryFilterNameResourceType QueryFilterName = "resourceType"
+	QueryFilterNameResourceID   QueryFilterName = "resourceId"
 )
 
 var (

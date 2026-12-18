@@ -7,6 +7,11 @@ import (
 	"github.com/neosy/elengrab/internal/repository/sqlite/sqlutil"
 )
 
+type schemaEntryPair struct {
+	schema  persistence.DBSchema
+	dbEntry *persistence.DBEntry
+}
+
 type dbEntries struct {
 	Auth        persistence.DBEntry
 	Main        persistence.DBEntry
@@ -16,12 +21,8 @@ type dbEntries struct {
 	SearchIndex persistence.DBEntry
 	Sharing     persistence.DBEntry
 
-	list []persistence.DBEntry
-}
-
-type schemaEntryPair struct {
-	schema  persistence.DBSchema
-	dbEntry *persistence.DBEntry
+	list      []persistence.DBEntry
+	byNameMap map[string]persistence.DBEntry
 }
 
 func (e *dbEntries) schemaEntryPairs() []schemaEntryPair {
@@ -37,7 +38,9 @@ func (e *dbEntries) schemaEntryPairs() []schemaEntryPair {
 }
 
 func NewDBEntries(logger *slog.Logger, dbDir string) (*dbEntries, error) {
-	entries := &dbEntries{}
+	entries := &dbEntries{
+		byNameMap: make(map[string]persistence.DBEntry),
+	}
 
 	schemaEntryPairs := entries.schemaEntryPairs()
 
@@ -50,6 +53,7 @@ func NewDBEntries(logger *slog.Logger, dbDir string) (*dbEntries, error) {
 
 		*pair.dbEntry = entry
 		entries.list = append(entries.list, entry)
+		entries.byNameMap[entry.DBName()] = entry
 	}
 
 	return entries, nil

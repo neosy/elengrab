@@ -381,6 +381,79 @@ func (r *LinkRepository) ExistsActiveShortCode(ctx context.Context, shortCode st
 	return true, nil
 }
 
+func (r *LinkRepository) iterateAll(ctx context.Context, fn func(*dlink.Link) error) error {
+	var eLink elink.Link
+
+	sqlWhere := squirrel.And{}
+
+	for name, filter := range r.queryOptions.Filters {
+		if name != "" {
+			sqlWhere = append(sqlWhere, filter.PrepareForSql().SqlCondition())
+		}
+	}
+
+	sqlWhere = r.applyDeletedFilter(sqlWhere)
+
+	var orderBys dbutils.OrderByList
+
+	if len(r.queryOptions.OrderBys) > 0 {
+		orderBys = append(orderBys, r.queryOptions.OrderBys...)
+	}
+
+	if len(orderBys) == 0 {
+		orderBys = dbutils.SortBy(eLink.FieldName(&eLink.CreatedAt), dbutils.OrderAscending).List()
+	}
+
+	qb := squirrel.Select(eLink.QueryFields()...).
+		From(eLink.TableName()).
+		Where(sqlWhere).
+		OrderBy(orderBys.Query()).
+		PlaceholderFormat(squirrel.Dollar)
+
+	if r.queryOptions.Limit != nil && *r.queryOptions.Limit > 0 {
+		qb = qb.Limit(*r.queryOptions.Limit)
+	}
+
+	sqlQuery, args, err := qb.ToSql()
+
+	if err != nil {
+		return fmt.Errorf("error generating SQL: %v", err)
+	}
+
+	// Execute the query
+	db := dbexec.Resolve(ctx, r.dbEntry)
+	rows, err := db.QueryContext(ctx, sqlQuery, args...)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+
+	if rows != nil {
+		for rows.Next() {
+			err := rows.Scan(eLink.FieldPointers()...)
+			if err != nil {
+				return err
+			}
+
+			link, err := r.mappers.MapLinkEntityToDomain(&eLink)
+			if err != nil {
+				return err
+			}
+
+			err = fn(link)
+			if err != nil {
+				return err
+			}
+		}
+	}
+
+	return nil
+}
+
+func (r *LinkRepository) IterateAll(ctx context.Context, fn func(*dlink.Link) error) error {
+	return r.iterateAll(ctx, fn)
+}
+
 func (r *LinkRepository) CountByOriginalURL(ctx context.Context, url string) (int, error) {
 	var eLink elink.Link
 

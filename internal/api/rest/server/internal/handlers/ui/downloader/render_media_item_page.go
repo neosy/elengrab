@@ -249,7 +249,7 @@ func (h *DownloaderHandlers) renderMediaItemPage(
 		)
 	}
 
-	shortURL, _ := h.linkWeb.FindLastShortURL(
+	shortURL, _ := h.shareLink.FindLastShortURL(
 		ctx,
 		helper.BuildMediaDownloadItemURL(ctx, downloadInfo.DownloadID),
 	)

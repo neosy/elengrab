@@ -19,10 +19,10 @@ type Share struct {
 	LinkID uuid.UUID `db:"link_id"`
 
 	// Type of the shared resource (e.g. download, playlist).
-	ResourceType string `db:"resource_type"`
+	ResourceType string `db:"resource_type" pfield:"resourceType"`
 
 	// Identifier of the shared resource.
-	ResourceID uuid.UUID `db:"resource_id"`
+	ResourceID uuid.UUID `db:"resource_id" pfield:"resourceId"`
 
 	// ID of the user who created the share.
 	OwnerID *uuid.UUID `db:"owner_id"`

@@ -44,6 +44,7 @@ func NewMigrations(
 
 			DownloadMigration: dlmigration.NewDownloadMigration(logger, downloadMigrationRepo),
 			Thumbnail:         deps.Usecases.Thumbnail,
+			ShareLink: deps.Usecases.ShareLink,
 		},
 
 		services: services,

@@ -11,7 +11,7 @@ import (
 	"github.com/neosy/elengrab/internal/pkg/errorx/exceptionx"
 )
 
-func (u *link) Create(ctx context.Context, req *dto.LinkCreateRequest) (*dlink.Link, error) {
+func (u *link) Create(ctx context.Context, req *dto.CreateLinkRequest) (*dlink.Link, error) {
 	if req == nil {
 		return nil, linkerr.ErrFunctionNilParameter
 	}
@@ -28,7 +28,7 @@ func (u *link) Create(ctx context.Context, req *dto.LinkCreateRequest) (*dlink.L
 	}
 
 	// Transform the incoming request into a domain model
-	link := u.mappers.MapLinkCreateRequestDtoToDomain(req)
+	link := u.mappers.MapCreateLinkRequestDtoToDomain(req)
 
 	// Set the default link code length from the configuration
 	linkCodeLength := u.options.LinkCodeLength
@@ -51,7 +51,7 @@ func (u *link) Create(ctx context.Context, req *dto.LinkCreateRequest) (*dlink.L
 	return link, err
 }
 
-func (u *link) validateCreateRequestFields(req *dto.LinkCreateRequest) error {
+func (u *link) validateCreateRequestFields(req *dto.CreateLinkRequest) error {
 	if req.OriginalURL == "" {
 		u.logger.Error(
 			"The originalURL field is empty.",

@@ -70,6 +70,10 @@ func (u *Link) GetLastByLinkCode(ctx context.Context, linkCode string) (*dlink.L
 	return link, nil
 }
 
+func (u *Link) IterateAll(ctx context.Context, fn func(*dlink.Link) error) error {
+	return u.linkRepo().IterateAll(ctx, fn)
+}
+
 func (u *Link) CountByOriginalURL(ctx context.Context, url string) (int, error) {
 	return u.linkRepo().CountByOriginalURL(ctx, url)
 }

@@ -1,4 +1,4 @@
-package linkweb
+package sharelink
 
 import (
 	"context"
@@ -6,7 +6,7 @@ import (
 	dlink "github.com/neosy/elengrab/internal/domain/link"
 )
 
-func (u *linkWeb) ResolveShortLinkByURL(ctx context.Context, url string) (*dlink.Link, error) {
+func (u *shareLink) ResolveShortLinkByURL(ctx context.Context, url string) (*dlink.Link, error) {
 	shortCode := u.generateShortCode(url)
 	return u.link.ResolveLinkCode(ctx, shortCode)
 }
