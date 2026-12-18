@@ -5,6 +5,9 @@ import (
 	"time"
 
 	"github.com/neosy/elengrab/internal/app/usecases/link"
+	"github.com/neosy/elengrab/internal/app/usecases/link_web/internal/share"
+	"github.com/neosy/elengrab/internal/app/usecases/link_web/mappers"
+	"github.com/neosy/elengrab/internal/ports/persistence"
 )
 
 const (
@@ -14,6 +17,9 @@ const (
 type Dependencies struct {
 	// Services
 	Link link.Link
+
+	// Repositories
+	ShareRepo persistence.ShareRepositoryFactory
 }
 
 type Options struct {
@@ -25,10 +31,14 @@ type Options struct {
 }
 
 type linkWeb struct {
-	logger *slog.Logger
+	logger  *slog.Logger
+	mappers *mappers.Mappers
 
 	// services
 	link link.Link
+
+	// usecases
+	share *share.Share
 
 	// options
 	options Options
@@ -40,10 +50,14 @@ func NewLinkWeb(logger *slog.Logger, deps Dependencies, options Options) *linkWe
 	}
 
 	return &linkWeb{
-		logger: logger,
+		logger:  logger,
+		mappers: mappers.NewMappers(),
 
 		// services
 		link: deps.Link,
+
+		// usecases
+		share: share.NewShare(logger, deps.ShareRepo),
 
 		// options
 		options: options,

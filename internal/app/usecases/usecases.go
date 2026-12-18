@@ -78,6 +78,7 @@ type DepRepositories struct {
 	MediaDownload         persistence.MediaDownloadRepositoryFactory
 	DownloadTask          persistence.DownloadTaskRepositoryFactory
 	MediaProcessingTask   persistence.MediaProcessingTaskRepositoryFactory
+	Share                 persistence.ShareRepositoryFactory
 
 	MediaWatchEvent        persistence.MediaWatchEventRepositoryFactory
 	MediaUserWatchChunk    persistence.MediaUserWatchChunkRepositoryFactory
@@ -234,7 +235,12 @@ func NewUsecases(ctx context.Context, logger *slog.Logger, deps *Dependencies, o
 		Link: link,
 		LinkWeb: linkweb.NewLinkWeb(
 			logger,
-			linkweb.Dependencies{Link: link},
+			linkweb.Dependencies{
+				Link: link,
+
+				// Repositories
+				ShareRepo: deps.Repositories.Share,
+			},
 			linkweb.Options{
 				BaseShareURL:    options.BaseShareURL,
 				BaseShortURL:    options.BaseShortURL,
