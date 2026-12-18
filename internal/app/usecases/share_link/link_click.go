@@ -1,4 +1,4 @@
-package linkweb
+package sharelink
 
 import (
 	"context"
@@ -8,7 +8,7 @@ import (
 	"github.com/neosy/elengrab/internal/pkg/errorx"
 )
 
-func (u *linkWeb) Click(
+func (u *shareLink) Click(
 	ctx context.Context,
 	linkURL string,
 	ipAddress string,

@@ -9,6 +9,7 @@ import (
 	processingtask "github.com/neosy/elengrab/internal/app/usecases/downloader/internal/processing_task"
 	searchindex "github.com/neosy/elengrab/internal/app/usecases/downloader/internal/search_index"
 	"github.com/neosy/elengrab/internal/app/usecases/mappers"
+	sharelink "github.com/neosy/elengrab/internal/app/usecases/share_link"
 	"github.com/neosy/elengrab/internal/app/usecases/thumbnail"
 	"github.com/neosy/elengrab/internal/ports/persistence"
 )
@@ -33,6 +34,7 @@ type MediaDownload struct {
 
 	// usecases
 	thumbnail thumbnail.Thumbnail
+	shareLink sharelink.ShareLink
 }
 
 func NewMediaDownload(
@@ -55,6 +57,7 @@ func NewMediaDownload(
 
 	// usecases
 	thumbnail thumbnail.Thumbnail,
+	shareLink sharelink.ShareLink,
 ) *MediaDownload {
 	return &MediaDownload{
 		logger: logger,
@@ -76,5 +79,6 @@ func NewMediaDownload(
 
 		// usecases
 		thumbnail: thumbnail,
+		shareLink: shareLink,
 	}
 }

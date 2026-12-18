@@ -9,7 +9,7 @@ import (
 
 	"github.com/neosy/elengrab/internal/app/usecases/downloader"
 	ucdto "github.com/neosy/elengrab/internal/app/usecases/dto"
-	linkweb "github.com/neosy/elengrab/internal/app/usecases/link_web"
+	sharelink "github.com/neosy/elengrab/internal/app/usecases/share_link"
 	dauth "github.com/neosy/elengrab/internal/domain/auth"
 	dsse "github.com/neosy/elengrab/internal/domain/types/sse"
 	"github.com/neosy/elengrab/internal/ports/persistence"
@@ -37,7 +37,7 @@ type SSEHandler struct {
 
 	// Usecases
 	downloader downloader.DownloaderAPI
-	linkWeb    linkweb.LinkWeb
+	shareLink  sharelink.ShareLink
 
 	renderMediaItemRowPlaceholder renderMediaItemRowPlaceholderFunc
 	renderMediaItemRow            renderMediaItemRowFunc
@@ -48,7 +48,7 @@ func NewSSEHandler(
 
 	eventLogCacheRepo persistence.SSEEventLogCacheRepository,
 	downloader downloader.DownloaderAPI,
-	linkWeb linkweb.LinkWeb,
+	shareLink sharelink.ShareLink,
 
 	renderMediaItemRowPlaceholder renderMediaItemRowPlaceholderFunc,
 	renderMediaItemRow renderMediaItemRowFunc,
@@ -58,7 +58,7 @@ func NewSSEHandler(
 
 		eventLogCacheRepo: eventLogCacheRepo,
 		downloader:        downloader,
-		linkWeb:           linkWeb,
+		shareLink:         shareLink,
 
 		renderMediaItemRowPlaceholder: renderMediaItemRowPlaceholder,
 		renderMediaItemRow:            renderMediaItemRow,

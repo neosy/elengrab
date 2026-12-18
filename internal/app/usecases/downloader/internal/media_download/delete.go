@@ -125,6 +125,7 @@ func (uc *MediaDownload) hardDeleteDependencies(ctx context.Context, download *d
 	go func() {
 		uc.searchIndex.HardDeleteMediaDownload(ctx, download.DownloadID)
 		uc.deleteThumbnails(ctx, download)
+		uc.shareLink.DeleteByResource(ctx, dtypes.ShareResourceTypeMediaDownload, download.DownloadID)
 	}()
 
 	return nil

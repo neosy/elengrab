@@ -15,7 +15,7 @@ func (h *DownloaderHandlers) GetMediaDownloadShortLinkHandler(ctx *fasthttp.Requ
 		return
 	}
 
-	url, err := h.linkWeb.GetLastShortURL(
+	url, err := h.shareLink.GetLastShortURL(
 		ctx,
 		helper.BuildMediaDownloadItemURL(ctx, downloadID),
 	)

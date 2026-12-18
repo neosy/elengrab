@@ -30,6 +30,8 @@ type LinkRepository interface {
 	FindLastByShortCode(ctx context.Context, shortCode string) (*dlink.Link, error)
 	// ExistsActiveShortCode exists link by active shortCode
 	ExistsActiveShortCode(ctx context.Context, shortCode string) (bool, error)
+	// IterateAll
+	IterateAll(ctx context.Context, fn func(*dlink.Link) error) error
 	// CountByOriginalURL
 	CountByOriginalURL(ctx context.Context, url string) (int, error)
 

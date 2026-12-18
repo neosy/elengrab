@@ -7,6 +7,7 @@ import (
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/dto"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/helper"
 	ucdto "github.com/neosy/elengrab/internal/app/usecases/dto"
+	dtypes "github.com/neosy/elengrab/internal/domain/types"
 	"github.com/neosy/elengrab/internal/pkg/errorx"
 	"github.com/neosy/elengrab/internal/pkg/errorx/exceptionx"
 	"github.com/neosy/elengrab/internal/pkg/fasthttpx"
@@ -50,12 +51,15 @@ func (h *DownloaderHandlers) CreateShareLinkHandler(ctx *fasthttp.RequestCtx) {
 		}
 	}
 
-	url, err := h.linkWeb.GetOrCreateShareLink(
+	url, err := h.shareLink.GetOrCreateShareLink(
 		ctx,
 		ucdto.CreateShareLinkRequest{
 			URL:           helper.BuildMediaDownloadItemURL(ctx, downloadID),
 			TTL:           time.Duration(receivedReq.TTL_Days) * time.Hour * 24,
 			Deterministic: !receivedReq.NonDeterministic,
+			ResourceType:  dtypes.ShareResourceTypeMediaDownload,
+			ResourceID:    downloadID,
+			UserID:        authCtx.UserID,
 		},
 	)
 	if err != nil {
