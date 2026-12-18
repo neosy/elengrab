@@ -2,9 +2,11 @@ package types
 
 import (
 	"fmt"
+	"log/slog"
 	"path/filepath"
 
 	"github.com/neosy/elengrab/internal/ports/persistence"
+	"github.com/neosy/elengrab/internal/repository/sqlite/sqlutil"
 )
 
 // Database represents the name of a database.
@@ -36,4 +38,16 @@ func (s *dbSchema) FileName() string {
 
 func (s *dbSchema) TableNames() []string {
 	return s.tableNames
+}
+
+func (s *dbSchema) NewEntry(logger *slog.Logger, sqliteDir string) (persistence.DBEntry, error) {
+	dbPath := s.Path(sqliteDir)
+
+	db, err := sqlutil.OpenDB(logger, dbPath)
+	if err != nil {
+		logger.Error(fmt.Sprintf("Failed to initialize SQLite database: %v", filepath.Base(dbPath)), "error", err)
+		return nil, err
+	}
+
+	return NewDBEntry(s, db), nil
 }
