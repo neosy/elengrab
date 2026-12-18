@@ -1,4 +1,4 @@
-package sqliterep
+package sqlutil
 
 import (
 	"database/sql"
@@ -21,9 +21,9 @@ const (
 	sqliteForeignKeys = "ON"
 )
 
-// InitDB opens the SQLite database with WAL mode
+// OpenDB opens the SQLite database with WAL mode
 // dbPath - path to SQLite file
-func InitDB(logger *slog.Logger, dbPath string) (*sql.DB, error) {
+func OpenDB(logger *slog.Logger, dbPath string) (*sql.DB, error) {
 	// 1. Build DSN with SQLite parameters:
 	// - WAL for concurrent reads
 	// - busy_timeout to wait for locks
@@ -99,19 +99,17 @@ func InitDB(logger *slog.Logger, dbPath string) (*sql.DB, error) {
 }
 
 func CloseDB(db *sql.DB) {
+	if db == nil {
+		return
+	}
+
 	// 1. Do a full checkpoint to flush WAL into main DB
-	if err := flushAndTruncateWAL(db); err != nil {
+	if err := FlushAndTruncateWAL(db); err != nil {
 		log.Printf("Failed to checkpoint WAL: %v", err)
 	}
 
 	// 2. Close the database connection
 	if err := db.Close(); err != nil {
 		log.Printf("Failed to close SQLite database: %v", err)
-	}
-}
-
-func (r *Repositories) CloseAllDB() {
-	for _, entry := range r.EntriesByName() {
-		CloseDB(entry.DB())
 	}
 }

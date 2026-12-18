@@ -2,7 +2,6 @@ package database
 
 import (
 	"database/sql"
-	"embed"
 	"errors"
 	"fmt"
 	"io/fs"
@@ -14,50 +13,7 @@ import (
 	"github.com/golang-migrate/migrate/v4/database/sqlite"
 	backupname "github.com/neosy/elengrab/internal/infrastructure/sqlite/backup_name"
 	"github.com/neosy/elengrab/internal/ports/persistence"
-	sqliterep "github.com/neosy/elengrab/internal/repository/sqlite"
 )
-
-//go:embed download/migrations/*
-var migrationsMainFS embed.FS
-
-//go:embed auth/migrations/*
-var migrationsAuthFS embed.FS
-
-//go:embed media/migrations/*
-var migrationsMediaFS embed.FS
-
-//go:embed link/migrations/*
-var migrationsLinkFS embed.FS
-
-//go:embed watch_event/migrations/*
-var migrationsWatchEventFS embed.FS
-
-//go:embed search_index/migrations/*
-var migrationsSearchIndexFS embed.FS
-
-func migrationsMainRoot() (fs.FS, error) {
-	return fs.Sub(migrationsMainFS, "download/migrations")
-}
-
-func migrationsAuthRoot() (fs.FS, error) {
-	return fs.Sub(migrationsAuthFS, "auth/migrations")
-}
-
-func migrationsMediaRoot() (fs.FS, error) {
-	return fs.Sub(migrationsMediaFS, "media/migrations")
-}
-
-func migrationsLinkRoot() (fs.FS, error) {
-	return fs.Sub(migrationsLinkFS, "link/migrations")
-}
-
-func migrationsWatchEventRoot() (fs.FS, error) {
-	return fs.Sub(migrationsWatchEventFS, "watch_event/migrations")
-}
-
-func migrationsSearchIndexRoot() (fs.FS, error) {
-	return fs.Sub(migrationsSearchIndexFS, "search_index/migrations")
-}
 
 type MigrationConfig struct {
 	// Path to SQLite database directory
@@ -93,22 +49,7 @@ type Migrations struct {
 // Returns:
 //   - *Migrations: a new Migrations manager instance.
 func NewMigrations(logger *slog.Logger, dbEntry persistence.DBEntry, config *MigrationConfig) *Migrations {
-	var fs fs.FS
-
-	switch dbEntry.DBName() {
-	case sqliterep.MainSchema.DBName():
-		fs, _ = migrationsMainRoot()
-	case sqliterep.AuthSchema.DBName():
-		fs, _ = migrationsAuthRoot()
-	case sqliterep.MediaSchema.DBName():
-		fs, _ = migrationsMediaRoot()
-	case sqliterep.LinkSchema.DBName():
-		fs, _ = migrationsLinkRoot()
-	case sqliterep.WatchEventSchema.DBName():
-		fs, _ = migrationsWatchEventRoot()
-	case sqliterep.SearchIndexSchema.DBName():
-		fs, _ = migrationsSearchIndexRoot()
-	}
+	fs, _ := migrationRoots[dbEntry.DBName()]()
 
 	return &Migrations{
 		logger: logger,

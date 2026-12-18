@@ -20,10 +20,13 @@
 - Added configurable share links with custom expiration times. [L237]
   - Added a dedicated sharing dialog for creating long URLs.
   - Renamed `Share` to `Share via...` for the system sharing interface.
-- Add page-specific SVG symbol support. [L240]
+- Added page-specific SVG symbol support. [L240]
   - Embed only the symbols required by each page.
   - Minify SVG markup.
-  - Update dialogs to use SVG symbols.
+  - Updated dialogs to use SVG symbols.
+- Added a sharing database to track created shares and synchronize their lifecycle with Link. [L241]
+  - Registered links created through Elengrab.
+  - Removed associated records and links when corresponding Elengrab resources were deleted.
 
 ### 🖥️ UI / Frontend
 - Added external thumbnail support for In Progress downloads in list view when available. [L224]
