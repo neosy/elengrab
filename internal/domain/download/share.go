@@ -1,6 +1,7 @@
 package ddownload
 
 import (
+	"errors"
 	"time"
 
 	"uuid"
@@ -32,4 +33,24 @@ type Share struct {
 
 	// Record delete timestamp
 	DeletedAt *time.Time
+}
+
+func (s *Share) Validate() error {
+	if s.ShareID == uuid.Nil() {
+		return errors.New("shareID is not specified")
+	}
+
+	if s.LinkID == uuid.Nil() {
+		return errors.New("linkID is not specified")
+	}
+
+	if err := s.ResourceType.Validate(); err != nil {
+		return err
+	}
+
+	if s.ResourceID == uuid.Nil() {
+		return errors.New("resourceID is not specified")
+	}
+
+	return nil
 }

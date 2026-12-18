@@ -29,7 +29,7 @@ func (h *DownloaderHandlers) DeleteShortLinkHandler(ctx *fasthttp.RequestCtx) {
 		return
 	}
 
-	err = h.linkWeb.DeleteShortLinkByURL(
+	err = h.shareLink.DeleteShortLinkByURL(
 		ctx,
 		helper.BuildMediaDownloadItemURL(ctx, downloadID),
 	)

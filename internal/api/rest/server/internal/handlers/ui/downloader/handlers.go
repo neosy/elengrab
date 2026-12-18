@@ -12,7 +12,7 @@ import (
 	"github.com/neosy/elengrab/internal/app/usecases"
 	authweb "github.com/neosy/elengrab/internal/app/usecases/auth_web"
 	"github.com/neosy/elengrab/internal/app/usecases/downloader"
-	linkweb "github.com/neosy/elengrab/internal/app/usecases/link_web"
+	sharelink "github.com/neosy/elengrab/internal/app/usecases/share_link"
 	"github.com/neosy/elengrab/internal/app/usecases/thumbnail"
 	uploadmedia "github.com/neosy/elengrab/internal/app/usecases/upload_media"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
@@ -39,7 +39,7 @@ type DownloaderHandlers struct {
 	// Usecases
 	authWeb     authweb.AuthWeb
 	downloader  downloader.DownloaderAPI
-	linkWeb     linkweb.LinkWeb
+	shareLink   sharelink.ShareLink
 	thumbnail   thumbnail.Thumbnail
 	uploadFiles uploadmedia.UploadMedia
 
@@ -90,7 +90,7 @@ func NewDownloaderHandlers(
 		// Usecases
 		authWeb:     usecases.AuthWeb,
 		downloader:  usecases.DownloaderAPI,
-		linkWeb:     usecases.LinkWeb,
+		shareLink:   usecases.ShareLink,
 		thumbnail:   usecases.Thumbnail,
 		uploadFiles: usecases.UploadMedia,
 
@@ -106,7 +106,7 @@ func NewDownloaderHandlers(
 
 		sseEventLogCacheRepo,
 		usecases.DownloaderAPI,
-		usecases.LinkWeb,
+		usecases.ShareLink,
 
 		handlers.renderMediaItemRowPlaceholder,
 		handlers.renderMediaItemRowForSSE,

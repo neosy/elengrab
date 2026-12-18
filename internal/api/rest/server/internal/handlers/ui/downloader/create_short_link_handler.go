@@ -5,6 +5,7 @@ import (
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/dto"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/helper"
 	ucdto "github.com/neosy/elengrab/internal/app/usecases/dto"
+	dtypes "github.com/neosy/elengrab/internal/domain/types"
 	"github.com/neosy/elengrab/internal/pkg/fasthttpx"
 	"github.com/neosy/elengrab/internal/pkg/idcodec"
 	"github.com/valyala/fasthttp"
@@ -25,9 +26,14 @@ func (h *DownloaderHandlers) CreateShortLinkHandler(ctx *fasthttp.RequestCtx) {
 		return
 	}
 
-	url, err := h.linkWeb.GetOrCreateShortLink(
+	url, err := h.shareLink.GetOrCreateShortLink(
 		ctx,
-		helper.BuildMediaDownloadItemURL(ctx, downloadID),
+		ucdto.CreateShortLinkRequest{
+			URL:          helper.BuildMediaDownloadItemURL(ctx, downloadID),
+			ResourceType: dtypes.ShareResourceTypeMediaDownload,
+			ResourceID:   downloadID,
+			UserID:       authCtx.UserID,
+		},
 	)
 	if err != nil {
 		fasthttpx.WriteErrorx(ctx, err)

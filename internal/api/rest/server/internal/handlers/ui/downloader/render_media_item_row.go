@@ -160,7 +160,7 @@ func (h *DownloaderHandlers) renderMediaItemRow(
 		Visibility:      params.downloadInfo.Visibility.String(),
 		VisibilityLabel: params.downloadInfo.Visibility.Label(),
 		IsReady:         params.downloadInfo.Status.IsReady(),
-		HasShareLink:    h.hasShareLink(ctx, params.downloadInfo.DownloadID),
+		HasShareLink:    h.hasShareLink(ctx, params.downloadInfo.DownloadID) && params.downloadInfo.HasEditAccess,
 
 		ShowDownloadLink: params.downloadInfo.Status.IsReady(),
 		ShowRepeatButton: params.downloadInfo.Status == dtypes.MediaDownloadStatusFailed && params.downloadInfo.IsURLSource(),

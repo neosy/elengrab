@@ -5,8 +5,8 @@ import (
 	dlink "github.com/neosy/elengrab/internal/domain/link"
 )
 
-func (m *Mappers) MapLinkCreateRequestDtoToDomain(
-	req *dto.LinkCreateRequest,
+func (m *Mappers) MapCreateLinkRequestDtoToDomain(
+	req *dto.CreateLinkRequest,
 ) *dlink.Link {
 	return &dlink.Link{
 		OriginalURL:     req.OriginalURL,

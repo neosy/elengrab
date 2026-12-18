@@ -1,11 +1,11 @@
-package linkweb
+package sharelink
 
 import (
 	"net/url"
 	"strings"
 )
 
-func (u *linkWeb) isAbsURL(baseURL string) bool {
+func (u *shareLink) isAbsURL(baseURL string) bool {
 	if baseURL == "" {
 		return false
 	}
@@ -18,10 +18,10 @@ func (u *linkWeb) isAbsURL(baseURL string) bool {
 	return parsedURL.IsAbs()
 }
 
-func (u *linkWeb) shortURL(shortCode string) string {
+func (u *shareLink) shortURL(shortCode string) string {
 	return strings.TrimSuffix(u.options.BaseShortURL, "/") + "/" + shortCode
 }
 
-func (u *linkWeb) shareURL(shortCode string) string {
+func (u *shareLink) shareURL(shortCode string) string {
 	return strings.TrimSuffix(u.options.BaseShareURL, "/") + "/" + shortCode
 }

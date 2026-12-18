@@ -7,6 +7,7 @@ import (
 	"github.com/neosy/elengrab/internal/repository/sqlite/link"
 	"github.com/neosy/elengrab/internal/repository/sqlite/media"
 	searchindex "github.com/neosy/elengrab/internal/repository/sqlite/search_index"
+	"github.com/neosy/elengrab/internal/repository/sqlite/sharing"
 	"github.com/neosy/elengrab/internal/repository/sqlite/sqlutil"
 	"github.com/neosy/elengrab/internal/repository/sqlite/types"
 	watchevent "github.com/neosy/elengrab/internal/repository/sqlite/watch_event"
@@ -25,6 +26,7 @@ type Repositories struct {
 	MediaDownload         persistence.MediaDownloadRepositoryFactory
 	DownloadTask          persistence.DownloadTaskRepositoryFactory
 	MediaProcessingTask   persistence.MediaProcessingTaskRepositoryFactory
+	Share                 persistence.ShareRepositoryFactory
 
 	MediaSourceIndex persistence.MediaSourceIndexRepositoryFactory
 
@@ -43,70 +45,36 @@ type Repositories struct {
 }
 
 // New returns a new Repositories struct with database connections.
-func New(dbEntries []persistence.DBEntry) *Repositories {
-	var entriesByName = make(map[string]persistence.DBEntry, len(dbEntries))
-
-	for _, e := range dbEntries {
-		entriesByName[e.DBName()] = e
-	}
-
-	authEntry := types.NewDBEntry(
-		AuthSchema,
-		entriesByName[AuthSchema.DBName()].DB(),
-	)
-
-	mainEntry := types.NewDBEntry(
-		MainSchema,
-		entriesByName[MainSchema.DBName()].DB(),
-	)
-
-	mediaEntry := types.NewDBEntry(
-		MediaSchema,
-		entriesByName[MediaSchema.DBName()].DB(),
-	)
-
-	linkEntry := types.NewDBEntry(
-		LinkSchema,
-		entriesByName[LinkSchema.DBName()].DB(),
-	)
-
-	watchEventEntry := types.NewDBEntry(
-		WatchEventSchema,
-		entriesByName[WatchEventSchema.DBName()].DB(),
-	)
-
-	searchIndexEntry := types.NewDBEntry(
-		SearchIndexSchema,
-		entriesByName[SearchIndexSchema.DBName()].DB(),
-	)
-
+func New(dbEntries *dbEntries) *Repositories {
 	return &Repositories{
-		dbRegistry: types.NewRegistry(entriesByName),
+		dbRegistry: types.NewRegistry(dbEntries.byNameMap),
 
-		User:        auth.NewUserRepository(authEntry),
-		Role:        auth.NewRoleRepository(authEntry),
-		UserRole:    auth.NewUserRoleRepository(authEntry),
-		UserSession: auth.NewUserSessionRepository(authEntry),
+		User:        auth.NewUserRepository(dbEntries.Auth),
+		Role:        auth.NewRoleRepository(dbEntries.Auth),
+		UserRole:    auth.NewUserRoleRepository(dbEntries.Auth),
+		UserSession: auth.NewUserSessionRepository(dbEntries.Auth),
 
-		DownloadDataMigration: download.NewDataMigrationRepository(mainEntry),
-		MediaDownload:         download.NewMediaDownloadRepository(mainEntry),
-		DownloadTask:          download.NewDownloadTaskRepository(mainEntry),
-		MediaProcessingTask:   download.NewProcessingTaskRepository(mainEntry),
+		DownloadDataMigration: download.NewDataMigrationRepository(dbEntries.Main),
+		MediaDownload:         download.NewMediaDownloadRepository(dbEntries.Main),
+		DownloadTask:          download.NewDownloadTaskRepository(dbEntries.Main),
+		MediaProcessingTask:   download.NewProcessingTaskRepository(dbEntries.Main),
 
-		MediaWatchEvent:        watchevent.NewMediaWatchEventRepository(watchEventEntry),
-		MediaUserWatchChunk:    watchevent.NewMediaUserWatchChunkRepository(watchEventEntry),
-		MediaUserWatchStat:     watchevent.NewMediaUserWatchStatRepository(watchEventEntry),
-		MediaWatchStat:         watchevent.NewMediaWatchStatRepository(watchEventEntry),
-		MediaUserWatchPosition: watchevent.NewMediaUserWatchPositionRepository(watchEventEntry),
+		Share: sharing.NewShareRepository(dbEntries.Sharing),
 
-		MediaSourceIndex: searchindex.NewMediaSourceIndexRepository(searchIndexEntry),
+		MediaWatchEvent:        watchevent.NewMediaWatchEventRepository(dbEntries.WatchEvent),
+		MediaUserWatchChunk:    watchevent.NewMediaUserWatchChunkRepository(dbEntries.WatchEvent),
+		MediaUserWatchStat:     watchevent.NewMediaUserWatchStatRepository(dbEntries.WatchEvent),
+		MediaWatchStat:         watchevent.NewMediaWatchStatRepository(dbEntries.WatchEvent),
+		MediaUserWatchPosition: watchevent.NewMediaUserWatchPositionRepository(dbEntries.WatchEvent),
 
-		Channel:   media.NewChannelRepository(mediaEntry),
-		SiteLogo:  media.NewSiteLogoRepository(mediaEntry),
-		Thumbnail: media.NewThumbnailRepository(mediaEntry),
+		MediaSourceIndex: searchindex.NewMediaSourceIndexRepository(dbEntries.SearchIndex),
 
-		Link:      link.NewLinkRepository(linkEntry),
-		LickClick: link.NewLinkClickRepository(linkEntry),
+		Channel:   media.NewChannelRepository(dbEntries.Media),
+		SiteLogo:  media.NewSiteLogoRepository(dbEntries.Media),
+		Thumbnail: media.NewThumbnailRepository(dbEntries.Media),
+
+		Link:      link.NewLinkRepository(dbEntries.Link),
+		LickClick: link.NewLinkClickRepository(dbEntries.Link),
 	}
 }
 

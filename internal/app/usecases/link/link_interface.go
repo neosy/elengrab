@@ -10,12 +10,13 @@ import (
 )
 
 type Link interface {
-	Create(ctx context.Context, req *dto.LinkCreateRequest) (*dlink.Link, error)
+	Create(ctx context.Context, req *dto.CreateLinkRequest) (*dlink.Link, error)
 	SoftDelete(ctx context.Context, linkID uuid.UUID) error
 	SoftDeleteByCode(ctx context.Context, code string) error
 
 	FindLastByCode(ctx context.Context, code string) (*dlink.Link, error)
 	GetLastByCode(ctx context.Context, code string) (*dlink.Link, error)
+	IterateAll(ctx context.Context, fn func(*dlink.Link) error) error
 	CountByOriginalURL(ctx context.Context, url string) (int, error)
 
 	Click(ctx context.Context, req *dto.LinkClickRequest, opts ...LinkOption) (*dlink.Link, error)

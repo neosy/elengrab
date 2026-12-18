@@ -21,6 +21,7 @@ import (
 	taskexecutor "github.com/neosy/elengrab/internal/app/usecases/downloader/internal/task_executor"
 	"github.com/neosy/elengrab/internal/app/usecases/dto"
 	"github.com/neosy/elengrab/internal/app/usecases/mappers"
+	sharelink "github.com/neosy/elengrab/internal/app/usecases/share_link"
 	"github.com/neosy/elengrab/internal/app/usecases/thumbnail"
 	iconfig "github.com/neosy/elengrab/internal/config"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
@@ -125,6 +126,7 @@ func NewDownloader(
 
 	// usecases
 	thumbnail thumbnail.Thumbnail,
+	shareLink sharelink.ShareLink,
 
 	// services
 	downloaderSrv pservices.Downloader,
@@ -225,6 +227,7 @@ func NewDownloader(
 		searchIndex,
 
 		thumbnail,
+		shareLink,
 	)
 
 	downloadStatus := downloadstatus.NewStatusUpdater(

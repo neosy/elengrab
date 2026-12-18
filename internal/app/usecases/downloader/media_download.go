@@ -25,6 +25,7 @@ type MediaDownload interface {
 	UpdateChannelID(ctx context.Context, oldChannelID string, newChannelID uuid.UUID) error
 
 	FindByDownloadID(ctx context.Context, downloadID uuid.UUID) (*ddownload.MediaDownload, error)
+	ExistsByDownloadIDNoCache(ctx context.Context, downloadID uuid.UUID) (bool, error)
 	FindLastByChannelID(ctx context.Context, channelID uuid.UUID) (*ddownload.MediaDownload, error)
 
 	GetAllFileNames(ctx context.Context) (map[string]struct{}, error)
@@ -42,6 +43,10 @@ type mediaDownload struct {
 
 func (d *mediaDownload) FindByDownloadID(ctx context.Context, downloadID uuid.UUID) (*ddownload.MediaDownload, error) {
 	return d.MediaDownload.FindByDownloadID(ctx, downloadID)
+}
+
+func (d *mediaDownload) ExistsByDownloadIDNoCache(ctx context.Context, downloadID uuid.UUID) (bool, error) {
+	return d.MediaDownload.ExistsByDownloadIDNoCache(ctx, downloadID)
 }
 
 func (d *mediaDownload) GetAllFileNames(ctx context.Context) (map[string]struct{}, error) {

@@ -151,14 +151,14 @@ func (a *Application) initialize() error {
 	cookiesDir := a.cookiesDir()
 
 	// Initialize SQLite repositories
-	slRepositories, err := a.initSQLiteRepositories()
+	slRepositories, err := a.newSQLiteRepositories()
 	if err != nil {
 		return err
 	}
 	a.sqLiteRepositories = slRepositories
 
 	// Initialize in memory repositories
-	inMemoryRepositories := a.initInMemoryRepositories()
+	inMemoryRepositories := a.newInMemoryRepositories()
 	a.AssetFileCacheRepo = inMemoryRepositories.AssetFile
 	a.UploadedFileCacheRepo = inMemoryRepositories.UploadedFile
 	a.SSEEventLogCacheRepo = inMemoryRepositories.SSEEventLog
@@ -201,6 +201,7 @@ func (a *Application) initialize() error {
 			DownloadTask:          slRepositories.DownloadTask,
 			MediaProcessingTask:   slRepositories.MediaProcessingTask,
 			DownloadDataMigration: slRepositories.DownloadDataMigration,
+			Share:                 slRepositories.Share,
 
 			MediaWatchEvent:     slRepositories.MediaWatchEvent,
 			MediaUserWatchChunk: slRepositories.MediaUserWatchChunk,
@@ -460,7 +461,7 @@ func (a *Application) cookiesDir() string {
 	return cookiesDir
 }
 
-func (a *Application) initSQLiteRepositories() (*sqliterep.Repositories, error) {
+func (a *Application) newSQLiteRepositories() (*sqliterep.Repositories, error) {
 	// Initialize SQLite database
 	sqliteDir := absPath(a.cfg.Elengrab.RootDir, a.cfg.SQLite.DataDir)
 	dbEntries, err := sqliterep.NewDBEntries(a.logger, sqliteDir)
@@ -475,10 +476,10 @@ func (a *Application) initSQLiteRepositories() (*sqliterep.Repositories, error) 
 	}
 
 	// Create SQLite repositories
-	return sqliterep.New(dbEntries.List()), nil
+	return sqliterep.New(dbEntries), nil
 }
 
-func (a *Application) initInMemoryRepositories() *inmemoryrep.Repositories {
+func (a *Application) newInMemoryRepositories() *inmemoryrep.Repositories {
 	uploadedFileCacheTTL := a.cfg.Elengrab.Upload.TempTTL()
 	if uploadedFileCacheTTL <= 0 {
 		uploadedFileCacheTTL = defaultUploadedFileCacheTTL

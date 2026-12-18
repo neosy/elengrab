@@ -159,7 +159,7 @@ func (h *SSEHandler) handleDownloadPatch(
 		downloadChanged,
 		helper.BuildVisibilityResponse,
 		func(downloadID uuid.UUID) bool {
-			count, _ := h.linkWeb.CountByOriginalURL(ctx, helper.BuildMediaDownloadItemURL(ctx, downloadID))
+			count, _ := h.shareLink.CountByResource(ctx, dtypes.ShareResourceTypeMediaDownload, downloadID)
 			return count > 0
 		},
 	)

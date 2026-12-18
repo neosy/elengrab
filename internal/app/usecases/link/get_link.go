@@ -14,6 +14,10 @@ func (u *link) GetLastByCode(ctx context.Context, code string) (*dlink.Link, err
 	return u.link.GetLastByLinkCode(ctx, code)
 }
 
+func (u *link) IterateAll(ctx context.Context, fn func(*dlink.Link) error) error {
+	return u.link.IterateAll(ctx, fn)
+}
+
 func (u *link) CountByOriginalURL(ctx context.Context, url string) (int, error) {
 	return u.link.CountByOriginalURL(ctx, url)
 }

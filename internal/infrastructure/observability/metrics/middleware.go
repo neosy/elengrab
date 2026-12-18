@@ -49,9 +49,18 @@ func normalizePath(p string) string {
 	case strings.HasPrefix(p, "/downloader/channels/"):
 		return normalizeBySegments(p, 3, "/downloader/channels/:id")
 
+	// /downloader/upload/{id}
+	case strings.HasPrefix(p, "/downloader/upload/"):
+		return normalizeBySegments(p, 3, "/downloader/upload/:id")
+
 	// short links
+	// /s/{id}
 	case strings.HasPrefix(p, "/s/"):
-		return "/s/:id"
+		return normalizeBySegments(p, 2, "/s/:id")
+
+	// /share/{id}
+	case strings.HasPrefix(p, "/share/"):
+		return normalizeBySegments(p, 2, "/share/:id")
 
 	// static assets
 	case strings.HasPrefix(p, "/static/"):

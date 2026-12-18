@@ -25,10 +25,7 @@ func (uc *MediaDownload) FindByDownloadIDNoCache(
 	return download, err
 }
 
-func (uc *MediaDownload) ExistsByDownloadIDNoCache(
-	ctx context.Context,
-	downloadID uuid.UUID,
-) (bool, error) {
+func (uc *MediaDownload) ExistsByDownloadIDNoCache(ctx context.Context, downloadID uuid.UUID) (bool, error) {
 	exists, err := uc.downloadRepo().ExistsByDownloadID(ctx, downloadID)
 	if err != nil {
 		uc.logger.Warn("Failed to find record", "error", err)

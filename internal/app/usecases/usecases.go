@@ -11,9 +11,9 @@ import (
 	authweb "github.com/neosy/elengrab/internal/app/usecases/auth_web"
 	"github.com/neosy/elengrab/internal/app/usecases/downloader"
 	"github.com/neosy/elengrab/internal/app/usecases/link"
-	linkweb "github.com/neosy/elengrab/internal/app/usecases/link_web"
 	"github.com/neosy/elengrab/internal/app/usecases/maintenance"
 	"github.com/neosy/elengrab/internal/app/usecases/migrations"
+	sharelink "github.com/neosy/elengrab/internal/app/usecases/share_link"
 	"github.com/neosy/elengrab/internal/app/usecases/thumbnail"
 	uploadmedia "github.com/neosy/elengrab/internal/app/usecases/upload_media"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
@@ -78,6 +78,7 @@ type DepRepositories struct {
 	MediaDownload         persistence.MediaDownloadRepositoryFactory
 	DownloadTask          persistence.DownloadTaskRepositoryFactory
 	MediaProcessingTask   persistence.MediaProcessingTaskRepositoryFactory
+	Share                 persistence.ShareRepositoryFactory
 
 	MediaWatchEvent        persistence.MediaWatchEventRepositoryFactory
 	MediaUserWatchChunk    persistence.MediaUserWatchChunkRepositoryFactory
@@ -122,7 +123,7 @@ type Usecases struct {
 	DownloaderTask        downloader.DownloaderTask
 	Maintenance           maintenance.Maintenance
 	Link                  link.Link
-	LinkWeb               linkweb.LinkWeb
+	ShareLink             sharelink.ShareLink
 	Thumbnail             thumbnail.Thumbnail
 	Migrations            migrations.Migrations
 	UploadMedia           uploadmedia.UploadMedia
@@ -152,6 +153,22 @@ func NewUsecases(ctx context.Context, logger *slog.Logger, deps *Dependencies, o
 		deps.Repositories.ThumbnailCache,
 		deps.Repositories.ThumbnailFileCache,
 		deps.Storages.Thumbnails,
+	)
+
+	shareLink := sharelink.NewShareLink(
+		logger,
+		sharelink.Dependencies{
+			Link: link,
+
+			// Repositories
+			ShareRepo: deps.Repositories.Share,
+		},
+		sharelink.Options{
+			BaseShareURL:    options.BaseShareURL,
+			BaseShortURL:    options.BaseShortURL,
+			ShortCodeLength: options.ShortCodeLength,
+			ShortLinkTTL:    options.ShortLinkTTL,
+		},
 	)
 
 	downloader := downloader.NewDownloader(
@@ -192,6 +209,7 @@ func NewUsecases(ctx context.Context, logger *slog.Logger, deps *Dependencies, o
 
 		// usecases
 		thumbnail,
+		shareLink,
 
 		// services
 		deps.Services.Downloader,
@@ -231,17 +249,8 @@ func NewUsecases(ctx context.Context, logger *slog.Logger, deps *Dependencies, o
 			options.DatabaseBackupsDir,
 			options.DatabaseBackupsKeep,
 		),
-		Link: link,
-		LinkWeb: linkweb.NewLinkWeb(
-			logger,
-			linkweb.Dependencies{Link: link},
-			linkweb.Options{
-				BaseShareURL:    options.BaseShareURL,
-				BaseShortURL:    options.BaseShortURL,
-				ShortCodeLength: options.ShortCodeLength,
-				ShortLinkTTL:    options.ShortLinkTTL,
-			},
-		),
+		Link:      link,
+		ShareLink: shareLink,
 		Thumbnail: thumbnail,
 		Migrations: migrations.NewMigrations(
 			logger, deps.Repositories.DownloadDataMigration,
@@ -250,6 +259,7 @@ func NewUsecases(ctx context.Context, logger *slog.Logger, deps *Dependencies, o
 				Usecases: migrations.Usecases{
 					Downloader: downloader,
 					Thumbnail:  thumbnail,
+					ShareLink:  shareLink,
 				},
 				Services: migrations.Services{
 					Downloader: deps.Services.Downloader,

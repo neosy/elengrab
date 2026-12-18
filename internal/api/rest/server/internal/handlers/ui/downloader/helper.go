@@ -57,7 +57,7 @@ func (h *DownloaderHandlers) redirectIfAuthRequired(ctx *fasthttp.RequestCtx) bo
 }
 
 func (h *DownloaderHandlers) hasShareLink(ctx *fasthttp.RequestCtx, downloadID uuid.UUID) bool {
-	count, _ := h.linkWeb.CountByOriginalURL(ctx, helper.BuildMediaDownloadItemURL(ctx, downloadID))
+	count, _ := h.shareLink.CountByResource(ctx, dtypes.ShareResourceTypeMediaDownload, downloadID)
 	return count != 0
 }
 
@@ -143,9 +143,9 @@ func (h *DownloaderHandlers) resolveLink(
 	)
 
 	if clickLink {
-		link, err = h.linkWeb.Click(ctx, linkParts.linkURL, ipAddress, userAgent, referrer)
+		link, err = h.shareLink.Click(ctx, linkParts.linkURL, ipAddress, userAgent, referrer)
 	} else {
-		link, err = h.linkWeb.GetLastByCode(ctx, code)
+		link, err = h.shareLink.GetLastLinkByCode(ctx, code)
 	}
 
 	if err != nil {

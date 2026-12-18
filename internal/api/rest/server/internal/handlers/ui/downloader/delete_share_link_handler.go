@@ -34,7 +34,7 @@ func (h *DownloaderHandlers) DeleteShareLinkHandler(ctx *fasthttp.RequestCtx) {
 		return
 	}
 
-	err = h.linkWeb.DeleteByCode(ctx, shareLink.code)
+	err = h.shareLink.DeleteByCode(ctx, shareLink.code)
 	if err != nil {
 		fasthttpx.WriteErrorx(ctx, err)
 		return
