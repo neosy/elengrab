@@ -115,69 +115,22 @@ func (r *ShareRepository) UpdateOwner(ctx context.Context, fromID, toID uuid.UUI
 	return nil
 }
 
-func (r *ShareRepository) SoftDelete(ctx context.Context, shareID uuid.UUID) error {
+func (r *ShareRepository) delete(ctx context.Context) error {
 	var eShare esharing.Share
 
-	fieldsToUpdate := map[string]any{
-		eShare.FieldName(&eShare.DeletedAt): squirrel.Expr("CURRENT_TIMESTAMP"),
-	}
+	sqlWhere := squirrel.And{}
 
-	// Generate SQL query with upsert logic
-	sqlQuery, args, err := squirrel.
-		Update(eShare.TableName()).
-		SetMap(fieldsToUpdate).
-		Where(squirrel.Eq{eShare.FieldName(&eShare.ShareID): shareID.String()}).
-		PlaceholderFormat(squirrel.Dollar).
-		ToSql()
-	// If SQL generation failed — return an error
+	sqlWhere, err := r.applyFilters(sqlWhere)
 	if err != nil {
-		return fmt.Errorf("failed to build SQL: %w", err)
+		return err
 	}
 
-	// Execute the query
-	err = dbexec.ExecContext(ctx, r.dbEntry, sqlQuery, args, r.retryOptions)
-	if err != nil {
-		return fmt.Errorf("failed to save: %v", err)
-	}
-
-	return nil
-}
-
-func (r *ShareRepository) SoftDeleteByLinkID(ctx context.Context, linkID uuid.UUID) error {
-	var eShare esharing.Share
-
-	fieldsToUpdate := map[string]any{
-		eShare.FieldName(&eShare.DeletedAt): squirrel.Expr("CURRENT_TIMESTAMP"),
-	}
-
-	// Generate SQL query with upsert logic
-	sqlQuery, args, err := squirrel.
-		Update(eShare.TableName()).
-		SetMap(fieldsToUpdate).
-		Where(squirrel.Eq{eShare.FieldName(&eShare.LinkID): linkID.String()}).
-		PlaceholderFormat(squirrel.Dollar).
-		ToSql()
-	// If SQL generation failed — return an error
-	if err != nil {
-		return fmt.Errorf("failed to build SQL: %w", err)
-	}
-
-	// Execute the query
-	err = dbexec.ExecContext(ctx, r.dbEntry, sqlQuery, args, r.retryOptions)
-	if err != nil {
-		return fmt.Errorf("failed to save: %v", err)
-	}
-
-	return nil
-}
-
-func (r *ShareRepository) HardDelete(ctx context.Context, shareID uuid.UUID) error {
-	var eShare esharing.Share
+	sqlWhere = r.applyLinkIDsFilter(sqlWhere)
 
 	// Build DELETE query
 	sqlBuilder := squirrel.
 		Delete(eShare.TableName()).
-		Where(squirrel.Eq{eShare.FieldName(&eShare.ShareID): shareID.String()}).
+		Where(sqlWhere).
 		PlaceholderFormat(squirrel.Dollar)
 
 	// Generate SQL and args
@@ -195,142 +148,56 @@ func (r *ShareRepository) HardDelete(ctx context.Context, shareID uuid.UUID) err
 	return nil
 }
 
-func (r *ShareRepository) HardDeleteByLinkID(ctx context.Context, linkID uuid.UUID) error {
+func (r *ShareRepository) DeleteByShareID(ctx context.Context, shareID uuid.UUID) error {
 	var eShare esharing.Share
 
-	// Build DELETE query
-	sqlBuilder := squirrel.
-		Delete(eShare.TableName()).
-		Where(squirrel.Eq{eShare.FieldName(&eShare.LinkID): linkID.String()}).
-		PlaceholderFormat(squirrel.Dollar)
+	r.queryOptions.Filters.Add(eShare.FieldName(&eShare.ShareID), dbutils.NewFilterConditionEq(shareID))
 
-	// Generate SQL and args
-	sqlStr, args, err := sqlBuilder.ToSql()
-	if err != nil {
-		return fmt.Errorf("error generating SQL: %v", err)
-	}
-
-	// Execute the query
-	err = dbexec.ExecContext(ctx, r.dbEntry, sqlStr, args, r.retryOptions)
-	if err != nil {
-		return fmt.Errorf("failed to delete: %v", err)
-	}
-
-	return nil
+	return r.delete(ctx)
 }
 
-func (r *ShareRepository) HardDeleteByResource(
+func (r *ShareRepository) DeleteByLinkID(ctx context.Context, linkID uuid.UUID) error {
+	var eShare esharing.Share
+
+	r.queryOptions.Filters.Add(eShare.FieldName(&eShare.LinkID), dbutils.NewFilterConditionEq(linkID))
+
+	return r.delete(ctx)
+}
+
+func (r *ShareRepository) DeleteByResource(
 	ctx context.Context,
 	resourceType dtypes.ShareResourceType,
 	resourceID uuid.UUID,
 ) error {
 	var eShare esharing.Share
 
-	// Build DELETE query
-	sqlBuilder := squirrel.
-		Delete(eShare.TableName()).
-		Where(squirrel.Eq{
-			eShare.FieldName(&eShare.ResourceType): resourceType.String(),
-			eShare.FieldName(&eShare.ResourceID):   resourceID.String(),
-		}).
-		PlaceholderFormat(squirrel.Dollar)
+	r.queryOptions.Filters.Add(eShare.FieldName(&eShare.ResourceType), dbutils.NewFilterConditionEq(resourceType))
+	r.queryOptions.Filters.Add(eShare.FieldName(&eShare.ResourceID), dbutils.NewFilterConditionEq(resourceID))
 
-	// Generate SQL and args
-	sqlStr, args, err := sqlBuilder.ToSql()
-	if err != nil {
-		return fmt.Errorf("error generating SQL: %v", err)
-	}
-
-	// Execute the query
-	err = dbexec.ExecContext(ctx, r.dbEntry, sqlStr, args, r.retryOptions)
-	if err != nil {
-		return fmt.Errorf("failed to delete: %v", err)
-	}
-
-	return nil
+	return r.delete(ctx)
 }
 
-func (r *ShareRepository) Restore(ctx context.Context, shareID uuid.UUID) error {
-	var eShare esharing.Share
-
-	fieldsToUpdate := map[string]any{
-		eShare.FieldName(&eShare.DeletedAt): nil,
+func (r *ShareRepository) DeleteByLinkIDs(ctx context.Context, linkIDs []uuid.UUID) error {
+	if len(linkIDs) == 0 {
+		return nil
 	}
 
-	sqlWhere := squirrel.And{
-		squirrel.Eq{eShare.FieldName(&eShare.ShareID): shareID.String()},
-		squirrel.NotEq{eShare.FieldName(&eShare.DeletedAt): nil},
-	}
+	r.queryOptions.linkIDs = linkIDs
 
-	// Generate SQL query with upsert logic
-	sqlQuery, args, err := squirrel.
-		Update(eShare.TableName()).
-		SetMap(fieldsToUpdate).
-		Where(sqlWhere).
-		PlaceholderFormat(squirrel.Dollar).
-		ToSql()
-	// If SQL generation failed — return an error
-	if err != nil {
-		return fmt.Errorf("failed to build SQL: %w", err)
-	}
-
-	// Execute the query
-	err = dbexec.ExecContext(ctx, r.dbEntry, sqlQuery, args, r.retryOptions)
-	if err != nil {
-		return fmt.Errorf("failed to save: %v", err)
-	}
-
-	return nil
+	return r.delete(ctx)
 }
 
-func (r *ShareRepository) RestoreByLinkID(ctx context.Context, linkID uuid.UUID) error {
-	var eShare esharing.Share
-
-	fieldsToUpdate := map[string]any{
-		eShare.FieldName(&eShare.DeletedAt): nil,
-	}
-
-	sqlWhere := squirrel.And{
-		squirrel.Eq{eShare.FieldName(&eShare.LinkID): linkID.String()},
-		squirrel.NotEq{eShare.FieldName(&eShare.DeletedAt): nil},
-	}
-
-	// Generate SQL query with upsert logic
-	sqlQuery, args, err := squirrel.
-		Update(eShare.TableName()).
-		SetMap(fieldsToUpdate).
-		Where(sqlWhere).
-		PlaceholderFormat(squirrel.Dollar).
-		ToSql()
-	// If SQL generation failed — return an error
-	if err != nil {
-		return fmt.Errorf("failed to build SQL: %w", err)
-	}
-
-	// Execute the query
-	err = dbexec.ExecContext(ctx, r.dbEntry, sqlQuery, args, r.retryOptions)
-	if err != nil {
-		return fmt.Errorf("failed to save: %v", err)
-	}
-
-	return nil
-}
-
-func (r *ShareRepository) FindByLinkID(
-	ctx context.Context,
-	linkID uuid.UUID,
-) (*ddownload.Share, error) {
+func (r *ShareRepository) find(ctx context.Context) (*ddownload.Share, error) {
 	var eShare esharing.Share
 
 	sqlWhere := squirrel.And{}
 
-	sqlWhere = append(sqlWhere,
-		squirrel.Eq{
-			eShare.FieldName(&eShare.LinkID): linkID.String(),
-		},
-	)
+	sqlWhere, err := r.applyFilters(sqlWhere)
+	if err != nil {
+		return nil, err
+	}
 
-	sqlWhere = r.applyDeletedFilter(sqlWhere)
+	sqlWhere = r.applyLinkIDsFilter(sqlWhere)
 
 	sqlQuery, args, err := squirrel.Select(eShare.QueryFields()...).
 		From(eShare.TableName()).
@@ -365,12 +232,20 @@ func (r *ShareRepository) FindByLinkID(
 	}
 
 	// Map entity to domain model
-	index, err := r.mappers.MapShareEntityToDomain(&eShare)
+	share, err := r.mappers.MapShareEntityToDomain(&eShare)
 	if err != nil {
 		return nil, err
 	}
 
-	return index, nil
+	return share, nil
+}
+
+func (r *ShareRepository) FindByLinkID(ctx context.Context, linkID uuid.UUID) (*ddownload.Share, error) {
+	var eShare esharing.Share
+
+	r.queryOptions.Filters.Add(eShare.FieldName(&eShare.LinkID), dbutils.NewFilterConditionEq(linkID))
+
+	return r.find(ctx)
 }
 
 func (r *ShareRepository) iterateAll(ctx context.Context, fn func(*ddownload.Share) error) error {
@@ -383,7 +258,7 @@ func (r *ShareRepository) iterateAll(ctx context.Context, fn func(*ddownload.Sha
 		return err
 	}
 
-	sqlWhere = r.applyDeletedFilter(sqlWhere)
+	sqlWhere = r.applyLinkIDsFilter(sqlWhere)
 
 	var orderBys dbutils.OrderByList
 
@@ -426,12 +301,12 @@ func (r *ShareRepository) iterateAll(ctx context.Context, fn func(*ddownload.Sha
 				return err
 			}
 
-			index, err := r.mappers.MapShareEntityToDomain(&eShare)
+			share, err := r.mappers.MapShareEntityToDomain(&eShare)
 			if err != nil {
 				return err
 			}
 
-			err = fn(index)
+			err = fn(share)
 			if err != nil {
 				return err
 			}
@@ -445,6 +320,7 @@ func (r *ShareRepository) IterateAll(ctx context.Context, fn func(*ddownload.Sha
 	return r.iterateAll(ctx, fn)
 }
 
+// GetByResource returns all shares for a given resource
 func (r *ShareRepository) GetByResource(
 	ctx context.Context,
 	resourceType dtypes.ShareResourceType,
@@ -452,14 +328,8 @@ func (r *ShareRepository) GetByResource(
 ) ([]*ddownload.Share, error) {
 	var eShare esharing.Share
 
-	r.queryOptions.Filters.Append(dbutils.NewFieldFilterWithCondition(
-		eShare.FieldName(&eShare.ResourceType),
-		dbutils.NewFilterConditionEq(resourceType),
-	))
-	r.queryOptions.Filters.Append(dbutils.NewFieldFilterWithCondition(
-		eShare.FieldName(&eShare.ResourceID),
-		dbutils.NewFilterConditionEq(resourceID),
-	))
+	r.queryOptions.Filters.Add(eShare.FieldName(&eShare.ResourceType), dbutils.NewFilterConditionEq(resourceType))
+	r.queryOptions.Filters.Add(eShare.FieldName(&eShare.ResourceID), dbutils.NewFilterConditionEq(resourceID))
 
 	var shares []*ddownload.Share
 
@@ -488,7 +358,7 @@ func (r *ShareRepository) Count(ctx context.Context) (int, error) {
 		return 0, err
 	}
 
-	sqlWhere = r.applyDeletedFilter(sqlWhere)
+	sqlWhere = r.applyLinkIDsFilter(sqlWhere)
 
 	sqlQuery, args, err := squirrel.Select("COUNT(*)").
 		From(eShare.TableName()).
@@ -516,6 +386,65 @@ func (r *ShareRepository) Count(ctx context.Context) (int, error) {
 	}
 
 	return count, nil
+}
+
+// GetLinkIDsAfter returns link IDs from shares with a linkID greater than lastLinkID,
+// ordered by linkID in ascending order. The number of returned records is controlled by query options.
+func (r *ShareRepository) GetLinkIDsAfter(ctx context.Context, lastLinkID *uuid.UUID) ([]uuid.UUID, error) {
+	var eShare esharing.Share
+
+	sqlWhere := squirrel.And{}
+
+	if lastLinkID != nil {
+		sqlWhere = append(sqlWhere, squirrel.Gt{eShare.FieldName(&eShare.LinkID): lastLinkID.String()})
+	}
+
+	sqlWhere, err := r.applyFilters(sqlWhere)
+	if err != nil {
+		return nil, err
+	}
+
+	orderBys := dbutils.SortBy(eShare.FieldName(&eShare.LinkID), dbutils.OrderAscending).List()
+
+	qb := squirrel.Select(eShare.FieldName(&eShare.LinkID)).
+		From(eShare.TableName()).
+		Where(sqlWhere).
+		OrderBy(orderBys.QueryList()...).
+		PlaceholderFormat(squirrel.Dollar)
+
+	if r.queryOptions.Limit != nil && *r.queryOptions.Limit > 0 {
+		qb = qb.Limit(*r.queryOptions.Limit)
+	}
+
+	sqlQuery, args, err := qb.ToSql()
+	if err != nil {
+		return nil, fmt.Errorf("error generating SQL: %v", err)
+	}
+
+	// Execute the query
+	db := dbexec.Resolve(ctx, r.dbEntry)
+	rows, err := db.QueryContext(ctx, sqlQuery, args...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var linkIDs []uuid.UUID
+
+	if rows != nil {
+		var linkID uuid.UUID
+
+		for rows.Next() {
+			err := rows.Scan(&linkID)
+			if err != nil {
+				return nil, err
+			}
+
+			linkIDs = append(linkIDs, linkID)
+		}
+	}
+
+	return linkIDs, nil
 }
 
 func (r *ShareRepository) Tx(ctx context.Context, fn func(ctx context.Context) error) error {

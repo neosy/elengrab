@@ -35,6 +35,8 @@ type ShareLink interface {
 		userAgent string,
 		referrer string,
 	) (*dlink.Link, error)
+
+	SyncWithLinks(ctx context.Context) error
 }
 
 type ShareLinkMigrator interface {

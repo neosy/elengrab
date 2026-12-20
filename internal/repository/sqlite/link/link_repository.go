@@ -19,12 +19,6 @@ import (
 	"github.com/neosy/elengrab/internal/repository/sqlite/types"
 )
 
-type linkQueryOptions struct {
-	types.QueryOptions
-
-	includeDeleted bool
-}
-
 type LinkRepository struct {
 	mappers *mappers.Mappers
 	dbEntry persistence.DBEntry
@@ -184,11 +178,16 @@ func (r *LinkRepository) HardDelete(ctx context.Context, linkID uuid.UUID) error
 	return nil
 }
 
-func (r *LinkRepository) Find(ctx context.Context, linkID uuid.UUID) (*dlink.Link, error) {
+func (r *LinkRepository) find(ctx context.Context) (*dlink.Link, error) {
 	var eLink elink.Link
 
 	sqlWhere := squirrel.And{}
-	sqlWhere = append(sqlWhere, squirrel.Eq{eLink.FieldName(&eLink.LinkID): linkID.String()})
+
+	sqlWhere, err := r.applyFilters(sqlWhere)
+	if err != nil {
+		return nil, err
+	}
+
 	sqlWhere = r.applyDeletedFilter(sqlWhere)
 
 	for name, filter := range r.queryOptions.Filters {
@@ -238,7 +237,15 @@ func (r *LinkRepository) Find(ctx context.Context, linkID uuid.UUID) (*dlink.Lin
 	return link, nil
 }
 
-func (r *LinkRepository) Exists(ctx context.Context, linkID uuid.UUID) (bool, error) {
+func (r *LinkRepository) FindByLinkID(ctx context.Context, linkID uuid.UUID) (*dlink.Link, error) {
+	var eLink elink.Link
+
+	r.queryOptions.Filters.Add(eLink.FieldName(&eLink.LinkID), dbutils.NewFilterConditionEq(linkID))
+
+	return r.find(ctx)
+}
+
+func (r *LinkRepository) ExistsByLinkID(ctx context.Context, linkID uuid.UUID) (bool, error) {
 	var eLink elink.Link
 
 	sqlWhere := squirrel.And{}
@@ -392,6 +399,8 @@ func (r *LinkRepository) iterateAll(ctx context.Context, fn func(*dlink.Link) er
 		}
 	}
 
+	sqlWhere = r.applyLinkIDsFilter(sqlWhere)
+	sqlWhere = r.applyExpiredFilter(sqlWhere)
 	sqlWhere = r.applyDeletedFilter(sqlWhere)
 
 	var orderBys dbutils.OrderByList
@@ -454,6 +463,12 @@ func (r *LinkRepository) IterateAll(ctx context.Context, fn func(*dlink.Link) er
 	return r.iterateAll(ctx, fn)
 }
 
+// IterateByLinkIDs iterates over links by link IDs
+func (r *LinkRepository) IterateByLinkIDs(ctx context.Context, linkIDs []uuid.UUID, fn func(*dlink.Link) error) error {
+	r.queryOptions.linkIDs = linkIDs
+	return r.iterateAll(ctx, fn)
+}
+
 func (r *LinkRepository) CountByOriginalURL(ctx context.Context, url string) (int, error) {
 	var eLink elink.Link
 
@@ -490,18 +505,61 @@ func (r *LinkRepository) CountByOriginalURL(ctx context.Context, url string) (in
 	return count, nil
 }
 
-func (r *LinkRepository) WithDeleted() persistence.LinkRepository {
-	r.queryOptions.includeDeleted = true
-	return r
-}
+// GetDeletedIDsByIDs returns the IDs of soft-deleted or non-existent links.
+func (r *LinkRepository) GetDeletedIDsByIDs(ctx context.Context, linkIDs []uuid.UUID) ([]uuid.UUID, error) {
+	existingLinkIDs := make(map[uuid.UUID]struct{}, len(linkIDs))
 
-func (r *LinkRepository) applyDeletedFilter(conditions []squirrel.Sqlizer) []squirrel.Sqlizer {
-	if !r.queryOptions.includeDeleted {
-		var eLink elink.Link
-		conditions = append(conditions, squirrel.Eq{eLink.FieldName(&eLink.DeletedAt): nil})
+	err := r.IterateByLinkIDs(
+		ctx, linkIDs,
+		func(link *dlink.Link) error {
+			existingLinkIDs[link.LinkID] = struct{}{}
+			return nil
+		},
+	)
+	if err != nil {
+		return nil, err
 	}
 
-	return conditions
+	var deletedLinkIDs []uuid.UUID
+	for _, id := range linkIDs {
+		if _, exists := existingLinkIDs[id]; !exists {
+			deletedLinkIDs = append(deletedLinkIDs, id)
+		}
+	}
+
+	return deletedLinkIDs, nil
+}
+
+// GetUnavailableIDsByIDs returns the IDs of expired, soft-deleted, or non-existent links.
+func (r *LinkRepository) GetUnavailableIDsByIDs(ctx context.Context, linkIDs []uuid.UUID) ([]uuid.UUID, error) {
+	if len(linkIDs) == 0 {
+		return nil, nil
+	}
+
+	validLinkIDs := make(map[uuid.UUID]struct{}, len(linkIDs))
+
+	// Enable expired link filtering for this query
+	r.queryOptions.excludeExpired = true
+
+	err := r.IterateByLinkIDs(
+		ctx, linkIDs,
+		func(link *dlink.Link) error {
+			validLinkIDs[link.LinkID] = struct{}{}
+			return nil
+		},
+	)
+	if err != nil {
+		return nil, err
+	}
+
+	var expiredLinkIDs []uuid.UUID
+	for _, id := range linkIDs {
+		if _, exists := validLinkIDs[id]; !exists {
+			expiredLinkIDs = append(expiredLinkIDs, id)
+		}
+	}
+
+	return expiredLinkIDs, nil
 }
 
 func (r *LinkRepository) Tx(ctx context.Context, fn func(ctx context.Context) error) error {

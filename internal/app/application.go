@@ -306,9 +306,10 @@ func (a *Application) initialize() error {
 
 		// runners
 		DownloaderMaintenance: a.Usecases.DownloaderMaintenance,
+		DownloaderTask:        a.Usecases.DownloaderTask,
+		ShareLinkMaintenance:  a.Usecases.ShareLink,
 		DBMaintenance:         a.Usecases.Maintenance,
 		DBMMetrics:            slRepositories,
-		DownloaderTask:        a.Usecases.DownloaderTask,
 		AuthWebStartup:        a.Usecases.AuthWeb,
 		DownloaderMigrations:  a.Usecases.Migrations,
 

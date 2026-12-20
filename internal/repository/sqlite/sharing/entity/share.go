@@ -32,9 +32,6 @@ type Share struct {
 
 	// Timestamp when the record was last updated
 	UpdatedAt time.Time `db:"updated_at" sqlexpr:"CURRENT_TIMESTAMP"`
-
-	// Record delete timestamp
-	DeletedAt *time.Time `db:"deleted_at" insert:"false"`
 }
 
 var shareMeta dbentity.EntityMetadata

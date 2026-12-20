@@ -30,9 +30,6 @@ type Share struct {
 
 	// Timestamp when the record was last updated
 	UpdatedAt time.Time
-
-	// Record delete timestamp
-	DeletedAt *time.Time
 }
 
 func (s *Share) Validate() error {

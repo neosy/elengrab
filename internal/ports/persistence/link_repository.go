@@ -22,16 +22,22 @@ type LinkRepository interface {
 	// Delete hard deleting a record
 	HardDelete(ctx context.Context, linkId uuid.UUID) error
 
-	// Find link by linkId
-	Find(ctx context.Context, linkId uuid.UUID) (*dlink.Link, error)
-	// Exists link by linkId
-	Exists(ctx context.Context, linkId uuid.UUID) (bool, error)
+	// FindByLinkID link by linkId
+	FindByLinkID(ctx context.Context, linkId uuid.UUID) (*dlink.Link, error)
+	// ExistsByLinkID link by linkId
+	ExistsByLinkID(ctx context.Context, linkId uuid.UUID) (bool, error)
 	// FindLastByShortCode link by shortCode
 	FindLastByShortCode(ctx context.Context, shortCode string) (*dlink.Link, error)
 	// ExistsActiveShortCode exists link by active shortCode
 	ExistsActiveShortCode(ctx context.Context, shortCode string) (bool, error)
 	// IterateAll
 	IterateAll(ctx context.Context, fn func(*dlink.Link) error) error
+	// IterateByLinkIDs iterates over links by link IDs
+	IterateByLinkIDs(ctx context.Context, linkIDs []uuid.UUID, fn func(*dlink.Link) error) error
+	// GetDeletedIDsByIDs returns the IDs of soft-deleted or non-existent links.
+	GetDeletedIDsByIDs(ctx context.Context, linkIDs []uuid.UUID) ([]uuid.UUID, error)
+	// GetUnavailableIDsByIDs returns the IDs of expired, soft-deleted, or non-existent links.
+	GetUnavailableIDsByIDs(ctx context.Context, linkIDs []uuid.UUID) ([]uuid.UUID, error)
 	// CountByOriginalURL
 	CountByOriginalURL(ctx context.Context, url string) (int, error)
 

@@ -2,6 +2,7 @@ package link
 
 import (
 	"context"
+	"uuid"
 
 	dlink "github.com/neosy/elengrab/internal/domain/link"
 )
@@ -16,6 +17,10 @@ func (u *link) GetLastByCode(ctx context.Context, code string) (*dlink.Link, err
 
 func (u *link) IterateAll(ctx context.Context, fn func(*dlink.Link) error) error {
 	return u.link.IterateAll(ctx, fn)
+}
+
+func (u *link) GetUnavailableIDs(ctx context.Context, linkIDs []uuid.UUID) ([]uuid.UUID, error) {
+	return u.link.GetUnavailableIDs(ctx, linkIDs)
 }
 
 func (u *link) CountByOriginalURL(ctx context.Context, url string) (int, error) {

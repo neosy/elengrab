@@ -27,6 +27,7 @@
 - Added a sharing database to track created shares and synchronize their lifecycle with Link. [L241]
   - Registered links created through Elengrab.
   - Removed associated records and links when corresponding Elengrab resources were deleted.
+- Added centralized link cleanup with result reporting and sharing database synchronization. [L242]
 
 ### 🖥️ UI / Frontend
 - Added external thumbnail support for In Progress downloads in list view when available. [L224]

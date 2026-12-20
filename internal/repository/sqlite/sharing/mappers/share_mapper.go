@@ -32,7 +32,6 @@ func (m *Mappers) MapShareEntityToDomain(eShare *esharing.Share) (*ddownload.Sha
 		OwnerID:      eShare.OwnerID,
 		CreatedAt:    eShare.CreatedAt,
 		UpdatedAt:    eShare.UpdatedAt,
-		DeletedAt:    eShare.DeletedAt,
 	}, nil
 }
 

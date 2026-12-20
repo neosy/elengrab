@@ -15,6 +15,7 @@ import (
 const (
 	defaultUpdateHashInterval             = 8 * time.Hour
 	defaultResolveInconsistenciesInterval = 6 * time.Hour
+	defaultSharesSyncWithLinksInterval    = 1 * time.Hour
 
 	defaultCleanMediaDownloadCacheInterval          = 30 * time.Minute
 	defaultCleanMediaUserWatchStatCacheInterval     = 1 * time.Hour
@@ -51,9 +52,10 @@ type Dependencies struct {
 
 	// runners
 	DownloaderMaintenance pworkers.DownloadMaintenanceRunner
+	DownloaderTask        pworkers.DownloadTaskRunner
+	ShareLinkMaintenance  pworkers.ShareLinkMaintenanceRunner
 	DBMaintenance         pworkers.DBMaintenanceRunner
 	DBMMetrics            pworkers.DBMMetricsRunner
-	DownloaderTask        pworkers.DownloadTaskRunner
 	AuthWebStartup        pworkers.AuthWebStartupRunner
 	DownloaderMigrations  pworkers.MigrationsRunner
 
@@ -65,6 +67,7 @@ type Dependencies struct {
 	DeleteMissingMediaDownloadsInterval time.Duration
 	DeleteFailedMediaDownloadsInterval  time.Duration
 	ResolveInconsistenciesInterval      time.Duration
+	SharesSyncWithLinksInterval         time.Duration
 
 	// caches
 	CleanChannelCacheInterval                time.Duration
@@ -143,6 +146,12 @@ func Initialize(logger *slog.Logger, deps *Dependencies, ws *workers.Workers) {
 			workers.WithInitialDelay(20*time.Second),
 		))
 	}
+
+	ws.Add(workers.NewWorker(
+		wjobs.NewSharesSyncWithLinksJob(ws.Logger(), deps.ShareLinkMaintenance),
+		workers.WithIntervalFallback(deps.SharesSyncWithLinksInterval, defaultSharesSyncWithLinksInterval),
+		workers.WithInitialDelay(25*time.Second),
+	))
 
 	ws.Add(workers.NewWorker(
 		wjobs.NewResolveInconsistenciesJob(ws.Logger(), deps.DownloaderMaintenance, consts.DefaultOrphanGracePeriod),
