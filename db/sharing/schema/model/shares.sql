@@ -19,9 +19,6 @@ CREATE TABLE shares (
 
     -- Record update timestamp, set automatically
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
-    -- Record delete timestamp
-    deleted_at DATETIME NULL
 );
 
 -- Index for searching shares by resource type and resource ID.

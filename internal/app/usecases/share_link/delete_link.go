@@ -15,7 +15,7 @@ func (u *shareLink) DeleteShortLinkByURL(ctx context.Context, url string) error 
 		return err
 	}
 
-	err = u.share.HardDeleteByLinkID(ctx, link.LinkID)
+	err = u.share.DeleteByLinkID(ctx, link.LinkID)
 	if err != nil {
 		return err
 	}
@@ -33,7 +33,7 @@ func (u *shareLink) DeleteByCode(ctx context.Context, code string) error {
 		return nil
 	}
 
-	err = u.share.HardDeleteByLinkID(ctx, link.LinkID)
+	err = u.share.DeleteByLinkID(ctx, link.LinkID)
 	if err != nil {
 		return err
 	}
@@ -51,7 +51,7 @@ func (u *shareLink) DeleteByResource(ctx context.Context, resourceType dtypes.Sh
 		return nil
 	}
 
-	err = u.share.HardDeleteByResource(ctx, resourceType, resourceID)
+	err = u.share.DeleteByResource(ctx, resourceType, resourceID)
 	if err != nil {
 		return err
 	}

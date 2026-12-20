@@ -20,11 +20,6 @@ type mediaDownloadQueryOptions struct {
 	partialHash **string
 }
 
-type queryArgs struct {
-	Placeholder string
-	Values      []any
-}
-
 func newMediaDownloadQueryOptions() mediaDownloadQueryOptions {
 	return mediaDownloadQueryOptions{
 		QueryMediaOptions: types.NewQueryMediaOptions(),

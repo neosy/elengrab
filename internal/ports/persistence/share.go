@@ -20,22 +20,24 @@ type ShareRepository interface {
 
 	UpdateOwner(ctx context.Context, fromID, toID uuid.UUID) error
 
-	SoftDelete(ctx context.Context, shareID uuid.UUID) error
-	SoftDeleteByLinkID(ctx context.Context, linkID uuid.UUID) error
-	HardDelete(ctx context.Context, shareID uuid.UUID) error
-	HardDeleteByLinkID(ctx context.Context, linkID uuid.UUID) error
-	HardDeleteByResource(ctx context.Context, resourceType dtypes.ShareResourceType, resourceID uuid.UUID) error
-	Restore(ctx context.Context, shareID uuid.UUID) error
-	RestoreByLinkID(ctx context.Context, linkID uuid.UUID) error
+	DeleteByShareID(ctx context.Context, shareID uuid.UUID) error
+	DeleteByLinkID(ctx context.Context, linkID uuid.UUID) error
+	DeleteByResource(ctx context.Context, resourceType dtypes.ShareResourceType, resourceID uuid.UUID) error
+	DeleteByLinkIDs(ctx context.Context, linkIDs []uuid.UUID) error
 
+	// FindByLinkID returns a share by its link ID
 	FindByLinkID(ctx context.Context, linkID uuid.UUID) (*ddownload.Share, error)
+	// IterateAll iterates over all shares
 	IterateAll(ctx context.Context, fn func(*ddownload.Share) error) error
+	// GetByResource returns all shares for a given resource
 	GetByResource(ctx context.Context, resourceType dtypes.ShareResourceType, resourceID uuid.UUID) ([]*ddownload.Share, error)
+	// GetLinkIDsAfter returns link IDs from shares with a linkID greater than lastLinkID,
+	// ordered by linkID in ascending order. The number of returned records is controlled by query options.
+	GetLinkIDsAfter(ctx context.Context, lastLinkID *uuid.UUID) ([]uuid.UUID, error)
 
 	Count(ctx context.Context) (int, error)
 
 	WithOptions(options dtypes.QueryOptions) ShareRepository
 	WithFilters(filters ...dtypes.QueryFilter) ShareRepository
-	WithDeleted() ShareRepository
 	WithOwner(ownerID uuid.UUID) ShareRepository
 }
