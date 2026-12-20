@@ -15,7 +15,7 @@ func (u *Link) FindByLinkID(ctx context.Context, linkID uuid.UUID) (*dlink.Link,
 		return nil, nil
 	}
 
-	link, err := u.linkRepo().Find(ctx, linkID)
+	link, err := u.linkRepo().FindByLinkID(ctx, linkID)
 	if err != nil {
 		u.logger.Warn("Failed get link", "error", err)
 		return nil, errorx.NewFromError(err, exceptionx.ERROR)
@@ -71,9 +71,34 @@ func (u *Link) GetLastByLinkCode(ctx context.Context, linkCode string) (*dlink.L
 }
 
 func (u *Link) IterateAll(ctx context.Context, fn func(*dlink.Link) error) error {
-	return u.linkRepo().IterateAll(ctx, fn)
+	err := u.linkRepo().IterateAll(ctx, fn)
+	if err != nil {
+		u.logger.Warn("Failed to iterate all links", "error", err)
+		return err
+	}
+	return nil
+}
+
+func (u *Link) GetUnavailableIDs(ctx context.Context, linkIDs []uuid.UUID) ([]uuid.UUID, error) {
+	unavailableIDs, err := u.linkRepo().GetUnavailableIDsByIDs(ctx, linkIDs)
+	if err != nil {
+		u.logger.Warn("Failed to get unavailable link IDs",
+			"count", len(linkIDs),
+			"error", err,
+		)
+		return nil, err
+	}
+	return unavailableIDs, nil
 }
 
 func (u *Link) CountByOriginalURL(ctx context.Context, url string) (int, error) {
-	return u.linkRepo().CountByOriginalURL(ctx, url)
+	count, err := u.linkRepo().CountByOriginalURL(ctx, url)
+	if err != nil {
+		u.logger.Warn("Failed to count links by original URL",
+			"url", url,
+			"error", err,
+		)
+		return 0, err
+	}
+	return count, nil
 }

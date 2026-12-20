@@ -8,22 +8,8 @@ import (
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
 )
 
-func (uc *Share) SoftDelete(ctx context.Context, shareID uuid.UUID) error {
-	err := uc.shareRepo().SoftDelete(ctx, shareID)
-	if err != nil {
-		uc.logger.Warn(
-			"Failed soft delete Share",
-			"shareID", shareID,
-			"error", err,
-		)
-		return err
-	}
-
-	return nil
-}
-
-func (uc *Share) HardDelete(ctx context.Context, shareID uuid.UUID) error {
-	err := uc.shareRepo().HardDelete(ctx, shareID)
+func (uc *Share) Delete(ctx context.Context, shareID uuid.UUID) error {
+	err := uc.shareRepo().DeleteByShareID(ctx, shareID)
 	if err != nil {
 		uc.logger.Warn(
 			"Failed hard delete Share",
@@ -36,8 +22,8 @@ func (uc *Share) HardDelete(ctx context.Context, shareID uuid.UUID) error {
 	return nil
 }
 
-func (uc *Share) HardDeleteByLinkID(ctx context.Context, linkID uuid.UUID) error {
-	err := uc.shareRepo().HardDeleteByLinkID(ctx, linkID)
+func (uc *Share) DeleteByLinkID(ctx context.Context, linkID uuid.UUID) error {
+	err := uc.shareRepo().DeleteByLinkID(ctx, linkID)
 	if err != nil {
 		uc.logger.Warn(
 			"Failed hard delete Share",
@@ -50,12 +36,12 @@ func (uc *Share) HardDeleteByLinkID(ctx context.Context, linkID uuid.UUID) error
 	return nil
 }
 
-func (uc *Share) HardDeleteByResource(
+func (uc *Share) DeleteByResource(
 	ctx context.Context,
 	resourceType dtypes.ShareResourceType,
 	resourceID uuid.UUID,
 ) error {
-	err := uc.shareRepo().HardDeleteByResource(ctx, resourceType, resourceID)
+	err := uc.shareRepo().DeleteByResource(ctx, resourceType, resourceID)
 	if err != nil {
 		uc.logger.Warn(
 			"Failed hard delete Share",
@@ -66,5 +52,17 @@ func (uc *Share) HardDeleteByResource(
 		return err
 	}
 
+	return nil
+}
+
+func (u *Share) DeleteByLinkIDs(ctx context.Context, linkIDs []uuid.UUID) error {
+	err := u.shareRepo().DeleteByLinkIDs(ctx, linkIDs)
+	if err != nil {
+		u.logger.Warn("Failed to delete shares by link IDs",
+			"count", len(linkIDs),
+			"error", err,
+		)
+		return err
+	}
 	return nil
 }

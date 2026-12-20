@@ -16,7 +16,7 @@ import (
 type shareQueryOptions struct {
 	types.QueryOptions
 
-	includeDeleted bool
+	linkIDs []uuid.UUID
 }
 
 func newShareQueryOptions() shareQueryOptions {
@@ -33,11 +33,6 @@ func (r *ShareRepository) WithOptions(options dtypes.QueryOptions) persistence.S
 		r.WithFilters(options.Filters.List()...)
 	}
 
-	return r
-}
-
-func (r *ShareRepository) WithDeleted() persistence.ShareRepository {
-	r.queryOptions.includeDeleted = true
 	return r
 }
 
@@ -75,15 +70,6 @@ func (r *ShareRepository) WithFilters(filters ...dtypes.QueryFilter) persistence
 	}
 
 	return r
-}
-
-func (r *ShareRepository) applyDeletedFilter(conditions []squirrel.Sqlizer) []squirrel.Sqlizer {
-	if !r.queryOptions.includeDeleted {
-		var eShare esharing.Share
-		conditions = append(conditions, squirrel.Eq{eShare.FieldName(&eShare.DeletedAt): nil})
-	}
-
-	return conditions
 }
 
 func (r *ShareRepository) applyFilters(conditions []squirrel.Sqlizer) ([]squirrel.Sqlizer, error) {
@@ -127,4 +113,19 @@ func (r *ShareRepository) applyFilters(conditions []squirrel.Sqlizer) ([]squirre
 	}
 
 	return conditions, nil
+}
+
+func (r *ShareRepository) applyLinkIDsFilter(conditions []squirrel.Sqlizer) []squirrel.Sqlizer {
+	if len(r.queryOptions.linkIDs) == 0 {
+		return conditions
+	}
+
+	linkIDs := make([]string, 0, len(r.queryOptions.linkIDs))
+	for _, id := range r.queryOptions.linkIDs {
+		linkIDs = append(linkIDs, id.String())
+	}
+
+	var eShare esharing.Share
+
+	return append(conditions, squirrel.Eq{eShare.FieldName(&eShare.LinkID): linkIDs})
 }

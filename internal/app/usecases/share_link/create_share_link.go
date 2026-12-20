@@ -40,7 +40,7 @@ func (u *shareLink) GetOrCreateShareLink(ctx context.Context, req dto.CreateShar
 
 	share, err := u.share.FindByLinkID(ctx, link.LinkID)
 	if err != nil {
-		u.link.SoftDelete(ctx, link.LinkID)
+		u.link.HardDelete(ctx, link.LinkID)
 		return "", err
 	}
 
@@ -52,13 +52,13 @@ func (u *shareLink) GetOrCreateShareLink(ctx context.Context, req dto.CreateShar
 
 	share, err = u.mappers.MapCreateShareLinkRequestToShare(req, link.LinkID)
 	if err != nil {
-		u.link.SoftDelete(ctx, link.LinkID)
+		u.link.HardDelete(ctx, link.LinkID)
 		return "", err
 	}
 
 	err = u.share.Save(ctx, share)
 	if err != nil {
-		u.link.SoftDelete(ctx, link.LinkID)
+		u.link.HardDelete(ctx, link.LinkID)
 		return "", err
 	}
 
