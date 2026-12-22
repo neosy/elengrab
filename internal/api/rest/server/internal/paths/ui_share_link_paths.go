@@ -12,6 +12,7 @@ const (
 	ShareGroup = dconsts.SharePath
 
 	ShareItemPath = "/{shareCode}"
+	LinksPath     = "/links"
 
 	ShareItemStreamPath        = ShareItemPath + "/stream"
 	ShareItemWatchTrackingPath = ShareItemPath + "/watch-tracking"
@@ -19,6 +20,7 @@ const (
 
 	// Paths share links, e.g. /share/{shareCode}
 	ShareLinkPath              = ShareGroup + ShareItemPath
+	ShareLinksPath             = ShareGroup + LinksPath
 	ShareLinkStreamPath        = ShareGroup + ShareItemStreamPath
 	ShareLinkWatchTrackingPath = ShareGroup + ShareItemWatchTrackingPath
 	ShareLinkImagePath         = ShareGroup + ShareItemImagePath

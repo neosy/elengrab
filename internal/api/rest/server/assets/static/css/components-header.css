@@ -1,4 +1,4 @@
-body {
+.header {
     --header-actions-top: 16px;
     --header-actions-right: 10px;
     --header-actions-height: 40px;
@@ -11,7 +11,7 @@ body {
 }
 
 @media (max-width: 768px) {
-    body {
+    .header {
         --header-actions-top: 10px;
         --header-actions-height: 30px;
         --header-actions-svg-size: 27px;
@@ -21,7 +21,7 @@ body {
 }
 
 @media (max-width: 580px) {
-    body {
+    .header {
         --header-actions-svg-size: 23px;
 
         --header-actions-search-display: flex;
@@ -175,10 +175,14 @@ body:is(.has-user-downloads-in-progress) .header-actions__upload-menu::after {
 
     height: var(--header-actions-height);
     
-    padding: 0 12px;
+    margin: 0 12px;
 
     align-items: center;
     justify-content: flex-end;
+}
+
+.header:has(.header-navigation-menu-button) .header__search {
+    margin-left: 0px;
 }
 
 .history-search {
@@ -277,7 +281,7 @@ body:is(.has-user-downloads-in-progress) .header-actions__upload-menu::after {
 
 @media (max-width: 768px) {
     .history-search__input:focus {
-        width: calc(100vw - 200px - 78px - 70px);
+        width: calc(100vw - 200px - 78px - 70px - 32px);
     }
 }
 
@@ -312,7 +316,7 @@ body:is(.has-user-downloads-in-progress) .header-actions__upload-menu::after {
     pointer-events: auto;
 }
 
-header.is-search .header__container {
+.header:is(.is-search) {
     .header-actions__search {
         display: none;
     }
@@ -335,14 +339,14 @@ header.is-search .header__container {
 }
 
 @media (max-width: 580px) {
-    .history-search {
+    .header .history-search {
         width: 100%;
         max-width: 100%;
         margin-left: auto;
         padding: 0;
     }
 
-    .history-search__input_wrapper {
+    .header .history-search__input_wrapper {
         position: relative;
         width: auto;
         max-width: 100%;
@@ -350,12 +354,12 @@ header.is-search .header__container {
         align-items: center;
     }
 
-    .history-search__input_wrapper:has(.history-search__input:focus),
-    .history-search__input_wrapper:has(.history-search__input.has-value) {
+    .header .history-search__input_wrapper:has(.history-search__input:focus),
+    .header .history-search__input_wrapper:has(.history-search__input.has-value) {
         width: 100%;
     }    
 
-    .history-search__input {
+    .header .history-search__input {
         width: 150px;
         max-width: 100%;
         margin-left: auto;
@@ -366,8 +370,8 @@ header.is-search .header__container {
             transform 0.5s ease;
     }
 
-    .history-search__input:focus,
-    .history-search__input.has-value {
+    .header .history-search__input:focus,
+    .header .history-search__input.has-value {
         width: 100%;
         margin-left: 0;
     }

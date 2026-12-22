@@ -11,6 +11,7 @@ type (
 	ErrorPageData struct {
 		BasePaths  paths.HttpPaths
 		BaseValues baseValues
+		BaseIcons  baseIcons
 		Values     ErrorPageValues
 		Extra      map[string]any
 	}

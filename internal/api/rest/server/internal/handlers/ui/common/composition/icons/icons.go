@@ -5,12 +5,42 @@ import (
 )
 
 var (
-	InfoIcon                 = newIcon("InfoIcon", "info-icon.svg")
-	WarningIcon              = newIcon("WarningIcon", "warning-icon.svg")
-	ErrorIcon                = newIcon("ErrorIcon", "error-icon.svg")
-	LinkSingleHorizontalIcon = newIcon("LinkSingleHorizontalIcon", "link-2-icon.svg")
-	LinkDoubleDiagonalIcon   = newIcon("LinkDoubleDiagonalIcon", "link-icon.svg")
+	ElengrabLogoIcon         = newBaseIcon("ElengrabLogoIcon", "logo-icon.svg")
+	InfoIcon                 = newBaseIcon("InfoIcon", "info-icon.svg")
+	WarningIcon              = newBaseIcon("WarningIcon", "warning-triangle-icon.svg")
+	WarningHexagonIcon       = newBaseIcon("WarningHexagonIcon", "warning-hexagon-icon.svg")
+	ErrorIcon                = newBaseIcon("ErrorIcon", "error-icon.svg")
+	HomeIcon                 = newBaseIcon("HomeIcon", "home-icon.svg")
+	LinkSingleHorizontalIcon = newBaseIcon("LinkSingleHorizontalIcon", "link-single-horizontal-icon.svg")
+	LinkDoubleDiagonalIcon   = newBaseIcon("LinkDoubleDiagonalIcon", "link-double-diagonal-icon.svg")
+	NavigationMenuIcon       = newBaseIcon("NavigationMenuIcon", "navigation-menu-icon.svg")
+	DownloadIcon             = newBaseIcon("DownloadIcon", "download-light-icon.svg")
+	DeleteTrashIcon          = newBaseIcon("DeleteTrashIcon", "delete-trash-icon.svg")
+	WaitClockIcon            = newBaseIcon("WaitClockIcon", "wait-clock-icon.svg")
+	RefreshDoubleArrowIcon   = newBaseIcon("RefreshDoubleArrowIcon", "refresh-double-arrow-icon.svg")
+	RepeatInfoIcon           = newBaseIcon("RepeatInfoIcon", "repeat-info-icon.svg")
+	ExternalLinkIcon         = newBaseIcon("ExternalLinkIcon", "external-link-icon.svg")
+	MusicNoteIcon            = newBaseIcon("MusicNoteIcon", "music-note-icon.svg")
+	CheckIcon                = newBaseIcon("CheckIcon", "check-icon.svg")
+	UsersSimpleIcon          = newBaseIcon("UsersSimpleIcon", "users-simple-icon.svg")
+	UserSimpleIcon           = newBaseIcon("UserSimpleIcon", "user-simple-icon.svg")
+	LockIcon                 = newBaseIcon("LockIcon", "lock-icon.svg")
+	ListIcon                 = newBaseIcon("ListIcon", "list-icon.svg")
+	ListMarkerIcon           = newBaseIcon("ListMarkerIcon", "list-marker-icon.svg")
+	ListAddIcon              = newBaseIcon("ListAddIcon", "list-add-icon.svg")
+	VideoCameraSimpleIcon    = newBaseIcon("VideoCameraSimpleIcon", "video-camera-simple-icon.svg")
+	VinylRecordIcon          = newBaseIcon("VinylRecordIcon", "vinyl-record-icon.svg")
+	PlayIcon                 = newBaseIcon("PlayIcon", "play-icon.svg")
+	PlayRoundedIcon          = newBaseIcon("PlayRoundedIcon", "play-rounded-icon.svg")
+	PlayRoundedFilledIcon    = newBaseIcon("PlayRoundedFilledIcon", "play-rounded-filled-icon.svg")
+	PauseIcon                = newBaseIcon("PauseIcon", "pause-icon.svg")
+	SoundOnIcon              = newBaseIcon("SoundOnIcon", "sound-on-icon.svg")
+	SoundOffIcon             = newBaseIcon("SoundOffIcon", "sound-off-icon.svg")
+	ArrowIntoSquareIcon      = newBaseIcon("ArrowIntoSquareIcon", "arrow-into-square-icon.svg")
+	CopyIcon                 = newBaseIcon("CopyIcon", "copy-icon.svg")
+)
 
+var (
 	UserMenuSearchIcon   = newIcon("UserMenuSearchIcon", "search-icon.svg")
 	UserMenuDownloadIcon = newIcon("UserMenuDownloadIcon", "add-media-icon.svg")
 	SearchBackArrowIcon  = newIcon("SearchBackArrowIcon", "back-arrow-icon.svg")
@@ -21,75 +51,71 @@ var (
 	UserAvatarAnonymIcon = newIcon("UserAvatarAnonymIcon", "user-anonymous-2.svg")
 
 	FaviconIcon = newIcon("FaviconIcon", "favicon.svg")
-	LogoIcon    = newIcon("LogoIcon", "logo-icon.svg")
-
-	DonateIcon = newIcon("DonateIcon", "coffee-icon.svg")
+	DonateIcon  = newIcon("DonateIcon", "coffee-icon.svg")
 
 	UploadMenuPlusIcon         = newIcon("UploadMenuPlusIcon", "plus-icon.svg")
-	UploadMenuDownloadListIcon = newIcon("UploadMenuDownloadListIcon", "list-add-icon.svg")
+	UploadMenuDownloadListIcon = ListAddIcon
 	UploadMenuUploadFileIcon   = newIcon("UploadMenuUploadFileIcon", "upload-file-icon.svg")
-	UploadMenuMyDownloadsIcon  = newIcon("UploadMenuMyDownloadsIcon", "list-icon.svg")
+	UploadMenuMyDownloadsIcon  = ListIcon
 
 	IndexGrabSettingsButtonIcon = newIcon("IndexGrabSettingsButtonIcon", "settings-icon.svg")
 	IndexGrabGetButtonIcon      = newIcon("IndexGrabGetButtonIcon", "download-cloud-icon.svg")
 
-	DownloadIcon           = newIcon("DownloadIcon", "download-light-icon.svg")
-	DownloadFailedIcon     = newIcon("DownloadFailedIcon", "download-warning-icon.svg")
-	DownloadPendingIcon    = newIcon("DownloadPendingIcon", "download-wait-icon.svg")
-	DownloadDeleteIcon     = newIcon("DownloadDeleteIcon", "download-delete-icon.svg")
-	DownloadRefreshingIcon = newIcon("DownloadRefreshingIcon", "refresh-icon.svg")
+	DownloadFailedIcon     = WarningHexagonIcon
+	DownloadPendingIcon    = WaitClockIcon
+	DownloadRefreshingIcon = RefreshDoubleArrowIcon
 
-	MediaAddToQueueIcon = newIcon("MediaAddToQueueIcon", "add-to-queue-icon.svg")
+	MediaAddToQueueIcon = ListMarkerIcon
 
-	MediaVideoPlayingIcon = newIcon("MediaVideoPlayingIcon", "video-icon.svg")
+	MediaVideoPlayingIcon = VideoCameraSimpleIcon
 
-	MediaAudioPlayingIcon = newIcon("MediaAudioPlayingIcon", "compact-disc-icon.svg")
-	MediaAudioPlayIcon    = newIcon("MediaAudioPlayIcon", "play-2-icon.svg")
-	MediaAudioPauseIcon   = newIcon("MediaAudioPauseIcon", "pause-icon.svg")
+	MediaAudioPlayingIcon = VinylRecordIcon
+	MediaAudioPlayIcon    = PlayRoundedFilledIcon
+	MediaAudioPauseIcon   = PauseIcon
 
-	MediaPublicIcon        = newIcon("MediaPublicIcon", "visibility-public-people.svg")
-	MediaAuthenticatedIcon = newIcon("MediaAuthenticatedIcon", "visibility-authenticated-user-icon.svg")
-	MediaPrivateIcon       = newIcon("MediaPrivateIcon", "visibility-private-lock.svg")
+	MediaPublicIcon        = UsersSimpleIcon
+	MediaAuthenticatedIcon = UserSimpleIcon
+	MediaPrivateIcon       = LockIcon
 
-	MediaAudioNoteIcon = newIcon("MediaAudioNoteIcon", "music-note-icon.svg")
-	MediaShareLinkIcon = newIcon("DownloadShareLinkIcon", "link-icon.svg")
-	MediaWatchedIcon   = newIcon("DownloadWatchedIcon", "check-icon.svg")
+	MediaAudioNoteIcon = MusicNoteIcon
+	MediaShareLinkIcon = LinkDoubleDiagonalIcon
+	MediaWatchedIcon   = CheckIcon
 
 	MediaDefaultIcon                  = newIcon("MediaDefaultIcon", "media-default-icon.svg")
-	DownloadRepeatIcon                = newIcon("DownloadRepeatIcon", "download-repeat-icon.svg")
-	DownloadSourceLinkIcon            = newIcon("DownloadSourceLinkIcon", "external-link-icon.svg")
-	DownloadMetaUserNameSeparatorIcon = newIcon("DownloadMetaUserNameSeparatorIcon", "play-icon.svg")
+	DownloadRepeatIcon                = RepeatInfoIcon
+	DownloadSourceLinkIcon            = ExternalLinkIcon
+	DownloadMetaUserNameSeparatorIcon = PlayIcon
 
 	DownloadAvatarPlaceholderIcon = newIcon("DownloadAvatarPlaceholderIcon", "media-default-icon.svg")
 
-	CopyURLIcon = newIcon("CopyURLIcon", "copy-icon.svg")
+	CopyURLIcon = CopyIcon
 
 	AccountMenuLogoutIcon = newIcon("AccountMenuLogoutIcon", "menu-logout-icon.svg")
 
 	DownloaderRowMenuPlayIcon            = newIcon("DownloaderRowMenuPlayIcon", "menu-play-icon.svg")
-	DownloaderRowMenuExternalLinkIcon    = newIcon("DownloaderRowMenuExternalLinkIcon", "menu-external-link-icon.svg")
+	DownloaderRowMenuExternalLinkIcon    = ExternalLinkIcon
 	DownloaderRowMenuShareIcon           = newIcon("DownloaderRowMenuShareIcon", "share-2-icon.svg")
 	DownloaderRowMenuCopyLinkIcon        = newIcon("DownloaderRowMenuCopyLinkIcon", "copy-link-icon.svg")
 	DownloaderRowMenuShareViaIcon        = newIcon("DownloaderRowMenuShareViaIcon", "share-icon.svg")
 	DownloaderRowMenuDeleteLinkIcon      = newIcon("DownloaderRowMenuDeleteLinkIcon", "remove-link-icon.svg")
-	DownloaderRowMenuDeleteIcon          = newIcon("DownloaderRowMenuDeleteIcon", "download-delete-icon.svg")
+	DownloaderRowMenuDeleteIcon          = DeleteTrashIcon
 	DownloaderRowMenuEditIcon            = newIcon("DownloaderRowMenuEditIcon", "edit-icon.svg")
 	DownloaderRowMenuUpdateMetadataIcon  = newIcon("DownloaderRowMenuUpdateMetadataIcon", "update-icon.svg")
-	DownloaderRowMenuUpdateErrorInfoIcon = newIcon("DownloaderRowMenuUpdateErrorInfoIcon", "download-warning-icon.svg")
+	DownloaderRowMenuUpdateErrorInfoIcon = WarningHexagonIcon
 
 	AdminUsersIcon    = newIcon("AdminUsersIcon", "users.svg")
 	AdminUserEditIcon = newIcon("AdminUserEditIcon", "user-edit.svg")
 
-	VideoPlayerMinimizeIcon = newIcon("VideoPlayerMinimizeIcon", "minimize-square-2-icon.svg")
+	VideoPlayerMinimizeIcon = ArrowIntoSquareIcon
 
-	VideoPreviewSoundOnIcon  = newIcon("VideoPreviewSoundOnIcon", "sound-on.svg")
-	VideoPreviewSoundOffIcon = newIcon("VideoPreviewSoundOffIcon", "sound-off.svg")
-	VideoPreviewPlayIcon     = newIcon("VideoPreviewPlayIcon", "play-3-icon.svg")
-	VideoPreviewPauseIcon    = newIcon("VideoPreviewPauseIcon", "pause-icon.svg")
+	VideoPreviewSoundOnIcon  = SoundOnIcon
+	VideoPreviewSoundOffIcon = SoundOffIcon
+	VideoPreviewPlayIcon     = PlayRoundedIcon
+	VideoPreviewPauseIcon    = PauseIcon
 
 	DownloadListDialogIcon    = newIcon("DownloadListDialogIcon", "download-list-icon.svg")
 	DownloadListGetDialogIcon = newIcon("DownloadListGetDialogIcon", "download-cloud-icon.svg")
-	ShareLinkDialogIcon       = newIcon("ShareLinkDialogIcon", "link-2-icon.svg")
+	ShareLinkDialogIcon       = LinkSingleHorizontalIcon
 
 	DialogUploadFileIcon = newIcon("DialogUploadFileIcon", "upload-file-icon.svg")
 )

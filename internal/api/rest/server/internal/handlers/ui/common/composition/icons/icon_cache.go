@@ -13,8 +13,9 @@ const iconCacheTTL = 0 * time.Hour
 var iconRep = newIconRepository(iconCacheTTL)
 
 type iconEntry struct {
-	raw    []byte
-	symbol []byte
+	raw       []byte
+	symbolRaw []byte
+	spriteRaw []byte
 }
 
 func (icon *iconEntry) Clone() *iconEntry {

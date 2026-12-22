@@ -51,7 +51,7 @@ func (h *AdminHandlers) renderPage(ctx *fasthttp.RequestCtx, ctxUser dauth.AuthC
 			PageLogoHTML:     page.LogoHTML(),
 
 			UserAvatar: pages.UserAvatar{
-				Icon: icons.UserAvatarIconByType(ctxUser.UserType()).FileHTML(),
+				Icon: icons.UserAvatarIconByType(ctxUser.UserType()).HTML(),
 			},
 
 			NavMenu:             navmenu.NewMenuItems(page.Name),

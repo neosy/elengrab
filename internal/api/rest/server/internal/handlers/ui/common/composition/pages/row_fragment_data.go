@@ -12,12 +12,15 @@ import (
 type RowFragmentData struct {
 	BasePaths     paths.HttpPaths
 	BaseValues    baseValues
+	BaseIcons     baseIcons
 	Values        *RowFragmentValues
 	IconFileNames map[string]string
 	Extra         map[string]any
 }
 
 type RowFragmentValues struct {
+	VideoPreview
+
 	DownloadID        string
 	DownloadCreatedAt time.Time
 

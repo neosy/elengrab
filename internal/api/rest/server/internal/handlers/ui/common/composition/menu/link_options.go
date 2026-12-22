@@ -8,7 +8,7 @@ import (
 )
 
 type linkOptions struct {
-	URLTemplate string
+	URL string
 	Placeholder string
 	NewTab      bool
 

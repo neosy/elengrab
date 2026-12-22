@@ -10,6 +10,7 @@ type (
 	EditMediaPageData struct {
 		BasePaths  paths.HttpPaths
 		BaseValues baseValues
+		BaseIcons  baseIcons
 		Paths      PagePaths
 		Values     EditMediaPageValues
 		Extra      map[string]any

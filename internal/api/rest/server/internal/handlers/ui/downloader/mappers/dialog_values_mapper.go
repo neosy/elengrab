@@ -11,8 +11,8 @@ import (
 
 func (m *Mappers) MapAboutDialogValues(info udto.SystemInfoResponse) pages.AboutDialogValues {
 	return pages.AboutDialogValues{
-		LogoIcon:   icons.FaviconIcon.FileHTML(),
-		DonateIcon: icons.DonateIcon.FileHTML(),
+		LogoIcon:   icons.FaviconIcon.HTML(),
+		DonateIcon: icons.DonateIcon.HTML(),
 
 		VersionLinkEnabled: !strings.HasSuffix(info.AppVersion, "b"),
 
@@ -29,7 +29,7 @@ func (m *Mappers) MapAboutDialogValues(info udto.SystemInfoResponse) pages.About
 
 func (m *Mappers) MapUploadFileDialogValues() pages.UploadFileDialogValues {
 	return pages.UploadFileDialogValues{
-		LogoIcon:       icons.DialogUploadFileIcon.FileHTML(),
+		LogoIcon:       icons.DialogUploadFileIcon.HTML(),
 		VisibilityList: pages.VisibilityList(),
 		Visibility:     iconfig.InitialMediaVisibility().String(),
 	}
@@ -37,13 +37,13 @@ func (m *Mappers) MapUploadFileDialogValues() pages.UploadFileDialogValues {
 
 func (m *Mappers) MapDownloadListDialogValues() pages.DownloadListDialogValues {
 	return pages.DownloadListDialogValues{
-		LogoIcon:          icons.DownloadListDialogIcon.FileHTML(),
-		GetListButtonIcon: icons.DownloadListGetDialogIcon.FileHTML(),
+		LogoIcon:          icons.DownloadListDialogIcon.HTML(),
+		GetListButtonIcon: icons.DownloadListGetDialogIcon.HTML(),
 	}
 }
 
 func (m *Mappers) MapShareLinkDialogValues() pages.ShareLinkDialogValues {
 	return pages.ShareLinkDialogValues{
-		LogoIcon: icons.ShareLinkDialogIcon.FileHTML(),
+		LogoIcon: icons.ShareLinkDialogIcon.SpriteHTML(),
 	}
 }

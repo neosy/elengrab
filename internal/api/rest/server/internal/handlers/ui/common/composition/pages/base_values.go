@@ -4,6 +4,7 @@ import (
 	"html/template"
 
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/icons"
+	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/menu"
 	iconfig "github.com/neosy/elengrab/internal/config"
 )
 
@@ -21,6 +22,11 @@ const (
 	IndexGrabGetButtonTitle       = "Get"
 )
 
+type baseIcons struct {
+	Copy           template.HTML
+	NavigationMenu template.HTML
+}
+
 type baseValues struct {
 	Title       string
 	Description string
@@ -37,6 +43,9 @@ type baseValues struct {
 	LogoIcon template.HTML
 
 	SVGSymbolsHTML template.HTML
+
+	ShowNavigationMenu  bool
+	NavigationMenuItems menu.NavigationMenuIctions
 }
 
 func NewBaseValues() baseValues {
@@ -50,9 +59,16 @@ func NewBaseValues() baseValues {
 		Header:     Header,
 		AppVersion: iconfig.AppVersion,
 
-		LogoIcon: icons.LogoIcon.FileHTML(),
+		LogoIcon: icons.ElengrabLogoIcon.SpriteHTML(),
 
-		SVGSymbolsHTML: icons.CommonSVGSymbols.RenderSVGSymbols(),
+		SVGSymbolsHTML: icons.BaseSVGSymbols.RenderSVGSymbols(),
+	}
+}
+
+func NewBaseIcons() baseIcons {
+	return baseIcons{
+		Copy:           icons.CopyIcon.SpriteHTML(),
+		NavigationMenu: icons.NavigationMenuIcon.SpriteHTML(),
 	}
 }
 

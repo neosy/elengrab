@@ -7,6 +7,7 @@ type (
 	PageFragmentData struct {
 		BasePaths  paths.HttpPaths
 		BaseValues baseValues
+		BaseIcons  baseIcons
 		Extra      map[string]any
 	}
 )

@@ -1,8 +1,11 @@
+import { CLASS_NAMES as CONSTS_CLASS_NAMES } from './constants.js';
 import { isPWA } from "./browser.js";
 
 const MENU_HASH = "#menu"
 
 const CLASS_NAMES = {
+  ...CONSTS_CLASS_NAMES,
+
   menuOverlayShow: 'menu-overlay--show',
   menuMobileLayout: 'menu--mobile-layout',
   menuAction: 'menu-action',
@@ -11,6 +14,13 @@ const CLASS_NAMES = {
   menuUp: 'menu--up',
   menuDown: 'menu--down',
   menuScroll: 'menu--scroll',
+
+  navigationMenuButton: 'header-navigation-menu-button',
+  navigationMenuOverlay: 'navigation-menu-overlay',
+  navigationMenu: 'navigation-menu',
+  navigationMenuState: {
+    open:'is-open',
+  },
 
   getMenuStateClasses() {
     return [
@@ -42,10 +52,14 @@ const DOM_IDS = {
 
 const DOM_ELEMENTS = {
   menuOverlay: null,
+  navigationMenuButton: null,
+  navigationMenuOverlay: null,
 }
 
 function initDomElements() {
   DOM_ELEMENTS.menuOverlay = document.getElementById(DOM_IDS.menuOverlay);
+  DOM_ELEMENTS.navigationMenuButton = document.querySelector(CLASS_SELECTORS.navigationMenuButton);
+  DOM_ELEMENTS.navigationMenuOverlay = document.querySelector(CLASS_SELECTORS.navigationMenuOverlay);
 }
 
 let activeMenus = new Set();
@@ -353,6 +367,70 @@ export function positionFloatingMenu(menu, btn) {
 
   menu.style.left = 'auto';
   menu.style.right = `${window.innerWidth - rect.right}px`;
+}
+
+/**
+ * Initializes the navigation menu.
+ *
+ * @param {Object} config - Navigation menu configuration.
+ * @param {string} [config.triggerSelector] - Navigation menu trigger selector.
+ *
+ * Hooks (DOM lifecycle):
+ * @property {(menu: HTMLElement, trigger: HTMLElement) => void} [beforeOpen]
+ * @property {(menu: HTMLElement) => void} [afterClose]
+*/
+export function initNavigationMenu(config = {}) {
+    const {
+      triggerSelector,
+      beforeOpen,
+      afterClose
+    } = config;
+    const navigationMenuOverlay = DOM_ELEMENTS.navigationMenuOverlay;
+
+    let navigationMenuButton = DOM_ELEMENTS.navigationMenuButton;
+    if (triggerSelector) {
+        navigationMenuButton = document.querySelector(triggerSelector);
+    }
+
+    if (!navigationMenuOverlay || !navigationMenuButton) {
+        return;
+    }
+
+    const navigationMenu = navigationMenuOverlay.querySelector(CLASS_SELECTORS.navigationMenu);
+    const navigationMenuCloseButton = navigationMenuOverlay.querySelector(CLASS_SELECTORS.navigationMenuButton);
+
+    if (!navigationMenu || !navigationMenuCloseButton) {
+        return;
+    }
+
+    const openMenu = () => {
+        beforeOpen?.(navigationMenu, navigationMenuButton);
+        document.documentElement.classList.add(CLASS_NAMES.ui.blockingActive);
+        document.body.classList.add(CLASS_NAMES.ui.blockingActive);
+        navigationMenuOverlay.classList.add(CLASS_NAMES.navigationMenuState.open);
+    };
+
+    const closeMenu = () => {
+        navigationMenuOverlay.classList.remove(CLASS_NAMES.navigationMenuState.open);
+        document.documentElement.classList.remove(CLASS_NAMES.ui.blockingActive);
+        document.body.classList.remove(CLASS_NAMES.ui.blockingActive);
+        afterClose?.(navigationMenu);
+    };
+
+    navigationMenuButton.addEventListener('click', openMenu);
+    navigationMenuCloseButton.addEventListener('click', closeMenu);
+
+    navigationMenuOverlay.addEventListener('click', (event) => {
+        if (event.target === navigationMenuOverlay) {
+            closeMenu();
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && navigationMenuOverlay.classList.contains(CLASS_NAMES.navigationMenuState.open)) {
+            closeMenu();
+        }
+    });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
