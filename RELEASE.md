@@ -38,6 +38,7 @@
   - Disabled action buttons when no items are available.
 - Opened the video player in minimized mode in place of the active audio player when selecting a video. [L234]
 - Unified circular action button styles in dialogs.
+- Added an app navigation menu with links to My Downloads and Public Links. [L243]
 
 ### 🔄 Changed
 - Changed duplicate removal to preserve the first registered file and remove subsequent duplicates. [L229]

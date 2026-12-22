@@ -40,7 +40,7 @@ func (h *DownloaderHandlers) AccountMenuHandler(ctx *fasthttp.RequestCtx) {
 		Extra:     extraData,
 
 		UserAvatar: pages.UserAvatar{
-			Icon: icons.UserAvatarIconByType(authCtx.UserType()).FileHTML(),
+			Icon: icons.UserAvatarIconByType(authCtx.UserType()).HTML(),
 		},
 	}
 

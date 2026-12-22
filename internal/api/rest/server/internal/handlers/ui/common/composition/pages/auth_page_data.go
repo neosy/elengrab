@@ -7,6 +7,7 @@ type (
 	AuthLoginPageData struct {
 		BasePaths  paths.HttpPaths
 		BaseValues baseValues
+		BaseIcons  baseIcons
 		Paths      PagePaths
 		Values     AuthLoginPageValues
 		Extra      map[string]any
@@ -22,6 +23,7 @@ type (
 	AuthRegisterPageData struct {
 		BasePaths  paths.HttpPaths
 		BaseValues baseValues
+		BaseIcons  baseIcons
 		Paths      PagePaths
 		Extra      map[string]any
 	}

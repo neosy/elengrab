@@ -133,14 +133,49 @@ html, body {
     }
 }
 
+.header {
+    --header-container-display: grid;
+    --header-container-grid-template-columns: 1fr auto 1fr;
+    --header-container-justify-content: center;
+    --header-container-gap: 16px;
+    --header-left-display: block;
+    --header-left-justify-self: start;
+    --header-right-width: auto;
+}
+
+@media (max-width: 768px) {
+    .header {
+        --header-container-justify-content: left;
+    }
+
+    .header:has(.header-navigation-menu-button) {
+        --header-container-display: flex;
+        --header-right-width: 100%;
+    }
+
+    .header:not(:has(.header-navigation-menu-button)) {
+        --header-container-grid-template-columns: auto 1fr;
+        --header-left-display: none;
+    }
+}
+
+@media (max-width: 580px) {
+    .header {
+        --header-container-display: flex;
+        --header-right-width: 100%;
+        --header-container-gap: 4px;
+    }
+}
+
 .header__container {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    display: var(--header-container-display);
+    grid-template-columns: var(--header-container-grid-template-columns);
+    gap: var(--header-container-gap);
 
     height: 100%;
     
     align-items: var(--header-align-items);
-    justify-content: center;
+    justify-content: var(--header-container-justify-content);
 }
 
 .header__container * {
@@ -148,17 +183,8 @@ html, body {
 }
 
 .header__left {
-    justify-self: start;
-}
-
-@media (max-width: 768px) {
-    .header__container {
-        grid-template-columns: auto 1fr;
-    }
-
-    .header__left {
-        display: none;
-    }
+    display: var(--header-left-display);
+    justify-self: var(--header-left-justify-self);
 }
 
 .header__content {
@@ -170,6 +196,8 @@ html, body {
 
 .header__right {
     display: flex;
+
+    width: var(--header-right-width);
 
     align-items: flex-start;
     justify-content: flex-end;
@@ -216,16 +244,6 @@ body.ui-blocking-active {
     box-shadow: var(--main-border-box-shadow);
 }
 
-@media (max-width: 580px) {
-    .header__container {
-        display: flex;
-    }
-
-    .header__right {
-        width: 100%;
-    }
-}
-
 .header__link {
     display: flex;
 
@@ -258,10 +276,6 @@ header.is-search .header__container {
 }
 
 @media (max-width: 768px) {
-    .header__container {
-        justify-content: left;
-    }
-
     .main {
         min-height: calc(100vh - 40px - 2*8px - 2*15px);
     }

@@ -86,12 +86,12 @@ func (h *DownloaderHandlers) renderChannelPage(
 	pagesListValues.ResultNoRows = rowsBuf.Len() == 0
 	pagesListValues.ResultRowsHTML = template.HTML(rowsBuf.String())
 	pagesListValues.AboutDialog = h.mappers.MapAboutDialogValues(systemInfo)
-	pagesListValues.VideoPlayerMinimizeIcon = icons.VideoPlayerMinimizeIcon.FileHTML()
-	pagesListValues.VideoPlayingIcon = icons.MediaVideoPlayingIcon.FileHTML()
-	pagesListValues.AudioPlayingIcon = icons.MediaAudioPlayingIcon.FileHTML()
-	pagesListValues.AudioNoteIcon = icons.MediaAudioNoteIcon.FileHTML()
-	pagesListValues.PlayIcon = icons.MediaAudioPlayIcon.FileHTML()
-	pagesListValues.PauseIcon = icons.MediaAudioPauseIcon.FileHTML()
+	pagesListValues.VideoPlayerMinimizeIcon = icons.VideoPlayerMinimizeIcon.SpriteHTML()
+	pagesListValues.VideoPlayingIcon = icons.MediaVideoPlayingIcon.SpriteHTML()
+	pagesListValues.AudioPlayingIcon = icons.MediaAudioPlayingIcon.SpriteHTML()
+	pagesListValues.AudioNoteIcon = icons.MediaAudioNoteIcon.SpriteHTML()
+	pagesListValues.PlayIcon = icons.MediaAudioPlayIcon.SpriteHTML()
+	pagesListValues.PauseIcon = icons.MediaAudioPauseIcon.SpriteHTML()
 
 	pageData := pages.ChannelPageData{
 		BasePaths:  paths.NewHttpPaths(),

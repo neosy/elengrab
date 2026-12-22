@@ -10,6 +10,7 @@ import (
 type IndexPageData struct {
 	BasePaths  paths.HttpPaths
 	BaseValues baseValues
+	BaseIcons  baseIcons
 	Paths      PagePaths
 	Values     IndexPageValues
 	Extra      map[string]any

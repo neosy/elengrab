@@ -7,6 +7,7 @@ import (
 
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/clientcap"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/icons"
+	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/menu"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages"
 	contenttype "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages/content_type"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/paths"
@@ -56,6 +57,8 @@ func (h *DownloaderHandlers) renderIndexPage(
 	baseValues := pages.NewBaseValues()
 	baseValues.MetaOgItems = pagesdata.BuildMetaOgItems(helper.GetBaseURL(ctx))
 	baseValues.SVGSymbolsHTML = icons.IndexPageSVGSymbols.RenderSVGSymbols()
+	baseValues.ShowNavigationMenu = true
+	baseValues.NavigationMenuItems = menu.NavigationMenuActions(authCtx.Login, h.downloader.CanCreateMediaDownload(authCtx))
 
 	queryFilters := h.mappers.MapQueryFiltersDomainToFilters(query.Filters)
 
@@ -70,12 +73,12 @@ func (h *DownloaderHandlers) renderIndexPage(
 	)
 	pagesListValues.ResultNoRows = rowsBuf.Len() == 0
 	pagesListValues.ResultRowsHTML = template.HTML(rowsBuf.String())
-	pagesListValues.VideoPlayerMinimizeIcon = icons.VideoPlayerMinimizeIcon.FileHTML()
-	pagesListValues.VideoPlayingIcon = icons.MediaVideoPlayingIcon.FileHTML()
-	pagesListValues.AudioPlayingIcon = icons.MediaAudioPlayingIcon.FileHTML()
-	pagesListValues.AudioNoteIcon = icons.MediaAudioNoteIcon.FileHTML()
-	pagesListValues.PlayIcon = icons.MediaAudioPlayIcon.FileHTML()
-	pagesListValues.PauseIcon = icons.MediaAudioPauseIcon.FileHTML()
+	pagesListValues.VideoPlayerMinimizeIcon = icons.VideoPlayerMinimizeIcon.SpriteHTML()
+	pagesListValues.VideoPlayingIcon = icons.MediaVideoPlayingIcon.SpriteHTML()
+	pagesListValues.AudioPlayingIcon = icons.MediaAudioPlayingIcon.SpriteHTML()
+	pagesListValues.AudioNoteIcon = icons.MediaAudioNoteIcon.SpriteHTML()
+	pagesListValues.PlayIcon = icons.MediaAudioPlayIcon.SpriteHTML()
+	pagesListValues.PauseIcon = icons.MediaAudioPauseIcon.SpriteHTML()
 
 	pagesListValues.AboutDialog = h.mappers.MapAboutDialogValues(systemInfo)
 
@@ -92,6 +95,7 @@ func (h *DownloaderHandlers) renderIndexPage(
 	pageData := pages.IndexPageData{
 		BasePaths:  paths.NewHttpPaths(),
 		BaseValues: baseValues,
+		BaseIcons:  pages.NewBaseIcons(),
 		Paths: pages.PagePaths{
 			Css:         cssPaths,
 			JsScripts:   jsScripts,
@@ -102,9 +106,9 @@ func (h *DownloaderHandlers) renderIndexPage(
 
 			GrabForm: pages.MediaGrabForm{
 				InputPlaceholder:   pages.IndexGrabFormInputPlaceholder,
-				SettingsButtonIcon: icons.IndexGrabSettingsButtonIcon.FileHTML(),
+				SettingsButtonIcon: icons.IndexGrabSettingsButtonIcon.HTML(),
 				GetButtonTitle:     pages.IndexGrabGetButtonTitle,
-				GetButtonIcon:      icons.IndexGrabGetButtonIcon.FileHTML(),
+				GetButtonIcon:      icons.IndexGrabGetButtonIcon.HTML(),
 			},
 
 			DiskFree: humanize.Bytes(int64(systemInfo.DiskFree)),

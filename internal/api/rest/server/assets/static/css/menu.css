@@ -202,3 +202,152 @@ body.ui-blocking-active .menu-overlay--show {
 .menu-close:hover {
   background-color: var(--button-hover-bg);
 }
+
+/* =================== Navigation menu button =================== */
+
+.header-navigation-menu-button {
+    display: flex;
+
+    width: auto;
+    height: 40px;
+
+    padding: 0;
+
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 6px;
+
+    background: transparent;
+    color: inherit;
+
+    cursor: pointer;
+}
+
+.header-navigation-menu-button:hover {
+    background: var(--color-background-hover);
+}
+
+.header-navigation-menu-button svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* =================== Navigation menu =================== */
+
+.navigation-menu-overlay {
+    position: fixed;
+    z-index: 500;
+
+    visibility: hidden;
+    opacity: 0;
+
+    inset: 0;
+
+    background: rgb(0 0 0 / 50%);
+
+    transition: opacity 200ms ease, visibility 200ms ease;
+}
+
+.navigation-menu-overlay.is-open {
+    visibility: visible;
+    opacity: 1;
+}
+
+.navigation-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    width: 250px;
+    max-width: 85%;
+    height: 100%;
+
+    padding: 16px;
+    padding-top: 0px;
+
+    background: var(--navigation-menu-bg);
+
+    box-shadow: 2px 0 12px rgb(0 0 0 / 20%);
+
+    transform: translateX(-100%);
+    transition: transform 200ms ease;
+}
+
+.navigation-menu-overlay.is-open .navigation-menu {
+    transform: translateX(0);
+}
+
+.navigation-menu-header {
+    --header-logo-image-height: 1.8em;
+}
+
+.navigation-menu-header {
+    display: flex;
+    gap: 8px;
+
+    height: var(--header-height);
+    flex: 0 0 var(--header-height);
+
+    align-items: center;
+}
+
+.navigation-menu-header .header__title {
+    font-size: 28px;
+}
+
+.navigation-menu-items {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.navigation-menu-item {
+    display: flex;
+    position: relative;
+
+    min-height: 40px;
+
+    margin-right: 12px;
+    padding: 0 12px;
+
+    align-items: center;
+
+    border-radius: 20px;
+
+    color: var(--text-primary);
+
+    font-size: 0.95em;
+    text-decoration: none;
+
+    transform: scaleX(1);
+    transform-origin: left center;
+    transition: transform 0.2s ease;
+}
+
+.navigation-menu-item .icon {
+    flex: 0 0 24px;
+    margin-right: 24px;
+    font-size: 1.6em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .navigation-menu-item:hover {
+        background: var(--navigation-menu-item-hover-bg);
+        transform: scale(1.05);
+    }
+}
+
+.navigation-menu-items a:focus-visible {
+    outline: 2px solid #065fd4;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navigation-menu-overlay,
+    .navigation-menu,
+    .navigation-menu-items a {
+        transition: none;
+    }
+}

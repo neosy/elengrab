@@ -6,33 +6,27 @@ import (
 )
 
 var (
-	commonIcons = []Icon{
-		InfoIcon,
-		WarningIcon,
-		ErrorIcon,
-		LinkSingleHorizontalIcon,
-		LinkDoubleDiagonalIcon,
-	}
+	baseIcons []Icon
 
-	CommonSVGSymbols = newSymbols(commonIcons...)
+	BaseSVGSymbols = newSymbols(baseIcons...)
 
 	IndexPageSVGSymbols = newSymbols(
 		slices.Concat(
-			commonIcons,
+			baseIcons,
 			[]Icon{},
 		)...,
 	)
 
 	ChannelPageSVGSymbols = newSymbols(
 		slices.Concat(
-			commonIcons,
+			baseIcons,
 			[]Icon{},
 		)...,
 	)
 
 	UserDownloadsPageSVGSymbols = newSymbols(
 		slices.Concat(
-			commonIcons,
+			baseIcons,
 			[]Icon{},
 		)...,
 	)

@@ -1,6 +1,8 @@
 package downloader
 
 import (
+	"bytes"
+
 	apierrors "github.com/neosy/elengrab/internal/api/errors"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/policy"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/helper"
@@ -55,5 +57,13 @@ func (h *DownloaderHandlers) UserDownloadsPageHandler(ctx *fasthttp.RequestCtx) 
 		return
 	}
 
-	h.renderUserDownloadsPage(ctx, authCtx, *user, query)
+	var bodyBuffer bytes.Buffer
+	err = h.renderUserDownloadsPage(ctx, &bodyBuffer, authCtx, *user, query)
+	if err != nil {
+		fasthttpx.WriteErrorx(ctx, err)
+		return
+	}
+
+	ctx.SetStatusCode(fasthttp.StatusOK)
+	ctx.SetBody(bodyBuffer.Bytes())
 }

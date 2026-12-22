@@ -8,6 +8,7 @@ import (
 type UserDownloadsPageData struct {
 	BasePaths  paths.HttpPaths
 	BaseValues baseValues
+	BaseIcons  baseIcons
 	Paths      PagePaths
 	Values     UserDownloadsPageValues
 	Extra      map[string]any
@@ -17,7 +18,7 @@ type UserDownloadsPageValues struct {
 	PagesListValues
 	PagesFooterValues
 
-	GrabForm MediaGrabForm
+	GrabForm   MediaGrabForm
 	UserHeader UserDownloadsHeader
 }
 

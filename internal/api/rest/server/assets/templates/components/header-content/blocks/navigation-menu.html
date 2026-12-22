@@ -1,0 +1,5 @@
+{{- define "header-navigation-menu" }}
+    {{- if .BaseValues.ShowNavigationMenu }}
+    <button class="header-navigation-menu-button" type="button" aria-label="Open navigation menu">{{ .BaseIcons.NavigationMenu }}</button>
+    {{- end }}
+{{- end }}
