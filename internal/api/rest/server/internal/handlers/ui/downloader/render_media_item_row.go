@@ -102,7 +102,7 @@ func (h *DownloaderHandlers) renderMediaItemRow(
 
 	if mediaInfo := params.downloadInfo.MediaInfo; mediaInfo != nil {
 		if mediaInfo.FormatType == dtypes.FormatTypeAudioOnly {
-			audioNoteIcon = icons.MediaAudioNoteIcon.FileHTML()
+			audioNoteIcon = icons.MediaAudioNoteIcon.SpriteHTML()
 		}
 
 		if params.downloadInfo.FileSize != nil && *params.downloadInfo.FileSize > 0 {
@@ -227,20 +227,22 @@ func (h *DownloaderHandlers) renderMediaItemRow(
 		IsDownloadEvent:        params.isDownloadEvent,
 		ResultRowStatusTitle:   params.downloadInfo.StatusText,
 
-		RefreshingIcon:            icons.DownloadRefreshingIcon.FileHTML(),
-		MetaUserNameSeparatorIcon: icons.DownloadMetaUserNameSeparatorIcon.FileHTML(),
+		RefreshingIcon:            icons.DownloadRefreshingIcon.SpriteHTML(),
+		MetaUserNameSeparatorIcon: icons.DownloadMetaUserNameSeparatorIcon.SpriteHTML(),
 
 		VisibilityIcon: visibility.Icon,
 
 		AudioNoteIcon: audioNoteIcon,
-		ShareLinkIcon: icons.MediaShareLinkIcon.FileHTML(),
-		WatchedIcon:   icons.MediaWatchedIcon.FileHTML(),
+		ShareLinkIcon: icons.MediaShareLinkIcon.SpriteHTML(),
+		WatchedIcon:   icons.MediaWatchedIcon.SpriteHTML(),
 
-		AddToQueueIcon: icons.MediaAddToQueueIcon.FileHTML(),
+		PlayIcon: icons.PlayRoundedFilledIcon.SpriteHTML(),
 
-		DownloaderResultItemSourceLinkIcon: icons.DownloadSourceLinkIcon.FileHTML(),
-		DownloaderResultItemStatusIcon:     icons.DownloaderIconByStatus(params.downloadInfo.Status).FileHTML(),
-		DownloaderResultItemDeleteIcon:     icons.DownloadDeleteIcon.FileHTML(),
+		AddToQueueIcon: icons.MediaAddToQueueIcon.SpriteHTML(),
+
+		DownloaderResultItemSourceLinkIcon: icons.DownloadSourceLinkIcon.SpriteHTML(),
+		DownloaderResultItemStatusIcon:     icons.DownloaderIconByStatus(params.downloadInfo.Status).SpriteHTML(),
+		DownloaderResultItemDeleteIcon:     icons.DeleteTrashIcon.SpriteHTML(),
 
 		ResultRowFade:      params.ResultRowFade,
 		ResultMediaUrlFade: "",
@@ -251,7 +253,7 @@ func (h *DownloaderHandlers) renderMediaItemRow(
 
 	if params.downloadInfo.Status == dtypes.MediaDownloadStatusFailed {
 		data.DownloaderResultItemStatusFailedIcon = template.HTML(
-			icons.DownloadRepeatIcon.FileHTML(),
+			icons.DownloadRepeatIcon.SpriteHTML(),
 		)
 	}
 

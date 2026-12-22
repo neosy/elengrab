@@ -18,7 +18,7 @@ var settingsMenuActions = []settingsMenuAction{
 			Title:      "Grid view: on",
 			Text:       "Grid view",
 			Link: linkOptions{
-				URLTemplate: httppaths.DownloaderSettingsMenuPath,
+				URL: httppaths.DownloaderSettingsMenuPath,
 			},
 		},
 		icon: nil,
@@ -29,7 +29,7 @@ func SettingsMenuActions() []settingsMenuAction {
 	actions := append([]settingsMenuAction(nil), settingsMenuActions...)
 	for _, action := range actions {
 		if action.icon != nil {
-			action.IconSvg = action.icon.FileHTML()
+			action.IconSvg = action.icon.HTML()
 		}
 	}
 	return actions

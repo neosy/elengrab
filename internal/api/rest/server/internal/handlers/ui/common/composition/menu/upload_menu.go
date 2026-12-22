@@ -93,11 +93,11 @@ func UploadMenuActions(userLogin string, hasCreateAccess bool) []uploadMenuActio
 				continue
 			}
 
-			action.Link.URLTemplate = httppaths.BuildRootUserDownloadsPath(userLogin)
+			action.Link.URL = httppaths.BuildRootUserDownloadsPath(userLogin)
 		}
 
 		if action.icon != nil {
-			action.IconSvg = action.icon.FileHTML()
+			action.IconSvg = action.icon.HTML()
 		}
 
 		actions = append(actions, action)

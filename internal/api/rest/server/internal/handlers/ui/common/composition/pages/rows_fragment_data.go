@@ -12,6 +12,7 @@ type (
 	RowsFragmentData struct {
 		BasePaths  paths.HttpPaths
 		BaseValues baseValues
+		BaseIcons  baseIcons
 		Values     *RowsFragmentValues
 		Extra      map[string]any
 	}

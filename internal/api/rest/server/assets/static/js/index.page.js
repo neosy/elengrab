@@ -11,6 +11,7 @@ import * as sseClient from "./sse.js";
 import * as rowEventHandlers from './pages-list.sse.events.js';
 import * as commonEventHandlers from './sse.events.js';
 
+import { initNavigationMenu } from './menu.js';
 import { initIndexMenus as initMenus } from './pages-list.menu-configs.js';
 import * as view from './pages-list.view.js';
 import * as grabForm from './pages-list.grab-form.js';
@@ -77,6 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
     grabForm.initMediaGrabForm();
 
     // Init menus
+    initNavigationMenu();
     initMenus();
     
     // Init inline media player

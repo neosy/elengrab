@@ -1,16 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg"
-     width="1em"
-     height="1em"
-     viewBox="0 0 24 24"
-     fill="none"
-     stroke="currentColor"
-     stroke-width="1.125"
-     stroke-linecap="round"
-     stroke-linejoin="round">
+<svg width="1em" height="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="currentColor" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="12" cy="6" r="2.25"/>
     <path d="M6.75 18.75v-1.5c0-2.89 2.36-5.25 5.25-5.25s5.25 2.36 5.25 5.25v1.5"/>
     <circle cx="4.5" cy="7.5" r="1.5"/>
     <path d="M1.5 18v-.75c0-2.06 1.69-3.75 3.75-3.75H6"/>
     <circle cx="19.5" cy="7.5" r="1.5"/>
     <path d="M22.5 18v-.75c0-2.06-1.69-3.75-3.75-3.75H18"/>
+    </g>
 </svg>

@@ -35,6 +35,9 @@ func (r *routes) registerShareLink(handlers *downloader.DownloaderHandlers) {
 
 			g.HEAD(httppaths.ShareItemImagePath, handlers.ShareLinkImageHandler)
 			g.GET(httppaths.ShareItemImagePath, handlers.ShareLinkImageHandler)
+
+			g.HEAD(httppaths.LinksPath, handlers.ShareLinksHandler)
+			g.GET(httppaths.LinksPath, handlers.ShareLinksHandler)
 		}
 	}
 }

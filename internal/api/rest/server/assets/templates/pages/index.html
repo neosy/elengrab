@@ -32,6 +32,7 @@
 {{- end }}
 
 {{- define "overlays" }}
+    {{- template "navigation-menu" . }}
     {{- template "account-menu" . }}
     {{- if .Values.UploadMenuContent }}
       {{- template "upload-menu" . }}

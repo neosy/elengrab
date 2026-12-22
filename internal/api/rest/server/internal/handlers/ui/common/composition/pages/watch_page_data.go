@@ -19,6 +19,7 @@ type (
 	WatchPageData struct {
 		BasePaths  paths.HttpPaths
 		BaseValues baseValues
+		BaseIcons  baseIcons
 		Paths      PagePaths
 		Values     WatchPageValues
 		Extra      map[string]any
@@ -44,7 +45,7 @@ type (
 
 		MediaIsAudioOnly  bool
 		MediaIsPortrait   bool
-		MediaIsShort     bool
+		MediaIsShort      bool
 		MediaLoopPlayback bool
 
 		AboutDialog AboutDialogValues

@@ -15,3 +15,20 @@ body {
     background-color: var(--body-bg);
     color: var(--text-primary);
 }
+
+.icon {
+    display: inline-block;
+
+    width: 1em;
+    height: 1em;
+
+    vertical-align: middle;
+
+    flex-shrink: 0;
+
+    color: inherit;
+}
+
+.icon--elengrab-logo {
+    fill: #7eb980;
+}

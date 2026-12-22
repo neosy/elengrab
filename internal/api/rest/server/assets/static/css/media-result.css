@@ -870,10 +870,6 @@ img[data-src] {
     display: block;
 }
 
-.media-result__thumbnail-watched svg path {
-    stroke-width: 3;
-}
-
 .media-result__row.is-player-attached .thumbnail-watch-progress {
     --thumbnail-watch-progress-display: none;
 }
@@ -1558,20 +1554,20 @@ body:is(.list-view):has(.content-type-tab--in-progress.active) .media-result__st
     text-decoration: none;
 }
 
-.media-result__download-link .icon-download {
+.media-result__download-link .icon--download {
     transition: transform .25s ease;
 }
 
-.media-result__download-link:hover .icon-download {
+.media-result__download-link:hover .icon--download {
     transform: scale(1.2);
 }
 
-.icon-download {
+.icon--download {
     width: 25px;
     height: 25px;
 }
 
-.icon-download path {
+.icon--download path {
     fill: var(--download);
 }
 
@@ -1597,25 +1593,25 @@ body:is(.list-view):has(.content-type-tab--in-progress.active) .media-result__st
     margin-top: 25px;
 }
 
-.icon-download-wait {
+.icon--wait-clock {
     width: 25px;
     height: 25px;
 }
 
-.icon-download-wait path {
+.icon--wait-clock path {
     fill: var(--text-muted);
 }
 
-.icon-download-failed {
+.icon--warning-hexagon {
     width: 25px;
     height: 25px;
 }
 
-.icon-download-failed path {
+.icon--warning-hexagon path {
     fill: var(--error);
 }
 
-.icon-download-delete {
+.icon--delete-trash {
     width: 20px;
     height: 20px;
 }

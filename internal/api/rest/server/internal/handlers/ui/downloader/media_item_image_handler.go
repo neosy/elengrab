@@ -134,12 +134,12 @@ func (h *DownloaderHandlers) renderMediaItemImage(ctx *fasthttp.RequestCtx, req 
 	if hasChannelOrSite() {
 		downloadInfo, _ := h.downloader.GetDownloadInfo(ctx, req.authCtx, req.downloadID)
 		if downloadInfo != nil && !downloadInfo.Status.IsReady() {
-			defaultImageSVG = icons.DownloadAvatarPlaceholderIcon.FileHTML()
+			defaultImageSVG = icons.DownloadAvatarPlaceholderIcon.HTML()
 		}
 	}
 
 	if defaultImageSVG == "" {
-		defaultImageSVG = icons.MediaDefaultIcon.FileHTML()
+		defaultImageSVG = icons.MediaDefaultIcon.HTML()
 	}
 
 	ctx.SetContentType("image/svg+xml")

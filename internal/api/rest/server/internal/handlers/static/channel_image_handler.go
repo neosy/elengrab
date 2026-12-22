@@ -39,7 +39,7 @@ func (h *StaticHandlers) ChannelImageHandler(ctx *fasthttp.RequestCtx) {
 	}
 
 	if image.IsZero() {
-		defaultAvatarSVG := icons.MediaDefaultIcon.FileRaw()
+		defaultAvatarSVG := icons.MediaDefaultIcon.Raw()
 
 		ctx.SetContentType("image/svg+xml")
 		ctx.SetStatusCode(fasthttp.StatusOK)

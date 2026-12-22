@@ -12,6 +12,7 @@ type (
 	AdminPageData struct {
 		BasePaths  paths.HttpPaths
 		BaseValues baseValues
+		BaseIcons  baseIcons
 		Paths      PagePaths
 		Values     AdminPageValues
 		Extra      map[string]any

@@ -24,45 +24,41 @@ import (
 
 func (h *DownloaderHandlers) renderUserDownloadsPage(
 	ctx *fasthttp.RequestCtx,
+	buf *bytes.Buffer,
 	authCtx dauth.AuthContext,
 	pageUser dto.AuthUserResponse,
 	query udto.MediaDownloadQuery,
-) {
+) error {
 	var rowsBuf bytes.Buffer
 	err := h.renderDownloadItemList(ctx, &rowsBuf, authCtx, query)
 	if err != nil {
-		fasthttpx.WriteErrorx(ctx, err)
-		return
+		return err
 	}
 
 	itemsCount, _ := h.downloader.CountUserDownloads(ctx, authCtx, pageUser.UserID)
 
 	cssPaths, err := h.assetPaths.UserDownloadsPageCssPaths()
 	if err != nil {
-		fasthttpx.WriteErrorx(ctx, err)
-		return
+		return err
 	}
 
 	caps := clientcap.Detect(string(ctx.UserAgent()))
 
 	jsScripts, err := h.assetPaths.UserDownloadsPageJsPaths(caps.IsLegacyWebKit)
 	if err != nil {
-		fasthttpx.WriteErrorx(ctx, err)
-		return
+		return err
 	}
 
 	pwaManifestPath, err := h.assetPaths.PwaManifestPath()
 	if err != nil {
-		fasthttpx.WriteErrorx(ctx, err)
-		return
+		return err
 	}
 
 	queryFilters := h.mappers.MapQueryFiltersDomainToFilters(query.Filters)
 
 	queryFilters, err = h.prepareSearchQueryFilters(ctx, queryFilters)
 	if err != nil {
-		fasthttpx.WriteErrorx(ctx, err)
-		return
+		return err
 	}
 
 	userDisplayName := helper.UserDisplayName(
@@ -97,20 +93,19 @@ func (h *DownloaderHandlers) renderUserDownloadsPage(
 	pagesListValues.HasCreateAccess = isCurrentUserPage && pagesListValues.HasCreateAccess
 	pagesListValues.ResultNoRows = rowsBuf.Len() == 0
 	pagesListValues.ResultRowsHTML = template.HTML(rowsBuf.String())
-	pagesListValues.VideoPlayerMinimizeIcon = icons.VideoPlayerMinimizeIcon.FileHTML()
-	pagesListValues.VideoPlayingIcon = icons.MediaVideoPlayingIcon.FileHTML()
-	pagesListValues.AudioPlayingIcon = icons.MediaAudioPlayingIcon.FileHTML()
-	pagesListValues.AudioNoteIcon = icons.MediaAudioNoteIcon.FileHTML()
-	pagesListValues.PlayIcon = icons.MediaAudioPlayIcon.FileHTML()
-	pagesListValues.PauseIcon = icons.MediaAudioPauseIcon.FileHTML()
+	pagesListValues.VideoPlayerMinimizeIcon = icons.VideoPlayerMinimizeIcon.SpriteHTML()
+	pagesListValues.VideoPlayingIcon = icons.MediaVideoPlayingIcon.SpriteHTML()
+	pagesListValues.AudioPlayingIcon = icons.MediaAudioPlayingIcon.SpriteHTML()
+	pagesListValues.AudioNoteIcon = icons.MediaAudioNoteIcon.SpriteHTML()
+	pagesListValues.PlayIcon = icons.MediaAudioPlayIcon.SpriteHTML()
+	pagesListValues.PauseIcon = icons.MediaAudioPauseIcon.SpriteHTML()
 
 	pagesListValues.AboutDialog = h.mappers.MapAboutDialogValues(systemInfo)
 
 	if pagesListValues.HasCreateAccess {
 		uploadMenu, err := h.renderUploadMenu(authCtx.Login, true)
 		if err != nil {
-			fasthttpx.WriteErrorx(ctx, err)
-			return
+			return err
 		}
 
 		if uploadMenu != nil {
@@ -131,9 +126,9 @@ func (h *DownloaderHandlers) renderUserDownloadsPage(
 
 			GrabForm: pages.MediaGrabForm{
 				InputPlaceholder:   pages.IndexGrabFormInputPlaceholder,
-				SettingsButtonIcon: icons.IndexGrabSettingsButtonIcon.FileHTML(),
+				SettingsButtonIcon: icons.IndexGrabSettingsButtonIcon.HTML(),
 				GetButtonTitle:     pages.IndexGrabGetButtonTitle,
-				GetButtonIcon:      icons.IndexGrabGetButtonIcon.FileHTML(),
+				GetButtonIcon:      icons.IndexGrabGetButtonIcon.HTML(),
 			},
 
 			UserHeader: userHeaderPageData,
@@ -147,8 +142,11 @@ func (h *DownloaderHandlers) renderUserDownloadsPage(
 	ctx.SetContentType(mime.TypeByExtension(".html"))
 
 	// Execute template with PageTitle
-	if err := h.templates.Pages[pages.UserDownloadsPage.Key()].ExecuteTemplate(ctx, pages.UserDownloadsPage.Key(), pageData); err != nil {
+	err = h.templates.Pages[pages.UserDownloadsPage.Key()].ExecuteTemplate(buf, pages.UserDownloadsPage.Key(), pageData)
+	if err != nil {
 		fasthttpx.WriteErrorx(ctx, helper.ErrTemplateExecution(err))
-		return
+		return err
 	}
+
+	return nil
 }

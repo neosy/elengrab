@@ -38,8 +38,8 @@ var accountMenuActions = []accountMenuAction{
 			Action:     accountMenuActionUsers,
 			Title:      "Users",
 			Link: linkOptions{
-				URLTemplate: httppaths.AdminUsersPath,
-				NewTab:      false,
+				URL:    httppaths.AdminUsersPath,
+				NewTab: false,
 			},
 		},
 		icon:             &icons.AdminUsersIcon,
@@ -51,8 +51,8 @@ var accountMenuActions = []accountMenuAction{
 			Action:     accountMenuActionLogout,
 			Title:      "Logout",
 			Link: linkOptions{
-				URLTemplate: httppaths.AuthLogoutPath,
-				NewTab:      false,
+				URL:    httppaths.AuthLogoutPath,
+				NewTab: false,
 			},
 		},
 		icon: &icons.AccountMenuLogoutIcon,
@@ -74,11 +74,11 @@ func NewAccountMenuActions(authCtx dauth.AuthContext) []accountMenuAction {
 				continue
 			}
 
-			action.Link.URLTemplate = httppaths.BuildRootUserDownloadsPath(authCtx.Login)
+			action.Link.URL = httppaths.BuildRootUserDownloadsPath(authCtx.Login)
 		}
 
 		if action.icon != nil {
-			action.IconSvg = action.icon.FileHTML()
+			action.IconSvg = action.icon.HTML()
 		}
 
 		actions = append(actions, action)

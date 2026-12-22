@@ -39,7 +39,7 @@ var rowMenuActions = []rowMenuAction{
 		Action:     "watch",
 		Title:      "Watch",
 		Link: linkOptions{
-			URLTemplate: httppaths.DownloaderGroup + httppaths.MediaItemPath,
+			URL:         httppaths.DownloaderGroup + httppaths.MediaItemPath,
 			Placeholder: RowMenuActionItemIDKey,
 			NewTab:      false,
 		},
@@ -55,7 +55,7 @@ var rowMenuActions = []rowMenuAction{
 		Action:     "open-original",
 		Title:      "Open original in new tab",
 		Link: linkOptions{
-			URLTemplate: RowMenuActionURLKey,
+			URL:         RowMenuActionURLKey,
 			Placeholder: RowMenuActionURLKey,
 			NewTab:      true,
 		},
@@ -85,7 +85,7 @@ var rowMenuActions = []rowMenuAction{
 		Action:     "share",
 		Title:      "Share",
 		Link: linkOptions{
-			URLTemplate: httppaths.DownloaderGroup + httppaths.MediaItemShareLinkPath,
+			URL:         httppaths.DownloaderGroup + httppaths.MediaItemShareLinkPath,
 			Placeholder: RowMenuActionItemIDKey,
 		},
 
@@ -99,7 +99,7 @@ var rowMenuActions = []rowMenuAction{
 		Action:     "share-via",
 		Title:      "Share via…",
 		Link: linkOptions{
-			URLTemplate: httppaths.DownloaderGroup + httppaths.MediaItemShareLinkPath,
+			URL:         httppaths.DownloaderGroup + httppaths.MediaItemShareLinkPath,
 			Placeholder: RowMenuActionItemIDKey,
 		},
 
@@ -112,7 +112,7 @@ var rowMenuActions = []rowMenuAction{
 		Action:     rowMenuActionCreateShortLink,
 		Title:      "Copy short link",
 		Link: linkOptions{
-			URLTemplate: httppaths.DownloaderGroup + httppaths.MediaItemShortLinkPath,
+			URL:         httppaths.DownloaderGroup + httppaths.MediaItemShortLinkPath,
 			Placeholder: RowMenuActionItemIDKey,
 		},
 
@@ -126,7 +126,7 @@ var rowMenuActions = []rowMenuAction{
 		Action:     rowMenuActionCopyShortLink,
 		Title:      "Copy short link",
 		Link: linkOptions{
-			URLTemplate: httppaths.DownloaderGroup + httppaths.MediaItemShortLinkPath,
+			URL:         httppaths.DownloaderGroup + httppaths.MediaItemShortLinkPath,
 			Placeholder: RowMenuActionItemIDKey,
 		},
 
@@ -139,7 +139,7 @@ var rowMenuActions = []rowMenuAction{
 		Action:     rowMenuActionDeleteShortLink,
 		Title:      "Delete short link",
 		Link: linkOptions{
-			URLTemplate: httppaths.DownloaderGroup + httppaths.MediaItemShortLinkPath,
+			URL:         httppaths.DownloaderGroup + httppaths.MediaItemShortLinkPath,
 			Placeholder: RowMenuActionItemIDKey,
 		},
 
@@ -157,7 +157,7 @@ var rowMenuActions = []rowMenuAction{
 		Action:     "refresh",
 		Title:      "Refresh Media Information",
 		Link: linkOptions{
-			URLTemplate: httppaths.DownloaderGroup + httppaths.MediaItemRefreshPath,
+			URL:         httppaths.DownloaderGroup + httppaths.MediaItemRefreshPath,
 			Placeholder: RowMenuActionItemIDKey,
 			NewTab:      false,
 		},
@@ -174,7 +174,7 @@ var rowMenuActions = []rowMenuAction{
 		Action:     "edit",
 		Title:      "Edit",
 		Link: linkOptions{
-			URLTemplate: httppaths.DownloaderGroup + httppaths.MediaItemEditPath,
+			URL:         httppaths.DownloaderGroup + httppaths.MediaItemEditPath,
 			Placeholder: RowMenuActionItemIDKey,
 			NewTab:      false,
 		},
@@ -194,7 +194,7 @@ var rowMenuActions = []rowMenuAction{
 		Action:     "delete",
 		Title:      "Delete",
 		Link: linkOptions{
-			URLTemplate: httppaths.DownloaderGroup + httppaths.MediaItemPath,
+			URL:         httppaths.DownloaderGroup + httppaths.MediaItemPath,
 			Placeholder: RowMenuActionItemIDKey,
 		},
 
@@ -278,13 +278,13 @@ func RowMenuActions(
 		action := &actions[len(actions)-1]
 
 		if action.icon.FileName() != "" {
-			action.IconSvg = action.icon.FileHTML()
+			action.IconSvg = action.icon.HTML()
 		}
 
 		if key := action.Link.Placeholder; key != "" {
 			value, ok := mapReplaceUrl[key]
 			if ok {
-				action.Link.URLTemplate = strings.Replace(action.Link.URLTemplate, key, value, 1)
+				action.Link.URL = strings.Replace(action.Link.URL, key, value, 1)
 			}
 		}
 

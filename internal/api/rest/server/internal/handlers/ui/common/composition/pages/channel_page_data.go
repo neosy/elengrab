@@ -10,6 +10,7 @@ import (
 type ChannelPageData struct {
 	BasePaths  paths.HttpPaths
 	BaseValues baseValues
+	BaseIcons  baseIcons
 	Paths      PagePaths
 	Values     ChannelPageValues
 	Extra      map[string]any

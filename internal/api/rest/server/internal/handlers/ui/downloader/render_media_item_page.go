@@ -244,7 +244,7 @@ func (h *DownloaderHandlers) renderMediaItemPage(
 				Name:     "Original Source",
 				Value:    helper.MediaSourceFromURL(downloadInfo.MediaURL),
 				URL:      downloadInfo.MediaURL,
-				CopyIcon: icons.CopyURLIcon.FileHTML(),
+				CopyIcon: icons.CopyURLIcon.SpriteHTML(),
 			},
 		)
 	}
@@ -260,7 +260,7 @@ func (h *DownloaderHandlers) renderMediaItemPage(
 				Name:     "Share",
 				Value:    "Short link",
 				URL:      shortURL,
-				CopyIcon: icons.CopyURLIcon.FileHTML(),
+				CopyIcon: icons.CopyURLIcon.SpriteHTML(),
 			},
 		)
 	}
