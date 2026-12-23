@@ -27,15 +27,15 @@ func (uc *Share) FindByLinkID(
 
 func (uc *Share) GetByLinkID(
 	ctx context.Context,
-	downloadID uuid.UUID,
+	linkID uuid.UUID,
 ) (*ddownload.Share, error) {
-	share, err := uc.FindByLinkID(ctx, downloadID)
+	share, err := uc.FindByLinkID(ctx, linkID)
 	if err != nil {
 		return nil, errorx.NewFromError(err, exceptionx.ERROR)
 	}
 
 	if share == nil {
-		uc.logger.Warn("Share not found", "linkID", downloadID)
+		uc.logger.Warn("Share not found", "linkID", linkID)
 		return nil, errorx.New("share not found", exceptionx.NOT_FOUND)
 	}
 
@@ -66,6 +66,36 @@ func (u *Share) GetByResource(
 		)
 		return nil, err
 	}
+	return shares, nil
+}
+
+func (u *Share) GetByOwnerID(
+	ctx context.Context,
+	ownerID uuid.UUID,
+) ([]*ddownload.Share, error) {
+	repo := u.shareRepo().WithOwner(ownerID)
+
+	var shares []*ddownload.Share
+
+	err := repo.IterateAll(ctx,
+		func(s *ddownload.Share) error {
+			if s == nil {
+				return nil
+			}
+
+			shares = append(shares, s)
+
+			return nil
+		},
+	)
+	if err != nil {
+		u.logger.Warn("Failed to get shares by owner",
+			"ownerId", ownerID,
+			"error", err,
+		)
+		return nil, err
+	}
+
 	return shares, nil
 }
 

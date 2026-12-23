@@ -59,6 +59,12 @@ func (u *Link) Create(
 		link.ShortCode = linkcode.GenerateLinkCode("", link.OriginalURL, linkCodeLength, deterministic)
 	}
 
+	link.Normalize()
+
+	if err := link.Validate(); err != nil {
+		return nil, err
+	}
+
 	// Insert the link into the repository
 	err := u.linkRepo().Insert(ctx, link)
 	if err != nil {

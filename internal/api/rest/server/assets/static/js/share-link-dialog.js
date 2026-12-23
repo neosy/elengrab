@@ -186,6 +186,12 @@ function getDate(ctx) {
     return date ? formatDate(date) : null;
 }
 
+function resetPresets(elements) {
+    elements.presets.forEach((button) => {
+        button.classList.remove("active");
+    });
+}
+
 function resetDialog(ctx) {
     const { elements } = ctx;
 
@@ -194,10 +200,7 @@ function resetDialog(ctx) {
     elements.submitButton.textContent = TEXTS.submitDefault;
     elements.cancelButton.textContent = TEXTS.cancelDefault;
 
-    elements.presets.forEach((button) => {
-        button.classList.remove("active");
-    });
-
+    resetPresets(elements);
     resetDate(ctx);
 }
 
@@ -271,6 +274,7 @@ function bindEvents(ctx) {
     });
 
     elements.datePicker.addEventListener("change", () => {
+        resetPresets(elements);
         setDate(ctx, elements.datePicker.value);
     });
 
@@ -285,6 +289,7 @@ function bindEvents(ctx) {
         });
 
         element.addEventListener("input", () => {
+            resetPresets(elements);
             handleDateInput(element, placeholder, maxLength);
         });
 

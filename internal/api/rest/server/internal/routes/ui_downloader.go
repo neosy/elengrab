@@ -144,8 +144,7 @@ func (r *routes) registerUIDownloader(handlers *downloader.DownloaderHandlers) {
 		g := fasthttpx.NewRouterGroup(httppaths.DownloaderGroup, r.router)
 		g.Use(middlewareError, r.middlewares.Auth.RequireAuthMode)
 		{
-			g.DELETE(httppaths.MediaItemShareLinkPath, handlers.DeleteShareLinkHandler)
-			g.DELETE(httppaths.MediaItemShortLinkPath, handlers.DeleteShortLinkHandler)
+			g.DELETE(httppaths.MediaItemShortLinkPath, handlers.DeleteDownloadShortLinkHandler)
 		}
 	}
 }

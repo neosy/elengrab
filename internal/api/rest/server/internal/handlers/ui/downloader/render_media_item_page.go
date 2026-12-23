@@ -139,22 +139,21 @@ func (h *DownloaderHandlers) renderMediaItemPage(
 	)
 
 	if req.shareLink != nil {
-		switch req.shareLink.shareType {
-		case shareLinkTypeShare:
-			streamURLPath = httppaths.BuildShareLinkStreamPath(req.shareLink.code)
-			titleImageURL = httppaths.BuildShareLinkImagePath(
-				req.shareLink.code,
+		if req.shareLink.IsShort {
+			streamURLPath = httppaths.BuildShortLinkStreamPath(req.shareLink.prefixPath, req.shareLink.Code)
+			titleImageURL = httppaths.BuildShortLinkImagePath(
+				req.shareLink.prefixPath,
+				req.shareLink.Code,
 				downloadInfo.ImageMetaHash(),
 				[]dtypes.ImageSource{
 					dtypes.ImageSourceChannel,
 					dtypes.ImageSourceSite,
 				},
 			)
-		case shareLinkTypeShort:
-			streamURLPath = httppaths.BuildShortLinkStreamPath(req.shareLink.prefixPath, req.shareLink.code)
-			titleImageURL = httppaths.BuildShortLinkImagePath(
-				req.shareLink.prefixPath,
-				req.shareLink.code,
+		} else {
+			streamURLPath = httppaths.BuildShareLinkStreamPath(req.shareLink.Code)
+			titleImageURL = httppaths.BuildShareLinkImagePath(
+				req.shareLink.Code,
 				downloadInfo.ImageMetaHash(),
 				[]dtypes.ImageSource{
 					dtypes.ImageSourceChannel,
@@ -162,20 +161,11 @@ func (h *DownloaderHandlers) renderMediaItemPage(
 				},
 			)
 		}
-
 	}
 
 	if req.shareLink == nil {
 		streamURLPath = httppaths.BuildMediaItemStreamPath(req.downloadID)
-
-		titleImageURL = httppaths.BuildMediaItemImagePath(
-			downloadInfo.DownloadID,
-			downloadInfo.ImageMetaHash(),
-			[]dtypes.ImageSource{
-				dtypes.ImageSourceChannel,
-				dtypes.ImageSourceSite,
-			},
-		)
+		titleImageURL = helper.BuildMediaAvatarImageURL(downloadInfo)
 	}
 
 	metaOgItems := make(pages.MetaOgItems, 0, 20)
@@ -270,8 +260,9 @@ func (h *DownloaderHandlers) renderMediaItemPage(
 	systemInfo := h.downloader.SystemInfo()
 
 	pageData := pages.WatchPageData{
-		BaseValues: baseValues,
 		BasePaths:  paths.NewHttpPaths(),
+		BaseValues: baseValues,
+		BaseIcons:  pages.NewBaseIcons(),
 		Paths: pages.PagePaths{
 			Css:         cssPaths,
 			JsScripts:   jsScripts,

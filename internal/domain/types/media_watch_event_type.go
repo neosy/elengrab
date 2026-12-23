@@ -25,12 +25,7 @@ var (
 		MediaWatchEventTypeHeartbeat: "heartbeat",
 	}
 
-	parseMediaWatchEventTypeMap = map[string]MediaWatchEventType{
-		"pause":     MediaWatchEventTypePause,
-		"ended":     MediaWatchEventTypeEnded,
-		"seek":      MediaWatchEventTypeSeek,
-		"heartbeat": MediaWatchEventTypeHeartbeat,
-	}
+	parseMediaWatchEventTypeMap = reverseEnumMap(mediaWatchEventTypeStringMap)
 )
 
 // String returns the value as a string.

@@ -6,7 +6,7 @@ import (
 	"uuid"
 )
 
-func (uc *MediaSourceIndex) UpdateUser(ctx context.Context, fromID, toID uuid.UUID) error {
+func (uc *MediaSourceIndex) UpdateOwner(ctx context.Context, fromID, toID uuid.UUID) error {
 	err := uc.indexRepo().UpdateOwner(ctx, fromID, toID)
 	if err != nil {
 		uc.logger.Warn(

@@ -28,6 +28,7 @@
   - Registered links created through Elengrab.
   - Removed associated records and links when corresponding Elengrab resources were deleted.
 - Added centralized link cleanup with result reporting and sharing database synchronization. [L242]
+- Added the Public Links page. [L243]
 
 ### 🖥️ UI / Frontend
 - Added external thumbnail support for In Progress downloads in list view when available. [L224]
@@ -47,6 +48,7 @@
 ### 🧩 Refactor
 - Added warning logs to the PWA share target handler to improve error diagnostics.
 - Decode JSON request bodies directly from streams instead of buffering them entirely in memory. [L239]
+- Refactored icon handling to use SVG symbols and `<use>` references for most icons. [L243]
 
 ### 🐛 Fix
 - Fixed video codec detection by ignoring embedded images in media files. [L226]

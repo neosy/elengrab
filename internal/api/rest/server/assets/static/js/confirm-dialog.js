@@ -1,3 +1,5 @@
+import * as common from "./common.js";
+
 const CLASS_NAMES = {
     title: "modal-dialog__title",
     message: "modal-dialog__message",
@@ -7,7 +9,6 @@ const CLASS_NAMES = {
 
 const DOM_IDS = {
     dialog: "confirm-dialog",
-    title: "confirm-dialog-title",
     message: "confirm-dialog-message",
 };
 
@@ -28,7 +29,8 @@ const DIALOG_RESULTS = {
 function getDomElements(dialog) {
     const elements = {
         dialog,
-        title: document.getElementById(DOM_IDS.title),
+        logo: dialog.querySelector(".modal-dialog__logo"),
+        title: dialog.querySelector(".modal-dialog__title"),
         message: document.getElementById(DOM_IDS.message),
         okButton: dialog.querySelector("[data-dialog-ok"),
         cancelButton: dialog.querySelector("[data-dialog-cancel]"),
@@ -101,6 +103,7 @@ export function initConfirmDialog() {
 /**
  * @param {Object} options
  * @param {string} [options.name]
+ * @param {string} [options.iconId] - SVG symbol ID.
  * @param {string} [options.title]
  * @param {string} [options.message]
  * @param {string} [options.confirmText="OK"]
@@ -108,19 +111,27 @@ export function initConfirmDialog() {
  */
 export async function openConfirmDialog(options = {}) {
     if (!dialogContext) {
-        return CONFIRM_DIALOG_RESULTS.Cancel;
+        return DIALOG_RESULTS.cancel;
     }
 
     const { dialog, elements, state } = dialogContext;
 
     if (dialog.open || state.resolve) {
-        return CONFIRM_DIALOG_RESULTS.Cancel;
+        return DIALOG_RESULTS.cancel;
     }
 
     dialog.classList.remove(...Array.from(dialog.classList).filter((className) => className.startsWith("confirm-dialog--")));
 
     if (options.name) {
         dialog.classList.add(`confirm-dialog--${options.name.toLowerCase()}`);
+    }
+
+    if (elements.logo) {
+        if (options.iconId) {
+            common.setSVGIcon(elements.logo, options.iconId);
+        } else {
+            elements.logo.innerHTML = "";
+        }
     }
 
     elements.title.textContent = options.title ?? "";

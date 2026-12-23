@@ -1,4 +1,5 @@
 import * as watchAPI from './watch-api.js';
+import * as utils from './utils.js';
 import { CLASS_NAMES as CONST_CLASS_NAMES, MEDIA_WATCH, EVENT_NAMES } from './constants.js';
 import { isMobileScreen } from './browser.js';
 import * as playerUtils from './player-utils.js';
@@ -12,19 +13,7 @@ const CLASS_NAMES = {
     isSoundOff: "is-sound-off",
 };
 
-const CLASS_SELECTORS = Object.fromEntries(
-    Object.entries(CLASS_NAMES).map(([key, value]) => [
-        key,
-        typeof value === "string"
-            ? `.${value}`
-            : Object.fromEntries(
-                Object.entries(value).map(([nestedKey, nestedValue]) => [
-                    nestedKey,
-                    `.${nestedValue}`,
-                ])
-            ),
-    ])
-);
+const CLASS_SELECTORS = utils.toClassSelectors(CLASS_NAMES);
 
 const CSS_VARIABLE_NAMES = {
     watchBuffer: "--video-preview-watch-buffer",

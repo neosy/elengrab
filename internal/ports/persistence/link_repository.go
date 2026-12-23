@@ -11,6 +11,8 @@ import (
 type LinkRepositoryFactory func() LinkRepository
 
 type LinkRepository interface {
+	Transactional
+
 	// Insert inserting a record
 	Insert(ctx context.Context, link *dlink.Link) error
 	// Update updating a record

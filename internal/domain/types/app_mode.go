@@ -36,12 +36,7 @@ var (
 		AppModeAuthenticated:  "authenticated",
 	}
 
-	appModeByName = map[string]AppMode{
-		"public":          AppModePublic,
-		"guest":           AppModeGuest,
-		"public_readonly": AppModePublicReadonly,
-		"authenticated":   AppModeAuthenticated,
-	}
+	appModeByName = reverseEnumMap(nameByAppMode)
 
 	// uniquenessScopeByAppMode maps each AppMode to its corresponding uniqueness scope.
 	uniquenessScopeByAppMode = map[AppMode]UniquenessScope{

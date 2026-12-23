@@ -22,7 +22,7 @@
 
 {{- define "main" }}
   <main class="main">
-    {{- if .Values.HasCreateAccess  }}
+    {{- if .Values.HasWriteAccess  }}
     {{- template "grab-form" . }}
     {{- end }}
     {{- template "media-result" . }}
@@ -36,6 +36,7 @@
 {{- end }}
 
 {{- define "overlays" }}
+    {{- template "navigation-menu" . }}
     {{- template "account-menu" . }}
     {{- if .Values.UploadMenuContent }}
       {{- template "upload-menu" . }}

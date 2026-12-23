@@ -8,11 +8,11 @@ import (
 
 const (
 	// Paths short links, e.g. /s/{shortCode}
-	ShortLinkPath = "/{shortCode}"
+	ShortItemPath = "/{shortCode}"
 
-	ShortLinkStreamPath        = ShortLinkPath + "/stream"
-	ShortLinkWatchTrackingPath = ShortLinkPath + "/watch-tracking"
-	ShortLinkImagePath         = ShortLinkPath + "/image"
+	ShortLinkStreamPath        = ShortItemPath + "/stream"
+	ShortLinkWatchTrackingPath = ShortItemPath + "/watch-tracking"
+	ShortLinkImagePath         = ShortItemPath + "/image"
 )
 
 func buildShortLinkPath(shortLinkPrefix, path, shortCode string) string {
@@ -20,7 +20,7 @@ func buildShortLinkPath(shortLinkPrefix, path, shortCode string) string {
 }
 
 func BuildShortLinkPath(shortLinkPrefix, shortCode string) string {
-	return shortLinkPrefix + strings.Replace(ShortLinkPath, "{shortCode}", shortCode, 1)
+	return shortLinkPrefix + strings.Replace(ShortItemPath, "{shortCode}", shortCode, 1)
 }
 
 func BuildShortLinkStreamPath(shortLinkPrefix, shortCode string) string {

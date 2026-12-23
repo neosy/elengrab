@@ -17,6 +17,7 @@ const (
 	ShareItemStreamPath        = ShareItemPath + "/stream"
 	ShareItemWatchTrackingPath = ShareItemPath + "/watch-tracking"
 	ShareItemImagePath         = ShareItemPath + "/image"
+	ShareItemDetailsPath       = ShareItemPath + "/details"
 
 	// Paths share links, e.g. /share/{shareCode}
 	ShareLinkPath              = ShareGroup + ShareItemPath
@@ -24,6 +25,7 @@ const (
 	ShareLinkStreamPath        = ShareGroup + ShareItemStreamPath
 	ShareLinkWatchTrackingPath = ShareGroup + ShareItemWatchTrackingPath
 	ShareLinkImagePath         = ShareGroup + ShareItemImagePath
+	ShareLinkDetailsPath       = ShareGroup + ShareItemDetailsPath
 )
 
 func buildShareLinkPath(shareItemPath, shareCode string) string {
@@ -40,4 +42,8 @@ func BuildShareLinkStreamPath(shareCode string) string {
 
 func BuildShareLinkImagePath(shareCode string, verHash string, sources []dtypes.ImageSource) string {
 	return buildShareLinkPath(ShareItemImagePath, shareCode) + buildImageSufix(verHash, sources)
+}
+
+func BuildShareLinkDetailsPath(shareCode string) string {
+	return buildShareLinkPath(ShareItemDetailsPath, shareCode)
 }

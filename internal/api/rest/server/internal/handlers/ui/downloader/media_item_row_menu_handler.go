@@ -37,7 +37,7 @@ func (h *DownloaderHandlers) MediaItemRowMenuHandler(ctx *fasthttp.RequestCtx) {
 		errorMessage = *downloadInfo.MediaDownload.ErrorMessage
 	}
 
-	link, _ := h.shareLink.ResolveShortLinkByURL(ctx, helper.BuildMediaDownloadItemURL(ctx, downloadInfo.DownloadID))
+	shareLink, _ := h.shareLink.ResolveShortLinkByURL(ctx, helper.BuildMediaDownloadItemURL(ctx, downloadInfo.DownloadID))
 
 	extraData := make(map[string]any)
 	extraData[tkeys.MenuActionsKey] = menu.RowMenuActions(
@@ -50,7 +50,7 @@ func (h *DownloaderHandlers) MediaItemRowMenuHandler(ctx *fasthttp.RequestCtx) {
 		downloadInfo.HasEditAccess,
 		downloadInfo.HasDeleteAccess,
 		menu.WithErrorText(errorMessage),
-		menu.WithShareLink(link),
+		menu.WithShareLink(shareLink),
 		menu.WithMetadata(downloadInfo.MediaInfo != nil),
 		menu.WithVisibility(downloadInfo.Visibility),
 	)

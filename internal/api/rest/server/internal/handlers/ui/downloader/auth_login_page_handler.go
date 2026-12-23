@@ -64,8 +64,9 @@ func (h *DownloaderHandlers) AuthLoginPageHandler(ctx *fasthttp.RequestCtx) {
 	}
 
 	pageData := pages.AuthLoginPageData{
-		BaseValues: baseValues,
 		BasePaths:  paths.NewHttpPaths(),
+		BaseValues: baseValues,
+		BaseIcons:  pages.NewBaseIcons(),
 		Paths: pages.PagePaths{
 			Css:       cssPaths,
 			JsScripts: jsScripts,

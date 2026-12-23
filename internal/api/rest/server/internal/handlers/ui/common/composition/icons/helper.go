@@ -27,7 +27,6 @@ func splitCamelCase(value string) []string {
 
 func keyToId(key string) string {
 	key = strings.TrimSuffix(key, "Icon")
-	key = strings.TrimSuffix(key, "icon")
 	words := splitCamelCase(key)
 
 	id := make([]byte, 0, len(key))

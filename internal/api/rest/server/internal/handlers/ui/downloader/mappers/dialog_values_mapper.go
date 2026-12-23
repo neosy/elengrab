@@ -11,7 +11,7 @@ import (
 
 func (m *Mappers) MapAboutDialogValues(info udto.SystemInfoResponse) pages.AboutDialogValues {
 	return pages.AboutDialogValues{
-		LogoIcon:   icons.FaviconIcon.HTML(),
+		LogoIcon:   icons.FaviconIcon.SpriteHTML(),
 		DonateIcon: icons.DonateIcon.HTML(),
 
 		VersionLinkEnabled: !strings.HasSuffix(info.AppVersion, "b"),

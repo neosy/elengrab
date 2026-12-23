@@ -26,8 +26,13 @@ func (h *DownloaderHandlers) renderEditMediaPage(
 	ctx *fasthttp.RequestCtx,
 	req renderEditMediaPageRequest,
 ) {
-	downloadInfo, err := h.downloader.GetDownloadInfoForEdit(ctx, req.authCtx, req.downloadID)
+	downloadInfo, err := h.downloader.GetDownloadInfo(ctx, req.authCtx, req.downloadID)
 	if err != nil {
+		fasthttpx.WriteErrorx(ctx, err)
+		return
+	}
+
+	if err := downloadInfo.ValidateEditAccess(); err != nil {
 		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
@@ -61,8 +66,9 @@ func (h *DownloaderHandlers) renderEditMediaPage(
 	}
 
 	pageData := pages.EditMediaPageData{
-		BaseValues: baseValues,
 		BasePaths:  paths.NewHttpPaths(),
+		BaseValues: baseValues,
+		BaseIcons:  pages.NewBaseIcons(),
 		Paths: pages.PagePaths{
 			Css:         cssPaths,
 			JsScripts:   jsScripts,

@@ -21,10 +21,7 @@ var (
 		MediaDownloadSourceTypeUpload: "upload",
 	}
 
-	mediaDownloadSourceTypesByStringValue = map[string]MediaDownloadSourceType{
-		"url":    MediaDownloadSourceTypeURL,
-		"upload": MediaDownloadSourceTypeUpload,
-	}
+	mediaDownloadSourceTypesByStringValue = reverseEnumMap(mediaDownloadSourceTypes)
 )
 
 // String returns the value as a string.

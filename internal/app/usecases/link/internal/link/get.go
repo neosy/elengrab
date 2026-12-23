@@ -79,6 +79,27 @@ func (u *Link) IterateAll(ctx context.Context, fn func(*dlink.Link) error) error
 	return nil
 }
 
+func (u *Link) GetByIDs(ctx context.Context, linkIDs []uuid.UUID) ([]*dlink.Link, error) {
+	var links []*dlink.Link
+
+	err := u.linkRepo().IterateByLinkIDs(
+		ctx, linkIDs,
+		func(l *dlink.Link) error {
+			links = append(links, l)
+			return nil
+		},
+	)
+	if err != nil {
+		u.logger.Warn("Failed to get links",
+			"count", len(linkIDs),
+			"error", err,
+		)
+		return nil, err
+	}
+
+	return links, nil
+}
+
 func (u *Link) GetUnavailableIDs(ctx context.Context, linkIDs []uuid.UUID) ([]uuid.UUID, error) {
 	unavailableIDs, err := u.linkRepo().GetUnavailableIDsByIDs(ctx, linkIDs)
 	if err != nil {

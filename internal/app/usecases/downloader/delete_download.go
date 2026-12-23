@@ -30,7 +30,7 @@ func (uc *downloader) deleteDownload(
 	downloadID uuid.UUID,
 	skipAnimation bool,
 ) error {
-	if err := uc.validateWriteAccess(authCtx, types.BroadcastNotificationModuleResultRow); err != nil {
+	if err := uc.validateWriteAccessAndNotify(authCtx, types.BroadcastNotificationModuleResultRow); err != nil {
 		return err
 	}
 

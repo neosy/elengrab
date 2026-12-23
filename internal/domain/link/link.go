@@ -1,9 +1,13 @@
 package dlink
 
 import (
+	"slices"
 	"time"
 
 	"uuid"
+
+	linkerr "github.com/neosy/elengrab/internal/app/usecases/link/errors"
+	ptrx "github.com/neosy/elengrab/internal/pkg/utils/pointer"
 )
 
 type Link struct {
@@ -41,7 +45,58 @@ type Link struct {
 	DeletedAt *time.Time
 }
 
+// Validate validates the link.
+func (l *Link) Validate() error {
+	if l == nil {
+		return nil
+	}
+
+	if l.IsExpired(time.Now()) {
+		return linkerr.ErrLinkExpired
+	}
+
+	return nil
+}
+
+// Clone returns a deep copy of the link.
+func (l *Link) Clone() *Link {
+	if l == nil {
+		return nil
+	}
+
+	copyLink := *l
+
+	copyLink.MaxClicks = ptrx.Clone(l.MaxClicks)
+	copyLink.AllowedUserIDs = slices.Clone(l.AllowedUserIDs)
+	copyLink.AllowedIPs = slices.Clone(l.AllowedIPs)
+	copyLink.ExpiresAt = ptrx.Clone(l.ExpiresAt)
+	copyLink.DeletedAt = ptrx.Clone(l.DeletedAt)
+
+	return &copyLink
+}
+
 // IsExpired reports whether the link has expired at the specified time.
 func (l *Link) IsExpired(now time.Time) bool {
-	return l.ExpiresAt != nil && !l.ExpiresAt.After(now)
+	return l.ExpiresAt != nil && !l.ExpiresAt.After(now.UTC())
+}
+
+// IsChanged reports whether the link's mutable fields differ from the original.
+func (l *Link) IsChanged(original *Link) bool {
+	return l.OriginalURL != original.OriginalURL ||
+		l.IsMatchShortURL != original.IsMatchShortURL ||
+		!ptrx.Equal(l.MaxClicks, original.MaxClicks) ||
+		!slices.Equal(l.AllowedUserIDs, original.AllowedUserIDs) ||
+		!slices.Equal(l.AllowedIPs, original.AllowedIPs) ||
+		!ptrx.Equal(l.ExpiresAt, original.ExpiresAt)
+}
+
+// Normalize normalizes the link's fields before saving.
+func (l *Link) Normalize() {
+	if l == nil {
+		return
+	}
+
+	if l.ExpiresAt != nil && l.ExpiresAt.IsZero() {
+		l.ExpiresAt = nil
+	}
 }
