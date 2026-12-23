@@ -2,6 +2,7 @@ package sharelink
 
 import (
 	"context"
+	"time"
 
 	"github.com/neosy/elengrab/internal/app/usecases/dto"
 )
@@ -15,14 +16,19 @@ func (u *shareLink) GetOrCreateShortLink(ctx context.Context, req dto.CreateShor
 	}
 
 	if link != nil {
-		return u.shareURL(link.ShortCode), nil
+		return u.linkURL(link.ShortCode, true), nil
+	}
+
+	var expiresAt *time.Time
+	if u.options.ShortLinkTTL > 0 {
+		expiresAt = new(time.Now().Add(u.options.ShortLinkTTL))
 	}
 
 	link, err = u.createLink(ctx,
 		createLinkRequest{
 			url:           req.URL,
 			linkCode:      linkCode,
-			ttl:           u.options.ShortLinkTTL,
+			expiresAt:     expiresAt,
 			deterministic: true,
 		},
 	)
@@ -36,7 +42,7 @@ func (u *shareLink) GetOrCreateShortLink(ctx context.Context, req dto.CreateShor
 		return "", err
 	}
 
-	shareURL := u.shareURL(link.ShortCode)
+	shareURL := u.linkURL(link.ShortCode, true)
 
 	if share != nil {
 		return shareURL, nil

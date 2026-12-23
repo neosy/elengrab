@@ -9,6 +9,7 @@ import * as sseClient from "./sse.js";
 import * as rowEventHandlers from './pages-list.sse.events.js';
 import * as commonEventHandlers from './sse.events.js';
 
+import { initNavigationMenu } from './menu.js';
 import { initChannelMenus as initMenu } from './pages-list.menu-configs.js';
 import * as view from './pages-list.view.js';
 import * as search from './pages-list.search.js';
@@ -55,6 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
     tooltip.initTooltips();
 
     // Init menu
+    initNavigationMenu();
     initMenu();
     
     // Init inline media player

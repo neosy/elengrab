@@ -72,6 +72,7 @@ func (h *DownloaderHandlers) renderChannelPage(
 	baseValues := pages.NewBaseValues()
 	baseValues.MetaOgItems = pagesdata.BuildMetaOgItems(helper.GetBaseURL(ctx))
 	baseValues.SVGSymbolsHTML = icons.ChannelPageSVGSymbols.RenderSVGSymbols()
+	baseValues.Dialogs.About = h.mappers.MapAboutDialogValues(systemInfo)
 
 	pagesListValues := pagesdata.BuildPagesListValues(
 		authCtx, query, queryFilters,
@@ -80,12 +81,12 @@ func (h *DownloaderHandlers) renderChannelPage(
 			query.ContentType,
 		),
 		h.downloader,
+		systemInfo,
 		h.mappers,
 	)
 	pagesListValues.ItemsCount = itemsCount
 	pagesListValues.ResultNoRows = rowsBuf.Len() == 0
 	pagesListValues.ResultRowsHTML = template.HTML(rowsBuf.String())
-	pagesListValues.AboutDialog = h.mappers.MapAboutDialogValues(systemInfo)
 	pagesListValues.VideoPlayerMinimizeIcon = icons.VideoPlayerMinimizeIcon.SpriteHTML()
 	pagesListValues.VideoPlayingIcon = icons.MediaVideoPlayingIcon.SpriteHTML()
 	pagesListValues.AudioPlayingIcon = icons.MediaAudioPlayingIcon.SpriteHTML()
@@ -96,6 +97,7 @@ func (h *DownloaderHandlers) renderChannelPage(
 	pageData := pages.ChannelPageData{
 		BasePaths:  paths.NewHttpPaths(),
 		BaseValues: baseValues,
+		BaseIcons:  pages.NewBaseIcons(),
 		Paths: pages.PagePaths{
 			Css:         cssPaths,
 			JsScripts:   jsScripts,

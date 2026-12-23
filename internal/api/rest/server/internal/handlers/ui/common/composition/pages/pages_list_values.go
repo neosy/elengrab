@@ -7,13 +7,11 @@ import (
 )
 
 type PagesListValues struct {
+	BasePageValues
 	RowsFragmentValues
 
 	HeaderActionsSearchButtonIcon   template.HTML
 	HeaderActionsDownloadButtonIcon template.HTML
-	HeaderActionsAvatarTitle        string
-
-	UserAvatar UserAvatar
 
 	ItemsCount int
 
@@ -30,20 +28,11 @@ type PagesListValues struct {
 	ActiveViewMode string
 	ViewModeTabs   []types.ViewModeTab
 
-	HasCreateAccess         bool
-	HasWriteOperationAccess bool
-
 	VideoPreview VideoPreview
 
-	AboutDialog        AboutDialogValues
 	UploadFileDialog   UploadFileDialogValues
 	DownloadListDialog DownloadListDialogValues
 	ShareLinkDialog    ShareLinkDialogValues
-}
-
-type UserAvatar struct {
-	Icon       template.HTML
-	ActionMode string
 }
 
 type VideoPreview struct {

@@ -13,19 +13,35 @@ func (a *Authorization) HasViewAllAccess(roles dtypes.UserRoleIDs) bool {
 	return roles.HasAnyRoleID(dtypes.UserRoleAdmin, dtypes.UserRoleViewerAll)
 }
 
-// HasCreateAccess reports whether the user is allowed to create new records.
-func (a *Authorization) HasCreateAccess(roles dtypes.UserRoleIDs) bool {
+// HasMediaDownloadCreateAccess reports whether the user is allowed to create media downloads,
+// including anonymous users when guest access is enabled.
+func (a *Authorization) HasMediaDownloadCreateAccess(roles dtypes.UserRoleIDs) bool {
 	if iconfig.DemoMode() {
 		return false
 	}
 
-	if a.appMode == dtypes.AppModePublic {
+	if a.appMode.AllowsGuests() {
 		return true
 	}
-	if a.appMode == dtypes.AppModePublicReadonly || a.appMode == dtypes.AppModeGuest {
+
+	return dtypes.ResolveUserTypeByRoles(roles).HasRequiredAccess(dtypes.UserTypeUser)
+}
+
+// HasWriteAccess reports whether the user has permission to create, edit, and delete records.
+func (a *Authorization) HasWriteAccess(roles dtypes.UserRoleIDs) bool {
+	if iconfig.DemoMode() {
+		return false
+	}
+
+	if !a.appMode.RequiresIdentityForWrite() {
+		return true
+	}
+
+	if a.appMode.AllowsGuests() {
 		return !IsAnonymous(roles)
 	}
-	return roles.HasAnyRoleID(dtypes.UserRoleAdmin, dtypes.UserRoleViewerAll)
+
+	return dtypes.ResolveUserTypeByRoles(roles).HasRequiredAccess(dtypes.UserTypeUser)
 }
 
 // HasAdminFullAccess reports whether the user has full administrative access

@@ -1,4 +1,4 @@
-package uformat
+package formatx
 
 import (
 	"fmt"

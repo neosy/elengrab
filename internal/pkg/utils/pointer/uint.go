@@ -1,6 +1,6 @@
 // Package uptr provides utility functions for working with pointers.
 // It includes functions to return pointers to different unsigned integer types.
-package uptr
+package ptrx
 
 // Uint returns a pointer to the provided uint.
 func Uint(v uint) *uint {

@@ -25,10 +25,12 @@ var tmplPaths = [][]string{
 	{"templates", "components", "footer-content", "*.html"},
 	{"templates", "components", "footer-content", "blocks", "*.html"},
 
-	{"templates", "components", "media-lists", "*.html"},
-	{"templates", "components", "media-lists", "rows", "*.html"},
-	{"templates", "components", "media-lists", "items", "*.html"},
-	{"templates", "components", "media-lists", "pages", "*.html"},
+	{"templates", "components", "list-pages", "media-lists", "*.html"},
+	{"templates", "components", "list-pages", "media-lists", "rows", "*.html"},
+	{"templates", "components", "list-pages", "media-lists", "items", "*.html"},
+	{"templates", "components", "list-pages", "media-lists", "pages", "*.html"},
+
+	{"templates", "components", "list-pages", "share-links", "*.html"},
 
 	{"templates", "components", "detail-pages", "watch", "*.html"},
 	{"templates", "components", "detail-pages", "edit-media", "*.html"},

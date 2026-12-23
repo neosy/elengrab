@@ -17,7 +17,7 @@ func (uc *downloader) RetryDownload(
 	authCtx dauth.AuthContext,
 	downloadID uuid.UUID,
 ) (*dto.MediaDownloadInfo, error) {
-	if err := uc.validateWriteAccess(authCtx, types.BroadcastNotificationModuleResultRow); err != nil {
+	if err := uc.validateWriteAccessAndNotify(authCtx, types.BroadcastNotificationModuleResultRow); err != nil {
 		return nil, err
 	}
 

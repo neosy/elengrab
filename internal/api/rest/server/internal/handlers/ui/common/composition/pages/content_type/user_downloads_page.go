@@ -23,8 +23,8 @@ var userDownloadsContentTypeOptions = []contentTypeOption{
 		contentType: dtypes.QueryMediaContentTypeUploads,
 	},
 	{
-		contentType:     dtypes.QueryMediaContentTypeInProgress,
-		hasCreateAccess: true,
+		contentType:    dtypes.QueryMediaContentTypeInProgress,
+		hasWriteAccess: true,
 	},
 }
 

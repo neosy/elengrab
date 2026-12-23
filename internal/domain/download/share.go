@@ -22,6 +22,12 @@ type Share struct {
 	// Identifier of the shared resource.
 	ResourceID uuid.UUID
 
+	// Indicates whether the share uses a short link.
+	IsShort bool
+
+	// Indicates whether the share code is generated deterministically.
+	IsDeterministic bool
+
 	// ID of the user who created the share.
 	OwnerID *uuid.UUID
 
@@ -50,4 +56,9 @@ func (s *Share) Validate() error {
 	}
 
 	return nil
+}
+
+// Type returns the share type.
+func (s *Share) Type() dtypes.ShareType {
+	return dtypes.NewShareType(s.IsShort, s.IsDeterministic)
 }

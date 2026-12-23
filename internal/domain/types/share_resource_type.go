@@ -19,9 +19,7 @@ var (
 		ShareResourceTypeMediaDownload: "media_download",
 	}
 
-	shareResourceTypesByName = map[string]ShareResourceType{
-		"media_download": ShareResourceTypeMediaDownload,
-	}
+	shareResourceTypesByName = reverseEnumMap(shareResourceTypes)
 )
 
 // String returns the value as a string.

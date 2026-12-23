@@ -1,7 +1,7 @@
 package menu
 
 import (
-	dlink "github.com/neosy/elengrab/internal/domain/link"
+	udto "github.com/neosy/elengrab/internal/app/usecases/dto"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
 )
 
@@ -34,9 +34,9 @@ func WithErrorText(text string) MenuActionOption {
 	}
 }
 
-func WithShareLink(link *dlink.Link) MenuActionOption {
+func WithShareLink(shareLink *udto.ShareLink) MenuActionOption {
 	return func(m *MenuActionOptions) {
-		m.HasShareLink = link != nil
+		m.HasShareLink = shareLink != nil
 	}
 }
 

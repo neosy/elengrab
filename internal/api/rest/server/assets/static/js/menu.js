@@ -1,5 +1,6 @@
 import { CLASS_NAMES as CONSTS_CLASS_NAMES } from './constants.js';
 import { isPWA } from "./browser.js";
+import * as utils from './utils.js';
 
 const MENU_HASH = "#menu"
 
@@ -40,11 +41,7 @@ const CLASS_NAMES = {
   },
 }
 
-const CLASS_SELECTORS = Object.fromEntries(
-    Object.entries(CLASS_NAMES)
-        .filter(([, value]) => typeof value === "string")
-        .map(([key, value]) => [key, `.${value}`])
-);
+export const CLASS_SELECTORS = utils.toClassSelectors(CLASS_NAMES);
 
 const DOM_IDS = {
   menuOverlay: 'menu-overlay',

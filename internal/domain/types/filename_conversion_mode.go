@@ -37,19 +37,15 @@ var (
 		FilenameConversionModeTransliterateASCII: "transliterate_ascii",
 	}
 
-	filenameConversionModeByName = map[string]FilenameConversionMode{
-		"original":            FilenameConversionModeOriginal,
-		"ascii":               FilenameConversionModeASCII,
-		"transliterate":       FilenameConversionModeTransliterate,
-		"transliterate_ascii": FilenameConversionModeTransliterateASCII,
-	}
+	filenameConversionModeByName = reverseEnumMap(filenameConversionModes)
 
-	filenameConversionModeNames = []string{
-		"original",
-		"ascii",
-		"transliterate",
-		"transliterate_ascii",
-	}
+	filenameConversionModeNames = func() []string {
+		result := make([]string, 0, len(filenameConversionModes))
+		for _, v := range filenameConversionModes {
+			result = append(result, v)
+		}
+		return result
+	}()
 )
 
 // String returns the value as a string.

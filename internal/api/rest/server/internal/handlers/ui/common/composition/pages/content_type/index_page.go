@@ -21,7 +21,7 @@ var indexContentTypeOptions = []contentTypeOption{
 	},
 	{
 		contentType:     dtypes.QueryMediaContentTypeInProgress,
-		hasCreateAccess: true,
+		hasWriteAccess: true,
 	},
 }
 

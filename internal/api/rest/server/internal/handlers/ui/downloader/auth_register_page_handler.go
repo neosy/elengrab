@@ -59,8 +59,9 @@ func (h *DownloaderHandlers) AuthRegisterPageHandler(ctx *fasthttp.RequestCtx) {
 	baseValues.Title = pages.PageAuthRegisterTitle
 
 	pageData := pages.AuthRegisterPageData{
-		BaseValues: baseValues,
 		BasePaths:  paths.NewHttpPaths(),
+		BaseValues: baseValues,
+		BaseIcons:  pages.NewBaseIcons(),
 		Paths: pages.PagePaths{
 			Css:       cssPaths,
 			JsScripts: jsScripts,

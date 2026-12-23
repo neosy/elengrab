@@ -24,6 +24,12 @@ type Share struct {
 	// Identifier of the shared resource.
 	ResourceID uuid.UUID `db:"resource_id" pfield:"resourceId"`
 
+	// Indicates whether the share uses a short link.
+	IsShort bool `db:"is_short"`
+
+	// Indicates whether the share code is generated deterministically.
+	IsDeterministic bool `db:"is_deterministic"`
+
 	// ID of the user who created the share.
 	OwnerID *uuid.UUID `db:"owner_id"`
 

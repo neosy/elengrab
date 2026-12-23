@@ -4,7 +4,6 @@ import (
 	"html/template"
 
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/icons"
-	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/menu"
 	iconfig "github.com/neosy/elengrab/internal/config"
 )
 
@@ -27,6 +26,10 @@ type baseIcons struct {
 	NavigationMenu template.HTML
 }
 
+type baseValueDialogs struct {
+	About AboutDialogValues
+}
+
 type baseValues struct {
 	Title       string
 	Description string
@@ -44,8 +47,7 @@ type baseValues struct {
 
 	SVGSymbolsHTML template.HTML
 
-	ShowNavigationMenu  bool
-	NavigationMenuItems menu.NavigationMenuIctions
+	Dialogs baseValueDialogs
 }
 
 func NewBaseValues() baseValues {

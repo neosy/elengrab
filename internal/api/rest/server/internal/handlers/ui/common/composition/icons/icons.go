@@ -5,6 +5,7 @@ import (
 )
 
 var (
+	FaviconIcon              = newBaseIcon("FaviconIcon", "favicon.svg")
 	ElengrabLogoIcon         = newBaseIcon("ElengrabLogoIcon", "logo-icon.svg")
 	InfoIcon                 = newBaseIcon("InfoIcon", "info-icon.svg")
 	WarningIcon              = newBaseIcon("WarningIcon", "warning-triangle-icon.svg")
@@ -38,6 +39,7 @@ var (
 	SoundOffIcon             = newBaseIcon("SoundOffIcon", "sound-off-icon.svg")
 	ArrowIntoSquareIcon      = newBaseIcon("ArrowIntoSquareIcon", "arrow-into-square-icon.svg")
 	CopyIcon                 = newBaseIcon("CopyIcon", "copy-icon.svg")
+	EditIcon                 = newBaseIcon("EditIcon", "edit-icon.svg")
 )
 
 var (
@@ -50,8 +52,7 @@ var (
 	UserAvatarGuestIcon  = newIcon("UserAvatarGuestIcon", "user-guest.svg")
 	UserAvatarAnonymIcon = newIcon("UserAvatarAnonymIcon", "user-anonymous-2.svg")
 
-	FaviconIcon = newIcon("FaviconIcon", "favicon.svg")
-	DonateIcon  = newIcon("DonateIcon", "coffee-icon.svg")
+	DonateIcon = newIcon("DonateIcon", "coffee-icon.svg")
 
 	UploadMenuPlusIcon         = newIcon("UploadMenuPlusIcon", "plus-icon.svg")
 	UploadMenuDownloadListIcon = ListAddIcon
@@ -99,7 +100,7 @@ var (
 	DownloaderRowMenuShareViaIcon        = newIcon("DownloaderRowMenuShareViaIcon", "share-icon.svg")
 	DownloaderRowMenuDeleteLinkIcon      = newIcon("DownloaderRowMenuDeleteLinkIcon", "remove-link-icon.svg")
 	DownloaderRowMenuDeleteIcon          = DeleteTrashIcon
-	DownloaderRowMenuEditIcon            = newIcon("DownloaderRowMenuEditIcon", "edit-icon.svg")
+	DownloaderRowMenuEditIcon            = EditIcon
 	DownloaderRowMenuUpdateMetadataIcon  = newIcon("DownloaderRowMenuUpdateMetadataIcon", "update-icon.svg")
 	DownloaderRowMenuUpdateErrorInfoIcon = WarningHexagonIcon
 

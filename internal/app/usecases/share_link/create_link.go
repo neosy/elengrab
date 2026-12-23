@@ -12,21 +12,16 @@ import (
 type createLinkRequest struct {
 	url           string
 	linkCode      string
-	ttl           time.Duration
+	expiresAt     *time.Time
 	deterministic bool
 }
 
 func (u *shareLink) createLink(ctx context.Context, req createLinkRequest) (*dlink.Link, error) {
-	var expiresAt *time.Time
-	if req.ttl > 0 {
-		expiresAt = new(time.Now().Add(req.ttl))
-	}
-
 	link, err := u.link.Create(
 		ctx,
 		&dto.CreateLinkRequest{
 			OriginalURL:    req.url,
-			ExpiresAt:      expiresAt,
+			ExpiresAt:      req.expiresAt,
 			LinkCodeLength: new(uint8(len(req.linkCode))),
 			Deterministic:  &req.deterministic,
 		},

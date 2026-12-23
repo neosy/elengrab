@@ -34,6 +34,13 @@
       </div>
 {{- end }}
 
+{{- define "share-links-header-actions" }}
+      <div class="header-actions">
+        {{- template "theme-switcher" . }}
+        {{- template "header-actions-user-avatar" . }}
+      </div>
+{{- end }}
+
 {{- define "admin-header-actions" }}
       <div class="header-actions">
         {{- template "theme-switcher" . }}

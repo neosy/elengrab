@@ -11,28 +11,59 @@ import (
 func (m *Mappers) MapCreateShareRequestToShare(req dto.CreateShareRequest) *ddownload.Share {
 	var ownerID *uuid.UUID
 
-	if req.UserID != dauth.AnonymousUserID() {
-		ownerID = &req.UserID
+	if req.OwnerID != dauth.AnonymousUserID() {
+		ownerID = &req.OwnerID
 	}
 
 	return &ddownload.Share{
-		LinkID:       req.LinkID,
+		LinkID: req.LinkID,
+
 		ResourceType: req.ResourceType,
 		ResourceID:   req.ResourceID,
-		OwnerID:      ownerID,
+
+		IsShort:         req.IsShort,
+		IsDeterministic: req.IsDeterministic,
+
+		OwnerID: ownerID,
 	}
 }
 
 func (m *Mappers) MapCreateShareLinkRequestToShare(req dto.CreateShareLinkRequest, linkID uuid.UUID) (*ddownload.Share, error) {
-	share := m.MapCreateShareRequestToShare(req.CreateShareRequest)
-	share.LinkID = linkID
+	var ownerID *uuid.UUID
 
-	return share, nil
+	if req.OwnerID != dauth.AnonymousUserID() {
+		ownerID = &req.OwnerID
+	}
+
+	return &ddownload.Share{
+		LinkID: linkID,
+
+		ResourceType: req.ResourceType,
+		ResourceID:   req.ResourceID,
+
+		IsShort:         false,
+		IsDeterministic: req.Deterministic,
+
+		OwnerID: ownerID,
+	}, nil
 }
 
 func (m *Mappers) MapCreateShortLinkRequestToShare(req dto.CreateShortLinkRequest, linkID uuid.UUID) (*ddownload.Share, error) {
-	share := m.MapCreateShareRequestToShare(req.CreateShareRequest)
-	share.LinkID = linkID
+	var ownerID *uuid.UUID
 
-	return share, nil
+	if req.OwnerID != dauth.AnonymousUserID() {
+		ownerID = &req.OwnerID
+	}
+
+	return &ddownload.Share{
+		LinkID: linkID,
+
+		ResourceType: req.ResourceType,
+		ResourceID:   req.ResourceID,
+
+		IsShort:         true,
+		IsDeterministic: true,
+
+		OwnerID: ownerID,
+	}, nil
 }

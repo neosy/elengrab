@@ -13,7 +13,7 @@ import (
 	qkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/query_keys"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/types"
 	httppaths "github.com/neosy/elengrab/internal/api/rest/server/internal/paths"
-	dlink "github.com/neosy/elengrab/internal/domain/link"
+	udto "github.com/neosy/elengrab/internal/app/usecases/dto"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
 	"github.com/neosy/elengrab/internal/pkg/errorx"
 	"github.com/neosy/elengrab/internal/pkg/errorx/exceptionx"
@@ -21,23 +21,11 @@ import (
 	"github.com/valyala/fasthttp"
 )
 
-type shareLinkType uint8
-
-const (
-	shareLinkTypeNone shareLinkType = iota
-	shareLinkTypeShare
-	shareLinkTypeShort
-)
-
 type shareLink struct {
-	shareType shareLinkType
-
-	prefixPath string
-	code       string
-
+	udto.ShareLink
 	shareLinkURLParts
 
-	originalURL string
+	prefixPath string
 }
 
 type shareLinkURLParts struct {
@@ -138,14 +126,14 @@ func (h *DownloaderHandlers) resolveLink(
 	}
 
 	var (
-		link *dlink.Link
+		link *udto.ShareLink
 		err  error
 	)
 
 	if clickLink {
 		link, err = h.shareLink.Click(ctx, linkParts.linkURL, ipAddress, userAgent, referrer)
 	} else {
-		link, err = h.shareLink.GetLastLinkByCode(ctx, code)
+		link, err = h.shareLink.GetShareLinkByCode(ctx, code)
 	}
 
 	if err != nil {
@@ -157,11 +145,8 @@ func (h *DownloaderHandlers) resolveLink(
 	}
 
 	return &shareLink{
-		code: code,
-
+		ShareLink:         *link,
 		shareLinkURLParts: linkParts,
-
-		originalURL: link.OriginalURL,
 	}, nil
 }
 
@@ -171,7 +156,6 @@ func (h *DownloaderHandlers) resolveShortLink(ctx *fasthttp.RequestCtx, clickLin
 		return nil, err
 	}
 
-	shareLink.shareType = shareLinkTypeShort
 	shareLink.prefixPath = httppaths.ShareGroup
 
 	return shareLink, err
@@ -183,7 +167,6 @@ func (h *DownloaderHandlers) resolveShareLink(ctx *fasthttp.RequestCtx, clickLin
 		return nil, err
 	}
 
-	shareLink.shareType = shareLinkTypeShare
 	shareLink.prefixPath = h.shortLinkPrefix
 
 	return shareLink, err
@@ -195,7 +178,7 @@ func (h *DownloaderHandlers) resolveShortLinkToDownloadID(ctx *fasthttp.RequestC
 		return nil, uuid.Nil(), err
 	}
 
-	downloadID, err := helper.ExtractUUIDFromURL(shortLink.originalURL)
+	downloadID, err := helper.ExtractUUIDFromURL(shortLink.OriginalURL)
 	if err != nil {
 		return nil, uuid.Nil(), errorx.Errorf(
 			"failed to extract download ID from short link %v: %w", shortLink.linkURL, err,
@@ -211,7 +194,7 @@ func (h *DownloaderHandlers) resolveShareLinkToDownloadID(ctx *fasthttp.RequestC
 		return nil, uuid.Nil(), err
 	}
 
-	downloadID, err := helper.ExtractUUIDFromURL(shareLink.originalURL)
+	downloadID, err := helper.ExtractUUIDFromURL(shareLink.OriginalURL)
 	if err != nil {
 		return nil, uuid.Nil(), errorx.Errorf(
 			"failed to extract download ID from share link %v: %w", shareLink.linkURL, err,

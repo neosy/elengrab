@@ -33,6 +33,7 @@
 {{- end }}
 
 {{- define "overlays" }}
+    {{- template "navigation-menu" . }}
     {{- template "account-menu" . }}
     {{- template "settings-menu" . }}
     {{- template "row-menu" . }}

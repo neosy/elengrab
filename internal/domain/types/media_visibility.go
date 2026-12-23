@@ -35,11 +35,7 @@ var (
 		MediaVisibilityPublic:        "public",
 	}
 
-	mediaVisibilityByName = map[string]MediaVisibility{
-		"private":       MediaVisibilityPrivate,
-		"authenticated": MediaVisibilityAuthenticated,
-		"public":        MediaVisibilityPublic,
-	}
+	mediaVisibilityByName = reverseEnumMap(nameByMediaVisibility)
 
 	mediaVisibilityList = []MediaVisibility{
 		MediaVisibilityPrivate,

@@ -68,17 +68,21 @@ func (m *migrations) fillSharesFromLinks(ctx context.Context) error {
 			continue
 		}
 
-		var userID uuid.UUID
+		var ownerID uuid.UUID
 		if download.UserID != nil {
-			userID = *download.UserID
+			ownerID = *download.UserID
 		}
+
+		isShort := uint8(len(link.ShortCode)) <= m.Usecases().ShareLink.ShortCodeLength()
 
 		err = m.Usecases().ShareLink.CreateShare(ctx,
 			dto.CreateShareRequest{
-				LinkID:       link.LinkID,
-				ResourceType: dtypes.ShareResourceTypeMediaDownload,
-				ResourceID:   downloadID,
-				UserID:       userID,
+				LinkID:          link.LinkID,
+				ResourceType:    dtypes.ShareResourceTypeMediaDownload,
+				ResourceID:      downloadID,
+				IsShort:         isShort,
+				IsDeterministic: true,
+				OwnerID:         ownerID,
 			},
 		)
 		if err != nil {

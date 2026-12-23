@@ -23,14 +23,14 @@ func (u *shareLink) GetOrCreateShareLink(ctx context.Context, req dto.CreateShar
 	}
 
 	if link != nil {
-		return u.shareURL(link.ShortCode), nil
+		return u.linkURL(link.ShortCode, false), nil
 	}
 
 	link, err = u.createLink(ctx,
 		createLinkRequest{
 			url:           req.URL,
 			linkCode:      linkCode,
-			ttl:           req.TTL,
+			expiresAt:     req.ExpiresAt,
 			deterministic: req.Deterministic,
 		},
 	)
@@ -44,7 +44,7 @@ func (u *shareLink) GetOrCreateShareLink(ctx context.Context, req dto.CreateShar
 		return "", err
 	}
 
-	shareURL := u.shareURL(link.ShortCode)
+	shareURL := u.linkURL(link.ShortCode, false)
 
 	if share != nil {
 		return shareURL, nil

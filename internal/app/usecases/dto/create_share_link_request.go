@@ -13,19 +13,29 @@ type CreateShareRequest struct {
 	ResourceType dtypes.ShareResourceType
 	ResourceID   uuid.UUID
 
-	UserID uuid.UUID
+	IsShort         bool
+	IsDeterministic bool
+
+	OwnerID uuid.UUID
 }
 
 type CreateShareLinkRequest struct {
 	URL           string
-	TTL           time.Duration
+	ExpiresAt     *time.Time
 	Deterministic bool
 
-	CreateShareRequest
+	ResourceType dtypes.ShareResourceType
+	ResourceID   uuid.UUID
+
+	OwnerID uuid.UUID
 }
 
 type CreateShortLinkRequest struct {
 	URL string
+	TTL time.Duration
 
-	CreateShareRequest
+	ResourceType dtypes.ShareResourceType
+	ResourceID   uuid.UUID
+
+	OwnerID uuid.UUID
 }
