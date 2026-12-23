@@ -11,7 +11,7 @@ import (
 var (
 	ErrorCssFileName cssFileName = "error-page.css"
 
-	pagesListCssPaths = cssFileNames{
+	basePageCssPaths = cssFileNames{
 		"font-inter.css",
 		"base.css",
 		"interactions.css",
@@ -21,23 +21,31 @@ var (
 		"components.css",
 		"components-header.css",
 		"components-footer.css",
-		"player.css",
-		"video-preview.css",
 		"notifications.css",
 		"dialog.css",
 		"message-dialog.css",
 		"confirm-dialog.css",
-		"share-link-dialog.css",
 
 		"theme-switcher.css",
 
-		"list-pages.css",
-
 		"menu.css",
 		"menu-variants.css",
-
-		"media-result.css",
 	}
+
+	pagesListCssPaths = append(
+		basePageCssPaths,
+
+		cssFileNames{
+			"base-page.css",
+
+			"player.css",
+			"video-preview.css",
+			"share-link-dialog.css",
+
+			"list-pages.css",
+			"media-result.css",
+		}...,
+	)
 
 	indexPageCssPaths = append(
 		pagesListCssPaths,
@@ -64,6 +72,15 @@ var (
 			"user-downloads-page.css",
 			"upload-media-dialog.css",
 			"download-list-dialog.css",
+		}...,
+	)
+
+	shareLinksPageCssPaths = append(
+		basePageCssPaths,
+
+		cssFileNames{
+			"base-page.css",
+			"share-links-page.css",
 		}...,
 	)
 

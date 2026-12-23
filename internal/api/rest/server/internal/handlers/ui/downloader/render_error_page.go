@@ -32,8 +32,9 @@ func (h *DownloaderHandlers) renderErrorPage(
 	}
 
 	pageData := pages.ErrorPageData{
-		BaseValues: pages.NewBaseValues(),
 		BasePaths:  paths.NewHttpPaths(),
+		BaseValues: pages.NewBaseValues(),
+		BaseIcons:  pages.NewBaseIcons(),
 		Values: pages.ErrorPageValues{
 			Title:          fmt.Sprintf("Error %v (%s)!!!", req.statusCode, req.statusText),
 			Header:         pages.Header,

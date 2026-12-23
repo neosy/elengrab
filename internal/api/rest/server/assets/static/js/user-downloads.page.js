@@ -13,6 +13,7 @@ import * as commonEventHandlers from './sse.events.js';
 import { initActionButtons } from "./action-buttons.js";
 import * as actions from "./user-downloads-actions.js";
 
+import { initNavigationMenu } from './menu.js';
 import { initUserDownloadsMenus as initMenus } from './pages-list.menu-configs.js';
 import * as view from './pages-list.view.js';
 import * as grabForm from './pages-list.grab-form.js';
@@ -73,6 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
     grabForm.initMediaGrabForm();
 
     // Init menus
+    initNavigationMenu();
     initMenus();
     
     // Init inline media player

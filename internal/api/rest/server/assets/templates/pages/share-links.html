@@ -1,0 +1,34 @@
+{{- define "share-links-page" }}
+    {{- template "base" . }}
+{{- end }}
+
+{{- define "header-actions" }}
+  {{- template "share-links-header-actions" . }}
+{{- end }}
+
+{{- define "header" }}
+  <header class="header" id="header">
+    {{- template "base-header-content" . }}
+  </header>
+{{- end }}
+
+{{- define "main" }}
+  <main class="main">
+  </main>
+{{- end }}
+
+{{- define "footer" }}
+  <footer class="footer">
+      {{- template "share-links-footer-content" . }}
+  </footer>
+{{- end }}
+
+{{- define "overlays" }}
+    {{- template "navigation-menu" . }}
+    {{- template "account-menu" . }}
+    {{- template "menu-overlay" . }}
+    {{- template "notification-area" . }}
+    {{- template "about-dialog" . }}
+    {{- template "message-dialog" . }}
+    {{- template "confirm-dialog" . }}
+{{- end }}

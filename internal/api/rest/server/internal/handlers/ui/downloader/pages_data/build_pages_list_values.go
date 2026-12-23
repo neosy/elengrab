@@ -10,6 +10,7 @@ import (
 	qkeys "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/query_keys"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/types"
 	"github.com/neosy/elengrab/internal/app/usecases/downloader"
+	"github.com/neosy/elengrab/internal/app/usecases/dto"
 	udto "github.com/neosy/elengrab/internal/app/usecases/dto"
 	dauth "github.com/neosy/elengrab/internal/domain/auth"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
@@ -21,22 +22,9 @@ func BuildPagesListValues(
 	queryFilters *types.QueryFilters,
 	contentTypeTabs []ptypes.ContentTypeTab,
 	downloader downloader.DownloaderAPI,
+	systemInfo dto.SystemInfoResponse,
 	mappers *mappers.Mappers,
 ) pages.PagesListValues {
-	var (
-		userAvatarActionMode = "none"
-		userMenuAvatarTitle  = ""
-	)
-	if !downloader.DemoMode() {
-		if authCtx.UserType() < dtypes.UserTypeUser {
-			userAvatarActionMode = "login"
-			userMenuAvatarTitle = "Login"
-		} else {
-			userAvatarActionMode = "menu"
-			userMenuAvatarTitle = "Account menu"
-		}
-	}
-
 	searchParam := types.NewSearchParameters()
 	searchParam.AddValues(query.ContentType, query.ViewMode, queryFilters, dtypes.QueryMediaDownloadCursor{})
 
@@ -44,20 +32,19 @@ func BuildPagesListValues(
 	searchParamFilters := searchParam.QueryFilters()
 
 	return pages.PagesListValues{
+		BasePageValues: BuildBasePageValues(
+			authCtx,
+			downloader.DemoMode(),
+			systemInfo,
+			downloader.CanCreateMediaDownload,
+			downloader.HasWriteAccess,
+		),
+
 		HeaderActionsSearchButtonIcon:   icons.UserMenuSearchIcon.HTML(),
 		HeaderActionsDownloadButtonIcon: icons.UserMenuDownloadIcon.HTML(),
-		HeaderActionsAvatarTitle:        userMenuAvatarTitle,
-
-		UserAvatar: pages.UserAvatar{
-			Icon:       icons.UserAvatarIconByType(authCtx.UserType()).HTML(),
-			ActionMode: userAvatarActionMode,
-		},
 
 		ShowHistorySearch:   true,
 		SearchBackArrowIcon: icons.SearchBackArrowIcon.HTML(),
-
-		HasCreateAccess:         downloader.CanCreateMediaDownload(authCtx),
-		HasWriteOperationAccess: downloader.HasWriteAccess(authCtx),
 
 		ActiveContentType: query.ContentType.String(),
 		ContentTypeTabs:   contentTypeTabs,

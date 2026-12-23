@@ -2,8 +2,16 @@ package downloader
 
 import (
 	"bytes"
+	"mime"
 
+	"github.com/neosy/elengrab/internal/api/rest/server/internal/clientcap"
+	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/icons"
+	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages"
+	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/paths"
+	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/helper"
+	pagesdata "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/pages_data"
 	dauth "github.com/neosy/elengrab/internal/domain/auth"
+	"github.com/neosy/elengrab/internal/pkg/fasthttpx"
 	"github.com/valyala/fasthttp"
 )
 
@@ -12,5 +20,61 @@ func (h *DownloaderHandlers) renderShareLinksPage(
 	buf *bytes.Buffer,
 	authCtx dauth.AuthContext,
 ) error {
+	cssPaths, err := h.assetPaths.ShareLinksPageCssPaths()
+	if err != nil {
+		return err
+	}
+
+	caps := clientcap.Detect(string(ctx.UserAgent()))
+
+	jsScripts, err := h.assetPaths.ShareLinksPageJsPaths(caps.IsLegacyWebKit)
+	if err != nil {
+		return err
+	}
+
+	pwaManifestPath, err := h.assetPaths.PwaManifestPath()
+	if err != nil {
+		return err
+	}
+
+	systemInfo := h.downloader.SystemInfo()
+
+	baseValues := pages.NewBaseValues()
+	baseValues.MetaOgItems = pagesdata.BuildMetaOgItems(helper.GetBaseURL(ctx))
+	baseValues.SVGSymbolsHTML = icons.BaseSVGSymbols.RenderSVGSymbols()
+	baseValues.Dialogs.About = h.mappers.MapAboutDialogValues(systemInfo)
+
+	pageValues := pages.ShareLinksPageValues{
+		BasePageValues: pagesdata.BuildBasePageValues(
+			authCtx,
+			h.downloader.DemoMode(),
+			systemInfo,
+			h.downloader.CanCreateMediaDownload,
+			h.downloader.HasWriteAccess,
+		),
+	}
+
+	pageData := pages.ShareLinksPageData{
+		BasePaths:  paths.NewHttpPaths(),
+		BaseValues: baseValues,
+		BaseIcons:  pages.NewBaseIcons(),
+		Paths: pages.PagePaths{
+			Css:         cssPaths,
+			JsScripts:   jsScripts,
+			PwaManifest: pwaManifestPath,
+		},
+		Values: pageValues,
+	}
+
+	// Set content type so browser renders HTML properly
+	ctx.SetContentType(mime.TypeByExtension(".html"))
+
+	// Execute template with PageTitle
+	err = h.templates.Pages[pages.ShareLinksPage.Key()].ExecuteTemplate(buf, pages.ShareLinksPage.Key(), pageData)
+	if err != nil {
+		fasthttpx.WriteErrorx(ctx, helper.ErrTemplateExecution(err))
+		return err
+	}
+
 	return nil
 }

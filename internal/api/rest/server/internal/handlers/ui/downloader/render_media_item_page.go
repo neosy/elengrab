@@ -270,8 +270,9 @@ func (h *DownloaderHandlers) renderMediaItemPage(
 	systemInfo := h.downloader.SystemInfo()
 
 	pageData := pages.WatchPageData{
-		BaseValues: baseValues,
 		BasePaths:  paths.NewHttpPaths(),
+		BaseValues: baseValues,
+		BaseIcons:  pages.NewBaseIcons(),
 		Paths: pages.PagePaths{
 			Css:         cssPaths,
 			JsScripts:   jsScripts,

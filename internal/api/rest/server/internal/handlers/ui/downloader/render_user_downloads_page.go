@@ -18,7 +18,6 @@ import (
 	udto "github.com/neosy/elengrab/internal/app/usecases/dto"
 	dauth "github.com/neosy/elengrab/internal/domain/auth"
 	"github.com/neosy/elengrab/internal/pkg/fasthttpx"
-	"github.com/neosy/elengrab/internal/pkg/humanize"
 	"github.com/valyala/fasthttp"
 )
 
@@ -78,6 +77,7 @@ func (h *DownloaderHandlers) renderUserDownloadsPage(
 	baseValues.Title = fmt.Sprintf("%s - %s", userDisplayName, pages.AppName)
 	baseValues.MetaOgItems = pagesdata.BuildMetaOgItems(helper.GetBaseURL(ctx))
 	baseValues.SVGSymbolsHTML = icons.UserDownloadsPageSVGSymbols.RenderSVGSymbols()
+	baseValues.Dialogs.About = h.mappers.MapAboutDialogValues(systemInfo)
 
 	pagesListValues := pagesdata.BuildPagesListValues(
 		authCtx, query, queryFilters,
@@ -86,6 +86,7 @@ func (h *DownloaderHandlers) renderUserDownloadsPage(
 			query.ContentType,
 		),
 		h.downloader,
+		systemInfo,
 		h.mappers,
 	)
 	pagesListValues.Actions = actions.BuildUserDownloadsPageActions(authCtx, query.ContentType, isCurrentUserPage)
@@ -99,8 +100,6 @@ func (h *DownloaderHandlers) renderUserDownloadsPage(
 	pagesListValues.AudioNoteIcon = icons.MediaAudioNoteIcon.SpriteHTML()
 	pagesListValues.PlayIcon = icons.MediaAudioPlayIcon.SpriteHTML()
 	pagesListValues.PauseIcon = icons.MediaAudioPauseIcon.SpriteHTML()
-
-	pagesListValues.AboutDialog = h.mappers.MapAboutDialogValues(systemInfo)
 
 	if pagesListValues.HasCreateAccess {
 		uploadMenu, err := h.renderUploadMenu(authCtx.Login, true)
@@ -116,6 +115,7 @@ func (h *DownloaderHandlers) renderUserDownloadsPage(
 	pageData := pages.UserDownloadsPageData{
 		BasePaths:  paths.NewHttpPaths(),
 		BaseValues: baseValues,
+		BaseIcons:  pages.NewBaseIcons(),
 		Paths: pages.PagePaths{
 			Css:         cssPaths,
 			JsScripts:   jsScripts,
@@ -132,9 +132,6 @@ func (h *DownloaderHandlers) renderUserDownloadsPage(
 			},
 
 			UserHeader: userHeaderPageData,
-
-			DiskFree: humanize.Bytes(int64(systemInfo.DiskFree)),
-			DiskUsed: humanize.Bytes(int64(systemInfo.DiskUsed)),
 		},
 	}
 

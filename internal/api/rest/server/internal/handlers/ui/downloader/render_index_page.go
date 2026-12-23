@@ -7,7 +7,6 @@ import (
 
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/clientcap"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/icons"
-	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/menu"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages"
 	contenttype "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/pages/content_type"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/paths"
@@ -57,8 +56,7 @@ func (h *DownloaderHandlers) renderIndexPage(
 	baseValues := pages.NewBaseValues()
 	baseValues.MetaOgItems = pagesdata.BuildMetaOgItems(helper.GetBaseURL(ctx))
 	baseValues.SVGSymbolsHTML = icons.IndexPageSVGSymbols.RenderSVGSymbols()
-	baseValues.ShowNavigationMenu = true
-	baseValues.NavigationMenuItems = menu.NavigationMenuActions(authCtx.Login, h.downloader.CanCreateMediaDownload(authCtx))
+	baseValues.Dialogs.About = h.mappers.MapAboutDialogValues(systemInfo)
 
 	queryFilters := h.mappers.MapQueryFiltersDomainToFilters(query.Filters)
 
@@ -69,6 +67,7 @@ func (h *DownloaderHandlers) renderIndexPage(
 			query.ContentType,
 		),
 		h.downloader,
+		systemInfo,
 		h.mappers,
 	)
 	pagesListValues.ResultNoRows = rowsBuf.Len() == 0
@@ -79,8 +78,6 @@ func (h *DownloaderHandlers) renderIndexPage(
 	pagesListValues.AudioNoteIcon = icons.MediaAudioNoteIcon.SpriteHTML()
 	pagesListValues.PlayIcon = icons.MediaAudioPlayIcon.SpriteHTML()
 	pagesListValues.PauseIcon = icons.MediaAudioPauseIcon.SpriteHTML()
-
-	pagesListValues.AboutDialog = h.mappers.MapAboutDialogValues(systemInfo)
 
 	uploadMenu, err := h.renderUploadMenu(authCtx.Login, pagesListValues.HasCreateAccess)
 	if err != nil {

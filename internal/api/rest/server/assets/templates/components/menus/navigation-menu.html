@@ -1,5 +1,5 @@
 {{- define "navigation-menu" }}
-    {{- if .BaseValues.ShowNavigationMenu }}
+    {{- if .Values.ShowNavigationMenu }}
     <div class="navigation-menu-overlay">
         <div class="navigation-menu">
             <div class="navigation-menu-header">
@@ -7,7 +7,7 @@
                 {{- template "header-logo" . }}
             </div>
             <nav class="navigation-menu-items" aria-label="Main navigation">
-                {{- range .BaseValues.NavigationMenuItems }}
+                {{- range .Values.NavigationMenuItems }}
                 <a class="navigation-menu-item navigation-item-action--link menu-action--{{ .Action }}" id="navigation-menu-action-{{ .Action }}" href="{{ .Link.URL }}">
                     {{- if .Icon }}{{ .Icon }}{{ end }}
                     <span class="navigation-menu-item-title">{{ .Title }}</span>

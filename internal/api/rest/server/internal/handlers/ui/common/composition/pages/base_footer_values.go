@@ -1,6 +1,6 @@
 package pages
 
-type PagesFooterValues struct {
+type baseFooterValues struct {
 	DiskFree string
 	DiskUsed string
 }
