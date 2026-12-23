@@ -18,10 +18,10 @@ func (u *shareLink) isAbsURL(baseURL string) bool {
 	return parsedURL.IsAbs()
 }
 
-func (u *shareLink) shortURL(shortCode string) string {
-	return strings.TrimSuffix(u.options.BaseShortURL, "/") + "/" + shortCode
-}
-
-func (u *shareLink) shareURL(shortCode string) string {
-	return strings.TrimSuffix(u.options.BaseShareURL, "/") + "/" + shortCode
+func (u *shareLink) linkURL(code string, isShort bool) string {
+	if isShort {
+		return strings.TrimSuffix(u.options.BaseShortURL, "/") + "/" + code
+	} else {
+		return strings.TrimSuffix(u.options.BaseShareURL, "/") + "/" + code
+	}
 }

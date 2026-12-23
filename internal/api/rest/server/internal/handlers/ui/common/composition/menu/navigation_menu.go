@@ -15,7 +15,7 @@ type (
 		IconID string
 		Icon   template.HTML
 
-		requireCreateAccess bool
+		requireWriteAccess bool
 	}
 	NavigationMenuIctions []NavigationMenuAction
 )
@@ -42,9 +42,9 @@ var navigationMenuActions = []NavigationMenuAction{
 		Link: linkOptions{
 			NewTab: false,
 		},
-		IconID:              icons.ListIcon.IconID(),
-		Icon:                icons.ListIcon.SpriteHTML(),
-		requireCreateAccess: true,
+		IconID:             icons.ListIcon.IconID(),
+		Icon:               icons.ListIcon.SpriteHTML(),
+		requireWriteAccess: true,
 	},
 
 	{
@@ -54,17 +54,17 @@ var navigationMenuActions = []NavigationMenuAction{
 			URL:    httppaths.ShareLinksPath,
 			NewTab: false,
 		},
-		IconID:              icons.LinkSingleHorizontalIcon.IconID(),
-		Icon:                icons.LinkSingleHorizontalIcon.SpriteHTML(),
-		requireCreateAccess: true,
+		IconID:             icons.LinkSingleHorizontalIcon.IconID(),
+		Icon:               icons.LinkSingleHorizontalIcon.SpriteHTML(),
+		requireWriteAccess: true,
 	},
 }
 
-func NavigationMenuActions(userLogin string, hasCreateAccess bool) []NavigationMenuAction {
+func NavigationMenuActions(userLogin string, hasWriteAccess bool) []NavigationMenuAction {
 	actions := make([]NavigationMenuAction, 0, len(navigationMenuActions))
 
 	for _, action := range navigationMenuActions {
-		if action.requireCreateAccess && !hasCreateAccess {
+		if action.requireWriteAccess && !hasWriteAccess {
 			continue
 		}
 

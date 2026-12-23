@@ -27,7 +27,7 @@ func (uc *downloader) ScheduleDownloadList(
 		return nil, ierrors.ErrFuncContainsEmptyFields
 	}
 
-	if err := uc.validateWriteAccess(authCtx, types.BroadcastNotificationModuleGrabForm); err != nil {
+	if err := uc.validateWriteAccessAndNotify(authCtx, types.BroadcastNotificationModuleGrabForm); err != nil {
 		return nil, err
 	}
 

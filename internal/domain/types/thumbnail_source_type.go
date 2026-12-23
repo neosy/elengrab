@@ -37,18 +37,7 @@ var (
 		ThumbnailSourceTypeUpload:     "upload",
 	}
 
-	parseThumbnailSourceTypeMap = map[string]ThumbnailSourceType{
-		"youtube":     ThumbnailSourceTypeYouTube,
-		"vimeo":       ThumbnailSourceTypeVimeo,
-		"instagram":   ThumbnailSourceTypeInstagram,
-		"twitch":      ThumbnailSourceTypeTwitch,
-		"tiktok":      ThumbnailSourceTypeTikTok,
-		"rutube":      ThumbnailSourceTypeRutube,
-		"external":    ThumbnailSourceTypeExternal,
-		"video_frame": ThumbnailSourceTypeVideoFrame,
-		"generated":   ThumbnailSourceTypeGenerated,
-		"upload":      ThumbnailSourceTypeUpload,
-	}
+	parseThumbnailSourceTypeMap = reverseEnumMap(thumbnailSourceTypeStringMap)
 
 	mapMediaPlatformTypeToThumbnailSourceType = map[MediaPlatformType]ThumbnailSourceType{
 		MediaPlatformTypeYouTube:   ThumbnailSourceTypeYouTube,

@@ -30,11 +30,18 @@ func (r *routes) registerShortLink(handlers *downloader.DownloaderHandlers, shor
 		g = fasthttpx.NewRouterGroup(shortLinkPrefix, r.router)
 		g.Use(middlewareError, r.middlewares.Auth.AuthOrAnonym)
 		{
-			g.HEAD(httppaths.ShortLinkPath, handlers.ResolveShortLinkHandler)
-			g.GET(httppaths.ShortLinkPath, handlers.ResolveShortLinkHandler)
+			g.HEAD(httppaths.ShortItemPath, handlers.ResolveShortLinkHandler)
+			g.GET(httppaths.ShortItemPath, handlers.ResolveShortLinkHandler)
 
 			g.HEAD(httppaths.ShortLinkImagePath, handlers.ShortLinkImageHandler)
 			g.GET(httppaths.ShortLinkImagePath, handlers.ShortLinkImageHandler)
+		}
+
+		// With middleware (error, require auth)
+		g = fasthttpx.NewRouterGroup(shortLinkPrefix, r.router)
+		g.Use(r.middlewares.Auth.RequireAuth)
+		{
+			g.DELETE(httppaths.ShortItemPath, handlers.DeleteShortLinkHandler)
 		}
 	}
 }

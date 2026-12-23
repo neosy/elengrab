@@ -1,11 +1,11 @@
 :root {
     --dialog-button-primary-color: #2563c7;
-    --dialog-button-primary-bg: rgb(77 141 255 / 15%);
+    --dialog-button-primary-hover-bg: rgb(77 141 255 / 15%);
 }
 
 .dark {
     --dialog-button-primary-color: #3ea6ff;
-    --dialog-button-primary-bg: rgb(63 125 255 / 22%);
+    --dialog-button-primary-hover-bg: rgb(63 125 255 / 22%);
 }
 
 .confirm-dialog {
@@ -61,7 +61,7 @@
 
 .confirm-dialog .modal-dialog__button--primary:not(:disabled):hover,
 .confirm-dialog .modal-dialog__button--primary:not(:disabled):focus-visible {
-    background: var(--dialog-button-primary-bg);
+    background: var(--dialog-button-primary-hover-bg);
 }
 
 @media (max-width: 480px) {

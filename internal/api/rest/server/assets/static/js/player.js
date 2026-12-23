@@ -9,6 +9,7 @@ import * as playerUtils from './player-utils.js';
 import * as dialog from "./dialog.js"
 import { openConfirmDialog } from "./confirm-dialog.js"
 import {PlaybackQueue} from "./playback-queue.js";
+import * as utils from './utils.js';
 
 /**
  * @typedef {import("./playback-queue.js").PlaybackQueueData} PlaybackQueueData
@@ -56,11 +57,7 @@ const CLASS_NAMES = {
     playingProgress: "playing-overlay__progress-value",
 };
 
-const CLASS_SELECTORS = Object.fromEntries(
-    Object.entries(CLASS_NAMES)
-        .filter(([, value]) => typeof value === "string")
-        .map(([key, value]) => [key, `.${value}`])
-);
+const CLASS_SELECTORS = utils.toFlatSelectors(CLASS_NAMES);
 
 const CSS_VARIABLE_NAMES = {
     watchBuffer: "--watch-buffer",

@@ -15,6 +15,7 @@ import (
 	ddownload "github.com/neosy/elengrab/internal/domain/download"
 	dmedia "github.com/neosy/elengrab/internal/domain/media"
 	dtypes "github.com/neosy/elengrab/internal/domain/types"
+	ierrors "github.com/neosy/elengrab/internal/errors"
 	"github.com/neosy/elengrab/internal/pkg/humanize"
 	"github.com/neosy/elengrab/internal/pkg/stringx"
 )
@@ -207,4 +208,12 @@ func (info *MediaDownloadInfo) FileExt() string {
 		return ""
 	}
 	return "." + info.FileExtNoDot
+}
+
+func (info *MediaDownloadInfo) ValidateEditAccess() error {
+	if !info.HasEditAccess {
+		return ierrors.ErrAccessDenied
+	}
+
+	return nil
 }

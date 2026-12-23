@@ -21,10 +21,7 @@ var uniquenessScopeMap = map[UniquenessScope]string{
 	UniquenessScopePerUser: "per_user",
 }
 
-var parseUniquenessScopeMap = map[string]UniquenessScope{
-	"global":   UniquenessScopeGlobal,
-	"per_user": UniquenessScopePerUser,
-}
+var parseUniquenessScopeMap = reverseEnumMap(uniquenessScopeMap)
 
 // String returns the value as a string.
 func (v UniquenessScope) String() string {

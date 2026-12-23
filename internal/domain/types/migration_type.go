@@ -22,11 +22,7 @@ var (
 		MigrationTypeDeferred: "deferred",
 	}
 
-	migrationTypesByStringValue = map[string]MigrationType{
-		"":         MigrationTypeNone,
-		"required": MigrationTypeRequired,
-		"deferred": MigrationTypeDeferred,
-	}
+	migrationTypesByStringValue = reverseEnumMap(migrationTypes)
 )
 
 // String returns the value as a string.

@@ -14,6 +14,10 @@ var (
 		key:      "channel-page",
 		fileName: "channel.html",
 	}
+	ShareLinksPage = page{
+		key:      "share-links-page",
+		fileName: "share-links.html",
+	}
 	AuthRegisterPage = page{
 		key:      "auth-register-page",
 		fileName: "auth-register.html",
@@ -43,6 +47,7 @@ var (
 		IndexPage,
 		UserDownloadsPage,
 		ChannelPage,
+		ShareLinksPage,
 
 		AuthRegisterPage,
 		AuthLoginPage,

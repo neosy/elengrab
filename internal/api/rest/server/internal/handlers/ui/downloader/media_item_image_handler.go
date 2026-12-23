@@ -23,7 +23,8 @@ import (
 type renderMediaItemImageRequest struct {
 	downloadID uuid.UUID
 	authCtx    dauth.AuthContext
-	shareLink  *shareLink
+
+	shareLink *shareLink
 }
 
 func (h *DownloaderHandlers) MediaItemImageHandler(ctx *fasthttp.RequestCtx) {
@@ -44,7 +45,7 @@ func (h *DownloaderHandlers) MediaItemImageHandler(ctx *fasthttp.RequestCtx) {
 }
 
 func (h *DownloaderHandlers) ShareLinkImageHandler(ctx *fasthttp.RequestCtx) {
-	_, downloadID, err := h.resolveShareLinkToDownloadID(ctx, false)
+	shareLink, downloadID, err := h.resolveShareLinkToDownloadID(ctx, false)
 	if err != nil {
 		fasthttpx.WriteErrorx(ctx, err)
 		return
@@ -53,15 +54,13 @@ func (h *DownloaderHandlers) ShareLinkImageHandler(ctx *fasthttp.RequestCtx) {
 	h.renderMediaItemImage(ctx,
 		renderMediaItemImageRequest{
 			downloadID: downloadID,
-			shareLink: &shareLink{
-				shareType: shareLinkTypeShare,
-			},
+			shareLink:  shareLink,
 		},
 	)
 }
 
 func (h *DownloaderHandlers) ShortLinkImageHandler(ctx *fasthttp.RequestCtx) {
-	_, downloadID, err := h.resolveShortLinkToDownloadID(ctx, false)
+	shareLink, downloadID, err := h.resolveShortLinkToDownloadID(ctx, false)
 	if err != nil {
 		fasthttpx.WriteErrorx(ctx, err)
 		return
@@ -70,9 +69,7 @@ func (h *DownloaderHandlers) ShortLinkImageHandler(ctx *fasthttp.RequestCtx) {
 	h.renderMediaItemImage(ctx,
 		renderMediaItemImageRequest{
 			downloadID: downloadID,
-			shareLink: &shareLink{
-				shareType: shareLinkTypeShort,
-			},
+			shareLink:  shareLink,
 		},
 	)
 }

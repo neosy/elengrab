@@ -1,4 +1,4 @@
-package uptr
+package ptrx
 
 import (
 	"reflect"

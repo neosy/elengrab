@@ -30,14 +30,7 @@ var (
 		QueryMediaContentTypeInProgress: "in-progress",
 	}
 
-	queryMediaContentTypeByName = map[string]QueryMediaContentType{
-		"all":         QueryMediaContentTypeAll,
-		"video":       QueryMediaContentTypeVideo,
-		"shorts":      QueryMediaContentTypeShorts,
-		"audio":       QueryMediaContentTypeAudio,
-		"uploads":     QueryMediaContentTypeUploads,
-		"in-progress": QueryMediaContentTypeInProgress,
-	}
+	queryMediaContentTypeByName = reverseEnumMap(queryMediaContentTypes)
 
 	queryMediaContentTypeLabels = map[QueryMediaContentType]string{
 		QueryMediaContentTypeAll:        "All",

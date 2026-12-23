@@ -1,4 +1,5 @@
 import { CLASS_NAMES as CONST_CLASS_NAMES } from './constants.js';
+import * as utils from './utils.js';
 
 export const CLASS_NAMES = {
     ...CONST_CLASS_NAMES,
@@ -34,11 +35,7 @@ export const CLASS_NAMES = {
     mediaResultShareLink: "media-result__content-share-link",
 };
 
-export const CLASS_SELECTORS = Object.fromEntries(
-    Object.entries(CLASS_NAMES)
-        .filter(([, value]) => typeof value === "string")
-        .map(([key, value]) => [key, `.${value}`])
-);
+export const CLASS_SELECTORS = utils.toClassSelectors(CLASS_NAMES);
 
 export const CSS_VARIABLE_NAMES = {
     watchProgress: '--watch-progress',

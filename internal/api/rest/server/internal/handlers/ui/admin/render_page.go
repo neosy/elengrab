@@ -39,6 +39,7 @@ func (h *AdminHandlers) renderPage(ctx *fasthttp.RequestCtx, ctxUser dauth.AuthC
 	pageData := pages.AdminPageData{
 		BasePaths:  paths.NewHttpPaths(),
 		BaseValues: baseValues,
+		BaseIcons:  pages.NewBaseIcons(),
 		Paths: pages.PagePaths{
 			Css:       cssPaths,
 			JsScripts: jsScripts,

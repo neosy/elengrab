@@ -2,9 +2,9 @@ package sharelink
 
 import (
 	"context"
+	"time"
 
 	"github.com/neosy/elengrab/internal/app/usecases/dto"
-	dlink "github.com/neosy/elengrab/internal/domain/link"
 	"github.com/neosy/elengrab/internal/pkg/errorx"
 )
 
@@ -14,7 +14,7 @@ func (u *shareLink) Click(
 	ipAddress string,
 	userAgent string,
 	referrer string,
-) (*dlink.Link, error) {
+) (*dto.ShareLink, error) {
 	var userAgentPtr, referrerPtr *string
 
 	if userAgent != "" {
@@ -38,5 +38,12 @@ func (u *shareLink) Click(
 		return nil, errorx.Errorf("failed to process click on link: %w", err)
 	}
 
-	return link, nil
+	share, err := u.share.GetByLinkID(ctx, link.LinkID)
+	if err != nil {
+		return nil, err
+	}
+
+	shareLink := dto.NewShareLink(share, link, time.Now(), u.linkURL)
+
+	return shareLink, nil
 }

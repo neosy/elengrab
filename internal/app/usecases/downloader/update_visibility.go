@@ -17,7 +17,7 @@ func (uc *downloader) UpdateVisibility(
 	downloadID uuid.UUID,
 	visibility dtypes.MediaVisibility,
 ) error {
-	err := uc.validateWriteAccess(authCtx, types.BroadcastNotificationModuleResultRow)
+	err := uc.validateWriteAccessAndNotify(authCtx, types.BroadcastNotificationModuleResultRow)
 	if err != nil {
 		return err
 	}

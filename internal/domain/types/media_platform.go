@@ -37,6 +37,8 @@ var (
 		MediaPlatformTypeVKVideo:   "vkvideo",
 	}
 
+	mapParseMediaPlatformType = reverseEnumMap(mapMediaPlatformTypeString)
+
 	mapMediaPlatformTypeTitle = map[MediaPlatformType]string{
 		MediaPlatformTypeYouTube:   "YouTube",
 		MediaPlatformTypeFacebook:  "Facebook",
@@ -48,19 +50,6 @@ var (
 		MediaPlatformTypeReddit:    "Reddit",
 		MediaPlatformTypeRutube:    "RuTube",
 		MediaPlatformTypeVKVideo:   "VK Видео",
-	}
-
-	mapParseMediaPlatformType = map[string]MediaPlatformType{
-		"youtube":   MediaPlatformTypeYouTube,
-		"facebook":  MediaPlatformTypeFacebook,
-		"instagram": MediaPlatformTypeInstagram,
-		"twitch":    MediaPlatformTypeTwitch,
-		"tiktok":    MediaPlatformTypeTikTok,
-		"vimeo":     MediaPlatformTypeVimeo,
-		"x":         MediaPlatformTypeX,
-		"reddit":    MediaPlatformTypeReddit,
-		"rutube":    MediaPlatformTypeRutube,
-		"vkvideo":   MediaPlatformTypeVKVideo,
 	}
 )
 

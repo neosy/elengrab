@@ -18,7 +18,7 @@ type IndexPageData struct {
 
 type IndexPageValues struct {
 	PagesListValues
-	PagesFooterValues
+	baseFooterValues
 
 	GrabForm MediaGrabForm
 }

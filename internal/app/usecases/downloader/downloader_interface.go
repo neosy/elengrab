@@ -68,18 +68,15 @@ type DownloaderAPI interface {
 	NotifyDownloadChanged(ctx context.Context, req dto.MediaDownloadChanged)
 	NotifyUserInProgressDownloadsCount(ctx context.Context, authCtx dauth.AuthContext)
 
+	HasCreateMediaDownloadAccess(authCtx dauth.AuthContext) bool
+	HasWriteAccess(authCtx dauth.AuthContext) bool
+
 	FindChannelInfo(ctx context.Context, externalID string, platform string) (*dmedia.Channel, error)
 	GetChannelInfo(ctx context.Context, externalID string, platform string) (*dmedia.Channel, error)
 	GetChannelByID(ctx context.Context, channelID uuid.UUID) (*dmedia.Channel, error)
-	ValidateDownloadVisibilityAccess(ctx context.Context, authCtx dauth.AuthContext, downloadID uuid.UUID) error
-	ValidateDownloadEditAccess(ctx context.Context, authCtx dauth.AuthContext, downloadID uuid.UUID) error
+
 	GetDownloadInfo(ctx context.Context, authCtx dauth.AuthContext, downloadID uuid.UUID) (*dto.MediaDownloadInfo, error)
 	GetDownloadInfoUnrestricted(ctx context.Context, downloadID uuid.UUID) (*dto.MediaDownloadInfo, error)
-	GetDownloadInfoForEdit(
-		ctx context.Context,
-		authCtx dauth.AuthContext,
-		downloadID uuid.UUID,
-	) (*dto.MediaDownloadInfo, error)
 	ListDownloadInfo(
 		ctx context.Context,
 		authCtx dauth.AuthContext,
@@ -87,9 +84,8 @@ type DownloaderAPI interface {
 	) ([]*dto.MediaDownloadInfo, error)
 	PatchMediaDownload(ctx context.Context, authCtx dauth.AuthContext, req dto.PatchMediaDownloadRequest) error
 	DeleteDownload(ctx context.Context, authCtx dauth.AuthContext, downloadID uuid.UUID) error
-	HasWriteAccess(authCtx dauth.AuthContext) bool
-	CanCreateMediaDownload(authCtx dauth.AuthContext) bool
 	GetLastWatchPosition(ctx context.Context, authCtx dauth.AuthContext, downloadID uuid.UUID) (time.Duration, error)
+
 	CountUserDownloads(ctx context.Context, authCtx dauth.AuthContext, userID uuid.UUID) (int, error)
 	CountChannelDownloads(ctx context.Context, authCtx dauth.AuthContext, channelID uuid.UUID) (int, error)
 
@@ -151,6 +147,8 @@ type DownloaderAPI interface {
 	TrackMediaWatchEvent(ctx context.Context, authCtx dauth.AuthContext, req dto.TrackMediaWatchEventRequest) error
 	TrackMediaWatchEventUnrestricted(ctx context.Context, authCtx dauth.AuthContext, req dto.TrackMediaWatchEventRequest) error
 	SystemInfo() dto.SystemInfoResponse
+
+	GetShareLinks(ctx context.Context, authCtx dauth.AuthContext) ([]*dto.ShareLinkInfo, error)
 }
 
 type InternalDownloader interface {

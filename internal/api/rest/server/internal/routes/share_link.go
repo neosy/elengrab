@@ -39,5 +39,16 @@ func (r *routes) registerShareLink(handlers *downloader.DownloaderHandlers) {
 			g.HEAD(httppaths.LinksPath, handlers.ShareLinksHandler)
 			g.GET(httppaths.LinksPath, handlers.ShareLinksHandler)
 		}
+
+		// With middleware (error, require auth)
+		g = fasthttpx.NewRouterGroup(httppaths.ShareGroup, r.router)
+		g.Use(r.middlewares.Auth.RequireAuth)
+		{
+			g.HEAD(httppaths.ShareItemDetailsPath, handlers.GetShareLinkDetailsHandler)
+			g.GET(httppaths.ShareItemDetailsPath, handlers.GetShareLinkDetailsHandler)
+
+			g.PATCH(httppaths.ShareItemPath, handlers.PatchShareLinkHandler)
+			g.DELETE(httppaths.ShareItemPath, handlers.DeleteShareLinkHandler)
+		}
 	}
 }
