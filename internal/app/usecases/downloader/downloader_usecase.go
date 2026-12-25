@@ -66,6 +66,7 @@ type downloader struct {
 
 	// usecases
 	thumbnail thumbnail.Thumbnail
+	shareLink sharelink.ShareLink
 
 	// services
 	downloaderSrv pservices.Downloader
@@ -182,6 +183,7 @@ func NewDownloader(
 
 		// usecases
 		thumbnail:   thumbnail,
+		shareLink:   shareLink,
 		searchIndex: searchIndex,
 
 		// services

@@ -1,0 +1,11 @@
+{{- define "share-links-content" }}
+    <section class="panel">
+      <h1 class="panel__title">Public links</h1>
+      <ul class="list">
+        {{- range .Values.Links }}
+        {{- template "share-links-item" . }}
+        {{- end }}
+        <li class="list__empty">No public links yet</li>
+      </ul>
+    </section>
+{{- end }}

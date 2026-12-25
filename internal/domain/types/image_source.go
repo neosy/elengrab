@@ -25,11 +25,7 @@ var (
 		ImageSourceSite:      "site",
 	}
 
-	parseImageSourceMap = map[string]ImageSource{
-		"thumbnail": ImageSourceThumbnail,
-		"channel":   ImageSourceChannel,
-		"site":      ImageSourceSite,
-	}
+	parseImageSourceMap = reverseEnumMap(imageSourceMap)
 )
 
 // String returns the value as a string.

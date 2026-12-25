@@ -63,3 +63,7 @@ func NewShareLink(logger *slog.Logger, deps Dependencies, options Options) *shar
 		options: options,
 	}
 }
+
+func (u *shareLink) ShortCodeLength() uint8 {
+	return u.options.ShortCodeLength
+}

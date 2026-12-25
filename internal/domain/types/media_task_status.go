@@ -30,12 +30,7 @@ var (
 		MediaTaskStatusFailed:  "failed",
 	}
 
-	mediaTaskStatusesByStringValue = map[string]MediaTaskStatus{
-		"new":     MediaTaskStatusNew,
-		"pending": MediaTaskStatusPending,
-		"working": MediaTaskStatusWorking,
-		"failed":  MediaTaskStatusFailed,
-	}
+	mediaTaskStatusesByStringValue = reverseEnumMap(mediaTaskStatuses)
 )
 
 // String returns the value as a string.

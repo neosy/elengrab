@@ -15,8 +15,8 @@ type BasePageValues struct {
 	ShowNavigationMenu  bool
 	NavigationMenuItems menu.NavigationMenuIctions
 
-	HasCreateAccess         bool
-	HasWriteOperationAccess bool
+	HasMediaDownloadCreateAccess bool
+	HasWriteAccess               bool
 }
 
 type UserAvatar struct {

@@ -43,5 +43,5 @@ type Link struct {
 
 // IsExpired reports whether the link has expired at the specified time.
 func (l *Link) IsExpired(now time.Time) bool {
-	return l.ExpiresAt != nil && !l.ExpiresAt.After(now)
+	return l.ExpiresAt != nil && !l.ExpiresAt.After(now.UTC())
 }

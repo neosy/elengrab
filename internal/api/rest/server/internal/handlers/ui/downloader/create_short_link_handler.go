@@ -20,8 +20,13 @@ func (h *DownloaderHandlers) CreateShortLinkHandler(ctx *fasthttp.RequestCtx) {
 		return
 	}
 
-	err = h.downloader.ValidateDownloadEditAccess(ctx, authCtx, downloadID)
+	downloadInfo, err := h.downloader.GetDownloadInfo(ctx, authCtx, downloadID)
 	if err != nil {
+		fasthttpx.WriteErrorx(ctx, err)
+		return
+	}
+
+	if err := downloadInfo.ValidateEditAccess(); err != nil {
 		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}
@@ -32,7 +37,7 @@ func (h *DownloaderHandlers) CreateShortLinkHandler(ctx *fasthttp.RequestCtx) {
 			URL:          helper.BuildMediaDownloadItemURL(ctx, downloadID),
 			ResourceType: dtypes.ShareResourceTypeMediaDownload,
 			ResourceID:   downloadID,
-			UserID:       authCtx.UserID,
+			OwnerID:      downloadInfo.UserID,
 		},
 	)
 	if err != nil {

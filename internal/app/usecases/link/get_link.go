@@ -19,6 +19,10 @@ func (u *link) IterateAll(ctx context.Context, fn func(*dlink.Link) error) error
 	return u.link.IterateAll(ctx, fn)
 }
 
+func (u *link) GetByIDs(ctx context.Context, linkIDs []uuid.UUID) ([]*dlink.Link, error) {
+	return u.link.GetByIDs(ctx, linkIDs)
+}
+
 func (u *link) GetUnavailableIDs(ctx context.Context, linkIDs []uuid.UUID) ([]uuid.UUID, error) {
 	return u.link.GetUnavailableIDs(ctx, linkIDs)
 }

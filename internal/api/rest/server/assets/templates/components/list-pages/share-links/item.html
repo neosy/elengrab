@@ -1,0 +1,32 @@
+{{- define "share-links-item" }}
+        <li class="list__item{{ if .Expired }} list__item--expired{{ end }}">
+          {{- if .ThumbnailURL }}
+          <img class="list__thumb" src="{{ .ThumbnailURL }}" alt="" loading="lazy">
+          {{- else }}
+          <span class="list__thumb" aria-hidden="true"></span>
+          {{- end }}
+          <div class="list__info">
+            {{- if .Expired }}
+            <span class="list__status">Link expired</span>
+            {{- end }}
+            <span class="list__name" title="{{ .Title }}">{{ .Title }}</span>
+          </div>
+          <div class="list__actions">
+            <button type="button" class="icon-button" data-action="edit" data-link-url="{{ .LinkURL }}" title="Edit link" aria-label="Edit link">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>
+            </button>
+            <button type="button" class="icon-button" data-action="copy" data-link-url="{{ .LinkURL }}" title="Copy link" aria-label="Copy link">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg>
+            </button>
+            <button type="button" class="icon-button icon-button--danger"
+                    hx-post="{{ .LinkURL }}"
+                    hx-target="closest .list__item"
+                    hx-swap="delete"
+                    hx-confirm="Delete this link?"
+                    hx-disabled-elt="this"
+                    title="Delete link" aria-label="Delete link">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>
+            </button>
+          </div>
+        </li>
+{{- end }}

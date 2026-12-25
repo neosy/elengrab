@@ -23,8 +23,13 @@ func (h *DownloaderHandlers) DeleteShortLinkHandler(ctx *fasthttp.RequestCtx) {
 		return
 	}
 
-	err = h.downloader.ValidateDownloadVisibilityAccess(ctx, authCtx, downloadID)
+	downloadInfo, err := h.downloader.GetDownloadInfo(ctx, authCtx, downloadID)
 	if err != nil {
+		fasthttpx.WriteErrorx(ctx, err)
+		return
+	}
+
+	if err := downloadInfo.ValidateEditAccess(); err != nil {
 		fasthttpx.WriteErrorx(ctx, err)
 		return
 	}

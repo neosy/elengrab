@@ -19,7 +19,7 @@ func buildContentTypes(
 			continue
 		}
 
-		if opt.hasCreateAccess && !downloader.CanCreateMediaDownload(authCtx) {
+		if opt.hasWriteAccess && !downloader.HasWriteAccess(authCtx) {
 			continue
 		}
 

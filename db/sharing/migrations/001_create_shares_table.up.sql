@@ -11,6 +11,12 @@ CREATE TABLE shares (
     -- Identifier of the shared resource.
     resource_id TEXT NOT NULL,
 
+    -- Indicates whether the share uses a short link.
+    is_short BOOLEAN NOT NULL,
+
+    -- Indicates whether the share code is generated deterministically.
+    is_deterministic BOOLEAN NOT NULL,
+
     -- ID of the user who created the share.
     owner_id TEXT NULL,
 

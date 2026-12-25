@@ -35,15 +35,7 @@ var (
 		MediaDownloadStatusRefreshing: "refreshing",
 	}
 
-	parseMediaDownloadStatusMap = map[string]MediaDownloadStatus{
-		"none":       MediaDownloadStatusNone,
-		"new":        MediaDownloadStatusNew,
-		"pending":    MediaDownloadStatusPending,
-		"working":    MediaDownloadStatusWorking,
-		"done":       MediaDownloadStatusDone,
-		"failed":     MediaDownloadStatusFailed,
-		"refreshing": MediaDownloadStatusRefreshing,
-	}
+	parseMediaDownloadStatusMap = reverseEnumMap(mediaDownloadStatusNameByStatus)
 
 	completedStatusesByStatus = map[MediaDownloadStatus]struct{}{
 		MediaDownloadStatusDone:       {},

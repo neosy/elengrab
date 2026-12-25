@@ -18,6 +18,7 @@ type Link interface {
 	FindLastByCode(ctx context.Context, code string) (*dlink.Link, error)
 	GetLastByCode(ctx context.Context, code string) (*dlink.Link, error)
 	IterateAll(ctx context.Context, fn func(*dlink.Link) error) error
+	GetByIDs(ctx context.Context, linkIDs []uuid.UUID) ([]*dlink.Link, error)
 	GetUnavailableIDs(ctx context.Context, linkIDs []uuid.UUID) ([]uuid.UUID, error)
 	CountByOriginalURL(ctx context.Context, url string) (int, error)
 

@@ -40,51 +40,19 @@ body:is(.list-view) {
     }
 }
 
-@media (max-width: 768px) {
-    body:not(:has(.history-search__input.has-value)) .header--hidden:not(.is-search) {
-        transform: translateY(-100%);
-    }
-}
-
-header.is-search .header__container {
+.header.is-search .header__container {
     .header__link {
         display: none;
     }
 }
 
 .main {
-    position: relative;
-
-    width: var(--main-content-width);
-    max-width: var(--main-content-max);
-    min-height: calc(100vh - 40px - 2*8px - 30px - 10px - 30px - 10px);
-
-    padding: var(--main-padding);
-    margin-top: var(--main-margin-top);
-    margin-bottom: var(--main-margin-bottom);
-
-    text-align: center;
-    background: var(--main-bg);
-
     border-radius: var(--main-border-radius);
     box-shadow: var(--main-border-box-shadow);
 }
 
 @media (max-width: 768px) {
-    .main {
-        min-height: calc(100vh - 40px - 2*8px - 2*15px);
-    }
-}
-
-@media (max-width: 480px) {
-    body {
-        margin: 0;
-    }
-
-    .main {
-        width: 100%;
-        min-height: auto;
-        border-radius: 0;
-        box-shadow: none;
+    body:not(:has(.history-search__input.has-value)) .header--hidden:not(.is-search) {
+        transform: translateY(-100%);
     }
 }

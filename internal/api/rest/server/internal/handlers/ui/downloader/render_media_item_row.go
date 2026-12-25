@@ -58,22 +58,14 @@ func (h *DownloaderHandlers) renderMediaItemRow(
 		}
 	}
 
-	var thumbnailID string
+	var thumbnailID uuid.UUID
 	if params.downloadInfo.MediaInfo != nil {
 		if params.downloadInfo.MediaInfo.PreferredThumbnailID() != uuid.Nil() {
-			thumbnailID = params.downloadInfo.MediaInfo.PreferredThumbnailID().String()
+			thumbnailID = params.downloadInfo.MediaInfo.PreferredThumbnailID()
 		}
 	}
 
-	downloadItemImageURL := httppaths.BuildMediaItemImagePath(
-		params.downloadInfo.DownloadID,
-		params.downloadInfo.ImageMetaHash(),
-		[]dtypes.ImageSource{
-			dtypes.ImageSourceThumbnail,
-			dtypes.ImageSourceChannel,
-			dtypes.ImageSourceSite,
-		},
-	)
+	downloadItemImageURL := helper.BuildMediaDownloadImageURL(params.downloadInfo)
 
 	var isGrabResultItemHTMXOptionRepeat = false
 	switch params.downloadInfo.Status {
@@ -175,8 +167,8 @@ func (h *DownloaderHandlers) renderMediaItemRow(
 		LazyLoadImages: params.lazyLoadImages,
 
 		Thumbnail: pages.ThumbnailValues{
-			ThumbnailID:  thumbnailID,
-			HasThumbnail: thumbnailID != "",
+			ThumbnailID:  thumbnailID.String(),
+			HasThumbnail: thumbnailID != uuid.Nil(),
 			IsPortrait:   isPortrait,
 			URL:          h.thumbnailURLWithFallback(params.downloadInfo.MediaInfo),
 			ExternalURL:  params.downloadInfo.ExternalThumbnailURL,

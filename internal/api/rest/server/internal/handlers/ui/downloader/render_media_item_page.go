@@ -167,15 +167,7 @@ func (h *DownloaderHandlers) renderMediaItemPage(
 
 	if req.shareLink == nil {
 		streamURLPath = httppaths.BuildMediaItemStreamPath(req.downloadID)
-
-		titleImageURL = httppaths.BuildMediaItemImagePath(
-			downloadInfo.DownloadID,
-			downloadInfo.ImageMetaHash(),
-			[]dtypes.ImageSource{
-				dtypes.ImageSourceChannel,
-				dtypes.ImageSourceSite,
-			},
-		)
+		titleImageURL = helper.BuildMediaAvatarImageURL(downloadInfo)
 	}
 
 	metaOgItems := make(pages.MetaOgItems, 0, 20)

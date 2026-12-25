@@ -38,7 +38,7 @@ func (uc *downloader) ScheduleUpload(
 			errorx.WithErrorMessage("Could not read information about the uploaded file."))
 	}
 
-	if err := uc.validateWriteAccess(authCtx, types.BroadcastNotificationModuleUploadFile); err != nil {
+	if err := uc.validateWriteAccessAndNotify(authCtx, types.BroadcastNotificationModuleUploadFile); err != nil {
 		return nil, err
 	}
 

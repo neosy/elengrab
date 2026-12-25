@@ -261,29 +261,6 @@ func BuildVisibilityResponse(info *ucdto.MediaDownloadInfo) *dto.VisibilityRespo
 	return response
 }
 
-func BuildMediaAvatarImageURL(downloadInfo *ucdto.MediaDownloadInfo) string {
-	url := httppaths.BuildMediaItemImagePath(
-		downloadInfo.DownloadID,
-		downloadInfo.ImageMetaHash(),
-		[]dtypes.ImageSource{
-			dtypes.ImageSourceChannel,
-			dtypes.ImageSourceSite,
-		},
-	)
-	return url
-}
-
-func BuildMediaSiteImageURL(downloadInfo *ucdto.MediaDownloadInfo) string {
-	url := httppaths.BuildMediaItemImagePath(
-		downloadInfo.DownloadID,
-		downloadInfo.ImageMetaHash(),
-		[]dtypes.ImageSource{
-			dtypes.ImageSourceSite,
-		},
-	)
-	return url
-}
-
 func BuildUserDownloadsHeaderPageData(
 	ctx context.Context,
 	login, userName string,

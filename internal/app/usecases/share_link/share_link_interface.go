@@ -25,6 +25,7 @@ type ShareLink interface {
 
 	FindShareByLinkID(ctx context.Context, linkID uuid.UUID) (*ddownload.Share, error)
 	CountByResource(ctx context.Context, resourceType dtypes.ShareResourceType, resourceID uuid.UUID) (int, error)
+	GetByOwnerID(ctx context.Context, ownerID uuid.UUID) ([]*dto.ShareLinkInfo, error)
 
 	ResolveShortLinkByURL(ctx context.Context, url string) (*dlink.Link, error)
 
@@ -43,4 +44,5 @@ type ShareLinkMigrator interface {
 	CreateShare(ctx context.Context, req dto.CreateShareRequest) error
 	FindShareByLinkID(ctx context.Context, linkID uuid.UUID) (*ddownload.Share, error)
 	IterateAllLinks(ctx context.Context, fn func(*dlink.Link) error) error
+	ShortCodeLength() uint8
 }

@@ -102,6 +102,12 @@ body {
     }
 }
 
+@media (max-width: 480px) {
+    body {
+        --body-margin: 0;
+    }
+}
+
 html {
     scrollbar-gutter: stable;
 }
@@ -112,7 +118,9 @@ html, body {
 
 body {
     display: flex;
+
     padding-bottom: 40px;
+    margin: var(--body-margin, 0);
 
     justify-content: center;
 
@@ -212,4 +220,34 @@ body.ui-blocking-active {
     font-size: var(--header-title-font-size);
     font-family: 'Cinzel', serif;
     margin: 0;
+}
+
+.main {
+    position: relative;
+
+    width: var(--main-content-width);
+    max-width: var(--main-content-max);
+    min-height: calc(100vh - 40px - 2*8px - 30px - 10px - 30px - 10px);
+
+    padding: var(--main-padding);
+    margin-top: var(--main-margin-top);
+    margin-bottom: var(--main-margin-bottom);
+
+    text-align: center;
+    background: var(--main-bg);
+}
+
+@media (max-width: 768px) {
+    .main {
+        min-height: calc(100vh - 40px - 2*8px - 2*15px);
+    }
+}
+
+@media (max-width: 480px) {
+    .main {
+        width: 100%;
+        min-height: auto;
+        border-radius: 0;
+        box-shadow: none;
+    }
 }

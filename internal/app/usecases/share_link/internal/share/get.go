@@ -69,6 +69,36 @@ func (u *Share) GetByResource(
 	return shares, nil
 }
 
+func (u *Share) GetByOwnerID(
+	ctx context.Context,
+	ownerID uuid.UUID,
+) ([]*ddownload.Share, error) {
+	repo := u.shareRepo().WithOwner(ownerID)
+
+	var shares []*ddownload.Share
+
+	err := repo.IterateAll(ctx,
+		func(s *ddownload.Share) error {
+			if s == nil {
+				return nil
+			}
+
+			shares = append(shares, s)
+
+			return nil
+		},
+	)
+	if err != nil {
+		u.logger.Warn("Failed to get shares by owner",
+			"ownerId", ownerID,
+			"error", err,
+		)
+		return nil, err
+	}
+
+	return shares, nil
+}
+
 func (u *Share) IterateLinkIDsInBatches(ctx context.Context, fn func([]uuid.UUID) error) error {
 	var lastLinkID *uuid.UUID
 

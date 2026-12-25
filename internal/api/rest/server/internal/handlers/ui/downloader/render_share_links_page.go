@@ -20,6 +20,11 @@ func (h *DownloaderHandlers) renderShareLinksPage(
 	buf *bytes.Buffer,
 	authCtx dauth.AuthContext,
 ) error {
+	shareLinks, err := h.prepareShareLinks(ctx, authCtx)
+	if err != nil {
+		return err
+	}
+
 	cssPaths, err := h.assetPaths.ShareLinksPageCssPaths()
 	if err != nil {
 		return err
@@ -49,9 +54,10 @@ func (h *DownloaderHandlers) renderShareLinksPage(
 			authCtx,
 			h.downloader.DemoMode(),
 			systemInfo,
-			h.downloader.CanCreateMediaDownload,
+			h.downloader.HasCreateMediaDownloadAccess,
 			h.downloader.HasWriteAccess,
 		),
+		Links: shareLinks,
 	}
 
 	pageData := pages.ShareLinksPageData{
@@ -77,4 +83,33 @@ func (h *DownloaderHandlers) renderShareLinksPage(
 	}
 
 	return nil
+}
+
+func (h *DownloaderHandlers) prepareShareLinks(
+	ctx *fasthttp.RequestCtx,
+	authCtx dauth.AuthContext,
+) ([]pages.ShareLinksPageValueLink, error) {
+	items, err := h.downloader.GetShareLinks(ctx, authCtx)
+	if err != nil {
+		return nil, err
+	}
+
+	links := make([]pages.ShareLinksPageValueLink, 0, len(items))
+
+	for _, item := range items {
+		if item.DownloadInfo == nil {
+			continue
+		}
+
+		links = append(links,
+			pages.ShareLinksPageValueLink{
+				Title:        item.DownloadInfo.MediaTitle,
+				LinkURL:      "",
+				ThumbnailURL: helper.BuildMediaDownloadImageURL(item.DownloadInfo),
+				Expired:      item.Expired,
+			},
+		)
+	}
+
+	return links, nil
 }

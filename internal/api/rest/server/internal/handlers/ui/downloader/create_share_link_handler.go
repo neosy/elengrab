@@ -35,23 +35,22 @@ func (h *DownloaderHandlers) CreateShareLinkHandler(ctx *fasthttp.RequestCtx) {
 		return
 	}
 
+	downloadInfo, err := h.downloader.GetDownloadInfo(ctx, authCtx, downloadID)
+	if err != nil {
+		fasthttpx.WriteErrorx(ctx, err)
+		return
+	}
+
 	// Non-deterministic links are regular shares and can have multiple instances.
 	// Deterministic links are shared via the system share dialog and always have a single instance.
 	if receivedReq.NonDeterministic {
-		err = h.downloader.ValidateDownloadEditAccess(ctx, authCtx, downloadID)
-		if err != nil {
-			fasthttpx.WriteErrorx(ctx, err)
-			return
-		}
-	} else {
-		err = h.downloader.ValidateDownloadVisibilityAccess(ctx, authCtx, downloadID)
-		if err != nil {
+		if err := downloadInfo.ValidateEditAccess(); err != nil {
 			fasthttpx.WriteErrorx(ctx, err)
 			return
 		}
 	}
 
-	url, err := h.shareLink.GetOrCreateShareLink(
+	shareLinkURL, err := h.shareLink.GetOrCreateShareLink(
 		ctx,
 		ucdto.CreateShareLinkRequest{
 			URL:           helper.BuildMediaDownloadItemURL(ctx, downloadID),
@@ -59,7 +58,7 @@ func (h *DownloaderHandlers) CreateShareLinkHandler(ctx *fasthttp.RequestCtx) {
 			Deterministic: !receivedReq.NonDeterministic,
 			ResourceType:  dtypes.ShareResourceTypeMediaDownload,
 			ResourceID:    downloadID,
-			UserID:        authCtx.UserID,
+			OwnerID:       downloadInfo.UserID,
 		},
 	)
 	if err != nil {
@@ -67,7 +66,7 @@ func (h *DownloaderHandlers) CreateShareLinkHandler(ctx *fasthttp.RequestCtx) {
 		return
 	}
 
-	url, err = helper.EnsureAbsoluteURL(ctx, url)
+	shareLinkURL, err = helper.EnsureAbsoluteURL(ctx, shareLinkURL)
 	if err != nil {
 		fasthttpx.WriteErrorx(ctx, err)
 		return
@@ -81,7 +80,7 @@ func (h *DownloaderHandlers) CreateShareLinkHandler(ctx *fasthttp.RequestCtx) {
 
 	resp := dto.ShareLinkResponse{
 		DownloadID: idcodec.EncodeUUIDBase64URL(downloadID),
-		URL:        url,
+		URL:        shareLinkURL,
 	}
 
 	fasthttpx.WriteResponse(ctx, resp)

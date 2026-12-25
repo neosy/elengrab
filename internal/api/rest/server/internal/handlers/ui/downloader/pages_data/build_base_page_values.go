@@ -14,7 +14,7 @@ func BuildBasePageValues(
 	authCtx dauth.AuthContext,
 	demoMode bool,
 	systemInfo dto.SystemInfoResponse,
-	hasCreateAccess func(authCtx dauth.AuthContext) bool,
+	hasMediaDownloadCreateAccess func(authCtx dauth.AuthContext) bool,
 	hasWriteAccess func(authCtx dauth.AuthContext) bool,
 ) pages.BasePageValues {
 	var (
@@ -40,10 +40,10 @@ func BuildBasePageValues(
 		},
 
 		ShowNavigationMenu:  true,
-		NavigationMenuItems: menu.NavigationMenuActions(authCtx.Login, hasCreateAccess(authCtx)),
+		NavigationMenuItems: menu.NavigationMenuActions(authCtx.Login, hasWriteAccess(authCtx)),
 
-		HasCreateAccess:         hasCreateAccess(authCtx),
-		HasWriteOperationAccess: hasWriteAccess(authCtx),
+		HasMediaDownloadCreateAccess: hasMediaDownloadCreateAccess(authCtx),
+		HasWriteAccess:               hasWriteAccess(authCtx),
 
 		DiskFree: humanize.Bytes(int64(systemInfo.DiskFree)),
 		DiskUsed: humanize.Bytes(int64(systemInfo.DiskUsed)),

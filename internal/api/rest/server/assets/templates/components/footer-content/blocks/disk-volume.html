@@ -1,6 +1,6 @@
 {{- define "footer-content-disk-volume" }}
         <div class="footer__disk-volume">
-            {{- if .Values.HasWriteOperationAccess  }}
+            {{- if .Values.HasWriteAccess  }}
             Free: <span id="disk-free">{{ .Values.DiskFree }}</span> |
             Used: <span id="disk-used">{{ .Values.DiskUsed }}</span>
             {{- end }}

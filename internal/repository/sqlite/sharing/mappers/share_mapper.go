@@ -10,11 +10,13 @@ import (
 
 func (m *Mappers) MapShareDomainToEntity(share *ddownload.Share) (*esharing.Share, error) {
 	return &esharing.Share{
-		ShareID:      share.ShareID,
-		LinkID:       share.LinkID,
-		ResourceType: share.ResourceType.String(),
-		ResourceID:   share.ResourceID,
-		OwnerID:      share.OwnerID,
+		ShareID:         share.ShareID,
+		LinkID:          share.LinkID,
+		ResourceType:    share.ResourceType.String(),
+		ResourceID:      share.ResourceID,
+		IsShort:         share.IsShort,
+		IsDeterministic: share.IsDeterministic,
+		OwnerID:         share.OwnerID,
 	}, nil
 }
 
@@ -25,13 +27,15 @@ func (m *Mappers) MapShareEntityToDomain(eShare *esharing.Share) (*ddownload.Sha
 	}
 
 	return &ddownload.Share{
-		ShareID:      eShare.ShareID,
-		LinkID:       eShare.LinkID,
-		ResourceType: resourceType,
-		ResourceID:   eShare.ResourceID,
-		OwnerID:      eShare.OwnerID,
-		CreatedAt:    eShare.CreatedAt,
-		UpdatedAt:    eShare.UpdatedAt,
+		ShareID:         eShare.ShareID,
+		LinkID:          eShare.LinkID,
+		ResourceType:    resourceType,
+		ResourceID:      eShare.ResourceID,
+		IsShort:         eShare.IsShort,
+		IsDeterministic: eShare.IsDeterministic,
+		OwnerID:         eShare.OwnerID,
+		CreatedAt:       eShare.CreatedAt,
+		UpdatedAt:       eShare.UpdatedAt,
 	}, nil
 }
 

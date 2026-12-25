@@ -1,9 +1,7 @@
 package downloader
 
 import (
-	"context"
 	"slices"
-	"uuid"
 
 	apperrors "github.com/neosy/elengrab/internal/app/errors"
 	"github.com/neosy/elengrab/internal/app/usecases/downloader/internal/authz"
@@ -16,25 +14,15 @@ import (
 	"github.com/neosy/elengrab/internal/exceptions"
 )
 
-func (uc *downloader) CanCreateMediaDownload(authCtx dauth.AuthContext) bool {
-	if iconfig.DemoMode() {
-		return false
-	}
-
-	if uc.authz.HasCreateAccess(authCtx.RoleIDs) {
-		return true
-	}
-
-	if iconfig.AppMode() == dtypes.AppModeGuest {
-		return true
-	}
-
-	return false
+// HasMediaDownloadCreateAccess reports whether the user is allowed to create media downloads,
+// including anonymous users when guest access is enabled.
+func (uc *downloader) HasCreateMediaDownloadAccess(authCtx dauth.AuthContext) bool {
+	return uc.authz.HasMediaDownloadCreateAccess(authCtx.RoleIDs)
 }
 
-// validateWriteAccess returns an error if the caller has no access to write operations
-// in the current app mode.
-func (uc *downloader) validateWriteAccess(
+// validateWriteAccessAndNotify returns an error if the caller has no access to write operations
+// in the current app mode and broadcasts a notification about the access restriction.
+func (uc *downloader) validateWriteAccessAndNotify(
 	authCtx dauth.AuthContext,
 	broadcastNotificationModule types.BroadcastNotificationModule,
 ) error {
@@ -56,7 +44,7 @@ func (uc *downloader) validateWriteAccess(
 		return exceptions.DEMO_MODE_RESTRICTION.NewErrorx()
 	}
 
-	if uc.appMode.RequiresIdentityForWrite() && authCtx.IsAnonymous() {
+	if !uc.authz.HasWriteAccess(authCtx.RoleIDs) {
 		broadcastTextError("You must be authenticated to perform this action")
 		return exceptions.UNAUTHORIZED.NewErrorx()
 	}
@@ -172,7 +160,7 @@ func (uc *downloader) validateDownloadRetryAccess(authCtx dauth.AuthContext, dow
 
 // HasWriteAccess reports whether the user is allowed to perform operations other than read-only access.
 func (uc *downloader) HasWriteAccess(authCtx dauth.AuthContext) bool {
-	return uc.validateWriteAccess(authCtx, types.BroadcastNotificationModuleNone) == nil
+	return uc.validateWriteAccessAndNotify(authCtx, types.BroadcastNotificationModuleNone) == nil
 }
 
 // HasDownloadEditAccess reports whether the user is allowed to edit the specified download.
@@ -185,29 +173,13 @@ func (uc *downloader) HasDownloadDeleteAccess(authCtx dauth.AuthContext, downloa
 	return uc.validateDownloadDeleteAccess(authCtx, download) == nil
 }
 
-// ValidateDownloadVisibilityAccess checks whether the user can view the download based on its visibility.
-func (uc *downloader) ValidateDownloadVisibilityAccess(
-	ctx context.Context,
-	authCtx dauth.AuthContext,
-	downloadID uuid.UUID,
-) error {
-	_, err := uc.getActualDownloadWithViewAccess(ctx, authCtx, downloadID)
-
-	return err
-}
-
-func (uc *downloader) ValidateDownloadEditAccess(
-	ctx context.Context,
-	authCtx dauth.AuthContext,
-	downloadID uuid.UUID,
-) error {
-	downloadInfo, err := uc.GetDownloadInfo(ctx, authCtx, downloadID)
-	if err != nil {
-		return err
+func (uc *downloader) validateGetShareLinksAccess(authCtx dauth.AuthContext) error {
+	if uc.demoMode {
+		return exceptions.DEMO_MODE_RESTRICTION.NewErrorx()
 	}
 
-	if !downloadInfo.HasEditAccess {
-		return ierrors.ErrAccessDenied
+	if authCtx.IsAnonymous() {
+		return exceptions.UNAUTHORIZED.NewErrorx()
 	}
 
 	return nil

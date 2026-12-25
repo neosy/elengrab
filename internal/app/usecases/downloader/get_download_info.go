@@ -42,9 +42,8 @@ func (uc *downloader) findActualDownload(
 	return download, nil
 }
 
-func (uc *downloader) getActualDownloadWithViewAccess(
+func (uc *downloader) getActualDownload(
 	ctx context.Context,
-	authCtx dauth.AuthContext,
 	downloadID uuid.UUID,
 ) (*ddownload.MediaDownload, error) {
 	download, err := uc.findActualDownload(ctx, downloadID)
@@ -56,11 +55,23 @@ func (uc *downloader) getActualDownloadWithViewAccess(
 		return nil, apperrors.ErrDownloadNotFound
 	}
 
-	if !uc.authz.HasMediaDownloadViewAccess(authCtx, download) {
-		return nil, ierrors.ErrAccessDenied
+	return download, nil
+}
+
+func (uc *downloader) GetDownloadInfoUnrestricted(
+	ctx context.Context,
+	downloadID uuid.UUID,
+) (*dto.MediaDownloadInfo, error) {
+	downloadInfo, err := uc.findActualDownloadInfo(ctx, downloadID)
+	if err != nil {
+		uc.logger.Error("Failed get media download info", "error", err)
+		return nil, err
+	}
+	if downloadInfo == nil {
+		return nil, apperrors.ErrDownloadNotFound
 	}
 
-	return download, nil
+	return downloadInfo, nil
 }
 
 // GetDownloadInfo retrieves download information by download ID for a specific user.
@@ -71,54 +82,21 @@ func (uc *downloader) GetDownloadInfo(
 ) (*dto.MediaDownloadInfo, error) {
 	downloadInfo, err := uc.findActualDownloadInfo(ctx, downloadID, withAuth(authCtx))
 	if err != nil {
-		uc.logger.Error("Failed get download info", "error", err)
+		uc.logger.Error("Failed get media download info", "error", err)
 		return nil, err
 	}
 	if downloadInfo == nil {
 		return nil, apperrors.ErrDownloadNotFound
 	}
 
-	if !uc.authz.HasMediaDownloadViewAccess(authCtx, downloadInfo.MediaDownload) {
-		return nil, ierrors.ErrAccessDenied
+	if err := uc.validateDownloadViewAccess(authCtx, downloadInfo.MediaDownload); err != nil {
+		return nil, err
 	}
 
 	downloadInfo.HasEditAccess = uc.HasDownloadEditAccess(authCtx, downloadInfo.MediaDownload)
 	downloadInfo.HasDeleteAccess = uc.HasDownloadDeleteAccess(authCtx, downloadInfo.MediaDownload)
 
 	return downloadInfo, nil
-}
-
-func (uc *downloader) GetDownloadInfoUnrestricted(
-	ctx context.Context,
-	downloadID uuid.UUID,
-) (*dto.MediaDownloadInfo, error) {
-	resp, err := uc.findActualDownloadInfo(ctx, downloadID)
-	if err != nil {
-		uc.logger.Error("Failed get media download info", "error", err)
-		return nil, err
-	}
-	if resp == nil {
-		return nil, apperrors.ErrDownloadNotFound
-	}
-	return resp, nil
-}
-
-func (uc *downloader) GetDownloadInfoForEdit(
-	ctx context.Context,
-	authCtx dauth.AuthContext,
-	downloadID uuid.UUID,
-) (*dto.MediaDownloadInfo, error) {
-	resp, err := uc.GetDownloadInfo(ctx, authCtx, downloadID)
-	if err != nil {
-		return nil, err
-	}
-
-	err = uc.validateDownloadEditAccess(authCtx, resp.MediaDownload)
-	if err != nil {
-		return nil, err
-	}
-
-	return resp, nil
 }
 
 // findActualDownloadInfo retrieves the actual download information based on user ID and download ID.

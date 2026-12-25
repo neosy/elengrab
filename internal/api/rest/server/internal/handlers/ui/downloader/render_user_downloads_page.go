@@ -91,7 +91,7 @@ func (h *DownloaderHandlers) renderUserDownloadsPage(
 	)
 	pagesListValues.Actions = actions.BuildUserDownloadsPageActions(authCtx, query.ContentType, isCurrentUserPage)
 	pagesListValues.ItemsCount = itemsCount
-	pagesListValues.HasCreateAccess = isCurrentUserPage && pagesListValues.HasCreateAccess
+	pagesListValues.HasMediaDownloadCreateAccess = isCurrentUserPage && pagesListValues.HasMediaDownloadCreateAccess
 	pagesListValues.ResultNoRows = rowsBuf.Len() == 0
 	pagesListValues.ResultRowsHTML = template.HTML(rowsBuf.String())
 	pagesListValues.VideoPlayerMinimizeIcon = icons.VideoPlayerMinimizeIcon.SpriteHTML()
@@ -101,7 +101,7 @@ func (h *DownloaderHandlers) renderUserDownloadsPage(
 	pagesListValues.PlayIcon = icons.MediaAudioPlayIcon.SpriteHTML()
 	pagesListValues.PauseIcon = icons.MediaAudioPauseIcon.SpriteHTML()
 
-	if pagesListValues.HasCreateAccess {
+	if pagesListValues.HasMediaDownloadCreateAccess {
 		uploadMenu, err := h.renderUploadMenu(authCtx.Login, true)
 		if err != nil {
 			return err

@@ -36,7 +36,7 @@ func BuildPagesListValues(
 			authCtx,
 			downloader.DemoMode(),
 			systemInfo,
-			downloader.CanCreateMediaDownload,
+			downloader.HasCreateMediaDownloadAccess,
 			downloader.HasWriteAccess,
 		),
 

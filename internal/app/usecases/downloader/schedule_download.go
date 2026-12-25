@@ -24,7 +24,7 @@ func (uc *downloader) ScheduleDownload(
 	url string,
 	options *ddownload.DownloadOptions,
 ) (*dto.ScheduleDownloadResponse, error) {
-	if err := uc.validateWriteAccess(authCtx, types.BroadcastNotificationModuleGrabForm); err != nil {
+	if err := uc.validateWriteAccessAndNotify(authCtx, types.BroadcastNotificationModuleGrabForm); err != nil {
 		return nil, err
 	}
 

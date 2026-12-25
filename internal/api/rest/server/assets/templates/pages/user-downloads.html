@@ -22,7 +22,7 @@
 
 {{- define "main" }}
   <main class="main">
-    {{- if .Values.HasCreateAccess  }}
+    {{- if .Values.HasWriteAccess  }}
     {{- template "grab-form" . }}
     {{- end }}
     {{- template "media-result" . }}

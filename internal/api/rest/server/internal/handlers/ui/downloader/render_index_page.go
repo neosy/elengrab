@@ -79,7 +79,7 @@ func (h *DownloaderHandlers) renderIndexPage(
 	pagesListValues.PlayIcon = icons.MediaAudioPlayIcon.SpriteHTML()
 	pagesListValues.PauseIcon = icons.MediaAudioPauseIcon.SpriteHTML()
 
-	uploadMenu, err := h.renderUploadMenu(authCtx.Login, pagesListValues.HasCreateAccess)
+	uploadMenu, err := h.renderUploadMenu(authCtx.Login, pagesListValues.HasMediaDownloadCreateAccess)
 	if err != nil {
 		fasthttpx.WriteErrorx(ctx, err)
 		return
