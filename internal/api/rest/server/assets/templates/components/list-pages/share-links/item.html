@@ -18,13 +18,13 @@
               <span class="list__name" title="{{ .Title }}">{{ .Title }}</span>
             </div>
             <div class="list__actions">
-              <button type="button" class="action-button action-button--round action-button--hover-bg" data-action="edit" data-link-url="{{ .LinkURL }}" title="Edit link" aria-label="Edit link">
+              <button type="button" class="action-button action-button--round action-button--hover-scale" data-action="edit" data-link-url="{{ .LinkURL }}" title="Edit link" aria-label="Edit link">
                 <span class="action-button__icon">{{ .EditIcon }}</span>
               </button>
-              <button type="button" class="action-button action-button--copy-link action-button--round action-button--hover-bg" data-action="copy" data-link-url="{{ .LinkURL }}" title="Copy link" aria-label="Copy link">
+              <button type="button" class="action-button action-button--copy-link action-button--round action-button--hover-scale" data-action="copy" data-link-url="{{ .LinkURL }}" title="Copy link" aria-label="Copy link">
                 <span class="action-button__icon action-button__icon--copy">{{ .CopyIcon }}{{ .CopiedIcon }}</span>
               </button>
-              <button type="button" class="action-button action-button--round action-button--red action-button--hover-bg action-button--hover-red"
+              <button type="button" class="action-button action-button--round action-button--red action-button--hover-scale action-button--hover-red"
                       hx-post="{{ .LinkURL }}"
                       hx-target="closest .list__item"
                       hx-swap="delete"

@@ -159,8 +159,8 @@ select:disabled {
     .action-button--hover-bg:hover::before {
         background: var(--action-button-hover-bg);
     }
-    .action-button--hover-scale__icon:hover svg {
-        transform: translateY(1px) scale(1.1);
+    .action-button--hover-scale:hover svg {
+        transform: translateY(1px) scale(1.2);
     }
 }
 
