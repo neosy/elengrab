@@ -288,3 +288,62 @@ export function initActionButtons(selector, actions) {
         }
     });
 }
+
+/**
+ * Initializes delegated click handlers for copy buttons.
+ *
+ * @param {string} selector - CSS selector for copy buttons.
+ * @param {string} dataAttribute - Dataset property containing the value to copy.
+ * @param {Function|null} [onCopied=null] - Callback called after successful copying.
+ * @param {Function|null} [onError=null] - Callback called when copying fails.
+ */
+export function initCopyButtons(selector, dataAttribute, onCopied = null, onError = null) {
+    if (!navigator.clipboard?.writeText) {
+        console.info("Clipboard API is not supported. Copy buttons are hidden.");
+
+        const buttons = document.querySelectorAll(selector);
+
+        buttons.forEach(button => {
+            button.style.display = "none";
+            button.dataset.state = "none";
+        });
+
+        return;
+    }
+
+    document.addEventListener("click", async event => {
+        const button = event.target.closest(selector);
+
+        if (!button) {
+            return;
+        }
+
+        const value = button.dataset[dataAttribute];
+
+        if (!value) {
+            return;
+        }
+
+        try {
+            await navigator.clipboard.writeText(value);
+
+            console.info("Copied to clipboard:", value);
+
+            if (onCopied) {
+                onCopied(value);
+            }
+
+            button.classList.add("copied");
+
+            setTimeout(() => {
+                button.classList.remove("copied");
+            }, 1500);
+        } catch (error) {
+            if (onError) {
+                onError(value);
+            }
+
+            console.error("Failed to copy value:", error);
+        }
+    });
+}

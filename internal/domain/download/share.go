@@ -57,3 +57,8 @@ func (s *Share) Validate() error {
 
 	return nil
 }
+
+// Type returns the share type.
+func (s *Share) Type() dtypes.ShareType {
+	return dtypes.NewShareType(s.IsShort, s.IsDeterministic)
+}

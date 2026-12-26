@@ -3,6 +3,7 @@ package downloader
 import (
 	"bytes"
 	"mime"
+	"time"
 
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/clientcap"
 	"github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/common/composition/icons"
@@ -12,6 +13,7 @@ import (
 	pagesdata "github.com/neosy/elengrab/internal/api/rest/server/internal/handlers/ui/downloader/pages_data"
 	dauth "github.com/neosy/elengrab/internal/domain/auth"
 	"github.com/neosy/elengrab/internal/pkg/fasthttpx"
+	"github.com/neosy/elengrab/internal/pkg/humanize"
 	"github.com/valyala/fasthttp"
 )
 
@@ -96,17 +98,40 @@ func (h *DownloaderHandlers) prepareShareLinks(
 
 	links := make([]pages.ShareLinksPageValueLink, 0, len(items))
 
+	now := time.Now()
+
 	for _, item := range items {
 		if item.DownloadInfo == nil {
 			continue
 		}
 
+		linkURl, err := helper.EnsureAbsoluteURL(ctx, item.LinkURL)
+		if err != nil {
+			continue
+		}
+
+		var expiresText string
+
+		if !item.Expired && now.Before(item.ExpiresAt) {
+			expiresText = humanize.TimeElapsed(now, item.ExpiresAt)
+		}
+
 		links = append(links,
 			pages.ShareLinksPageValueLink{
-				Title:        item.DownloadInfo.MediaTitle,
-				LinkURL:      "",
+				Title: item.DownloadInfo.MediaTitle,
+
+				LinkURL:     linkURl,
+				ExpiresText: expiresText,
+				Expired:     item.Expired,
+
 				ThumbnailURL: helper.BuildMediaDownloadImageURL(item.DownloadInfo),
-				Expired:      item.Expired,
+
+				TypeLabel: item.ShareType.Label(),
+
+				EditIcon:   icons.EditIcon.SpriteHTML(),
+				CopyIcon:   icons.CopyIcon.SpriteHTML(),
+				CopiedIcon: icons.CheckIcon.SpriteHTML(),
+				DeleteIcon: icons.DeleteTrashIcon.SpriteHTML(),
 			},
 		)
 	}

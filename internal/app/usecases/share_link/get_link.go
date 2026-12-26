@@ -56,7 +56,7 @@ func (u *shareLink) FindLastShortURL(ctx context.Context, url string) (string, e
 		return "", nil
 	}
 
-	return u.shortURL(link.ShortCode), nil
+	return u.linkURL(link.ShortCode, true), nil
 }
 
 func (u *shareLink) GetLastShortURL(ctx context.Context, url string) (string, error) {
@@ -70,7 +70,7 @@ func (u *shareLink) GetLastShortURL(ctx context.Context, url string) (string, er
 		)
 	}
 
-	return u.shortURL(link.ShortCode), nil
+	return u.linkURL(link.ShortCode, true), nil
 }
 
 func (u *shareLink) CountByResource(ctx context.Context, resourceType dtypes.ShareResourceType, resourceID uuid.UUID) (int, error) {

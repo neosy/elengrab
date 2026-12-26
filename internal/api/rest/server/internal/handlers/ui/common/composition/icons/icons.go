@@ -38,6 +38,7 @@ var (
 	SoundOffIcon             = newBaseIcon("SoundOffIcon", "sound-off-icon.svg")
 	ArrowIntoSquareIcon      = newBaseIcon("ArrowIntoSquareIcon", "arrow-into-square-icon.svg")
 	CopyIcon                 = newBaseIcon("CopyIcon", "copy-icon.svg")
+	EditIcon                 = newBaseIcon("EditIcon", "edit-icon.svg")
 )
 
 var (
@@ -99,7 +100,7 @@ var (
 	DownloaderRowMenuShareViaIcon        = newIcon("DownloaderRowMenuShareViaIcon", "share-icon.svg")
 	DownloaderRowMenuDeleteLinkIcon      = newIcon("DownloaderRowMenuDeleteLinkIcon", "remove-link-icon.svg")
 	DownloaderRowMenuDeleteIcon          = DeleteTrashIcon
-	DownloaderRowMenuEditIcon            = newIcon("DownloaderRowMenuEditIcon", "edit-icon.svg")
+	DownloaderRowMenuEditIcon            = EditIcon
 	DownloaderRowMenuUpdateMetadataIcon  = newIcon("DownloaderRowMenuUpdateMetadataIcon", "update-icon.svg")
 	DownloaderRowMenuUpdateErrorInfoIcon = WarningHexagonIcon
 

@@ -27,6 +27,13 @@ var (
 
 	// Reverse lookup built from shareTypes
 	shareTypesByName = reverseEnumMap(shareTypes)
+
+	shareTypeLabels = map[ShareType]string{
+		ShareTypeDeterministic:      "Fixed link",
+		ShareTypeRandom:             "Unique link",
+		ShareTypeShortDeterministic: "Short link",
+		ShareTypeShortRandom:        "Unique short link",
+	}
 )
 
 // NewShareType builds a share type from the stored flags
@@ -46,6 +53,11 @@ func NewShareType(isShort, isDeterministic bool) ShareType {
 // String returns the value as a string.
 func (v ShareType) String() string {
 	return shareTypes[v]
+}
+
+// Label returns the human-readable label for the share type.
+func (v ShareType) Label() string {
+	return shareTypeLabels[v]
 }
 
 // Validate checks that the source type is one of the supported values.

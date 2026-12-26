@@ -1,1 +1,1 @@
-package uformat
+package formatx

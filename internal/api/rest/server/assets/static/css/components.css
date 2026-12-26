@@ -72,6 +72,106 @@ select:disabled {
 
 /* =================== Action buttons =================== */
 
+.action-button {
+    --action-button-color: var(--text-secondary);
+    --action-button-hover-color: var(--text-primary);
+    --action-button-hover-bg: var(--action-button-hover-bg);
+}
+
+.action-button--red {
+    --action-button-color: var(--color-red);
+    --action-button-hover-bg: var(--action-button-hover-bg);
+}
+
+.action-button--hover-red {
+    --action-button-hover-color: var(--color-red);
+    --action-button-hover-bg: var(--color-red-soft);
+}
+
+.action-button {
+    display: flex;
+    position: relative;
+
+    width: 2.5rem;
+    height: 2.5rem;
+
+    padding: 0;
+
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+   
+    background: transparent;
+    color: var(--action-button-color);
+
+    cursor: pointer;
+    user-select: none;
+    pointer-events: auto;
+}
+
+.action-button::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: transparent;
+
+    transition: background-color 0.2s ease;
+}
+
+.action-button__icon {
+    display: flex;
+
+    position: absolute;
+    inset: 0;
+
+    align-items: center;
+    justify-content: center;
+
+    opacity: 1;
+    transform: scale(1);
+
+    transition:
+        opacity 0.35s ease-in-out,
+        transform 0.35s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.action-button__icon svg {
+    position: relative;
+
+    width: 24px;
+    height: auto;
+
+    transform: translateY(0px);
+    transform-origin: center center;
+
+    stroke-width: 2;
+
+    transition: transform 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .action-button:hover {
+        color: var(--action-button-hover-color);
+    }
+    .action-button--hover-bg:hover::before {
+        background: var(--action-button-hover-bg);
+    }
+    .action-button--hover-scale__icon:hover svg {
+        transform: translateY(1px) scale(1.1);
+    }
+}
+
+.action-button--round {
+    border-radius: 50%;
+}
+
+.action-button--round::before {
+    border-radius: 50%;
+}
+
 .action-button--copy:hover {
     color: var(--action-copy-icon-hover);
 }

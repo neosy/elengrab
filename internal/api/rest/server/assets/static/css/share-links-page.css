@@ -1,21 +1,13 @@
 :root {
   --card-bg: #f6f6f8;
   --card-hover-bg: #eeeef3;
-  --card-border-bg: #e5e7eb;
-  --color-primary: #4250af;
-  --color-primary-soft: rgb(66 80 175 / 12%);
-  --color-danger: #c81e1e;
-  --color-danger-soft: rgb(200 30 30 / 12%);
+  --card-border-color: var(--main-header-border-color);
+  --card-border-hover-color: var(--text-secondary);
 }
 
 .dark {
   --card-bg: #212121;
   --card-hover-bg: #2a2a2a;
-  --card-border-bg: #2f2f2f;
-  --color-primary: #accbfa;
-  --color-primary-soft: rgb(172 203 250 / 14%);
-  --color-danger: #f87171;
-  --color-danger-soft: rgb(248 113 113 / 16%);
 }
 
 body {
@@ -51,33 +43,37 @@ body {
 .list {
   display: flex;
   flex-direction: column;
+
   gap: 0.75rem;
+
   margin: 0;
   padding: 0;
+
   list-style: none;
 }
 
 .list__item {
   display: flex;
-  align-items: center;
+
   gap: 1rem;
-  padding: 0.75rem;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border-bg);
-  border-radius: 1rem;
+  padding: 0.5rem;
+  
+  align-items: center;
+
+  border-bottom: 1px solid var(--card-border-color);
 }
 
 .list__item:hover {
   background: var(--card-hover-bg);
+  border-color: var(--card-border-hover-color);
 }
 
 .list__thumb {
   flex: 0 0 6rem;
-  width: 6rem;
-  height: 6rem;
+  width: 88px;
+  height: 88px;
   object-fit: cover;
   border-radius: 0.75rem;
-  background: var(--card-border-bg);
 }
 
 .list__item--expired .list__thumb {
@@ -85,26 +81,62 @@ body {
   opacity: 0.6;
 }
 
-.list__info {
+.list__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   flex: 1;
-  min-width: 0; /* allows the name to shrink inside flex */
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+
+  min-width: 0;
+  width: 100%;
 }
 
-.list__status {
+.list__info {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0; /* allows the name to shrink inside flex */
+
+  gap: 0.25rem;
+
+  justify-content: flex-start;
+}
+
+.list__meta {
+  display: flex;
+
+  align-items: center;  
+
+  gap: 8px;
+
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--color-danger);
+
+  text-align: left;
+
+  color: var(--text-secondary);
+}
+
+.list__type::before {
+  content: "•";
+  margin-right: 8px;
+}
+
+.list__status--red {
+  color: var(--color-red);
 }
 
 .list__name {
   display: -webkit-box;
+
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
+
+  text-align: left;
+
   overflow: hidden;
   overflow-wrap: anywhere;
+
   font-weight: 500;
 }
 
@@ -113,54 +145,12 @@ body {
   gap: 0.25rem;
 }
 
-.icon-button {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: 0;
-  color: var(--text-secondary);
-  background: transparent;
-  border: 0;
-  border-radius: 50%;
-  cursor: pointer;
-}
-
-.icon-button svg {
-  width: 1.25rem;
-  height: 1.25rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.icon-button:hover,
-.icon-button.is-copied {
-  color: var(--color-primary);
-  background: var(--color-primary-soft);
-}
-
-.icon-button--danger:hover {
-  color: var(--color-danger);
-  background: var(--color-danger-soft);
-}
-
-.icon-button:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
-}
-
-.icon-button:disabled {
-  opacity: 0.5;
-  cursor: wait;
-}
-
 /* Shown only when there are no other rows, including after htmx deletes the last one */
 .list__empty {
   display: none;
+
   padding: 2rem 1rem;
+
   text-align: center;
   color: var(--text-secondary);
 }
@@ -169,7 +159,19 @@ body {
   display: block;
 }
 
-@media (max-width: 36rem) {
+.action-button--copy-link svg:last-child {
+    display: none;
+}
+
+.action-button--copy-link.copied .action-button__icon--copy svg:first-child {
+    display: none;
+}
+
+.action-button--copy-link.copied .action-button__icon--copy svg:last-child {
+    display: inline;
+}
+
+@media (max-width: 580px) {
   .list__item {
     flex-wrap: wrap;
     gap: 0.75rem;
@@ -177,12 +179,17 @@ body {
 
   .list__thumb {
     flex-basis: 4.5rem;
-    width: 4.5rem;
-    height: 4.5rem;
+    width: 72px;
+    height: 72px;
+  }
+
+  .list__content {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .list__actions {
     width: 100%;
     justify-content: flex-end;
   }
+  
 }

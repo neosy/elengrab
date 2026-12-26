@@ -15,7 +15,7 @@ func (u *shareLink) GetOrCreateShortLink(ctx context.Context, req dto.CreateShor
 	}
 
 	if link != nil {
-		return u.shareURL(link.ShortCode), nil
+		return u.linkURL(link.ShortCode, true), nil
 	}
 
 	link, err = u.createLink(ctx,
@@ -36,7 +36,7 @@ func (u *shareLink) GetOrCreateShortLink(ctx context.Context, req dto.CreateShor
 		return "", err
 	}
 
-	shareURL := u.shareURL(link.ShortCode)
+	shareURL := u.linkURL(link.ShortCode, true)
 
 	if share != nil {
 		return shareURL, nil

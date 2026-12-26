@@ -403,20 +403,26 @@ func (r *LinkRepository) iterateAll(ctx context.Context, fn func(*dlink.Link) er
 	sqlWhere = r.applyExpiredFilter(sqlWhere)
 	sqlWhere = r.applyDeletedFilter(sqlWhere)
 
+	var orderByQuery []string
 	var orderBys dbutils.OrderByList
 
 	if len(r.queryOptions.OrderBys) > 0 {
 		orderBys = append(orderBys, r.queryOptions.OrderBys...)
 	}
 
+	orderByQuery = orderBys.QueryList()
+
 	if len(orderBys) == 0 {
-		orderBys = dbutils.SortBy(eLink.FieldName(&eLink.CreatedAt), dbutils.OrderAscending).List()
+		orderByQuery = []string{
+			eLink.FieldName(&eLink.ExpiresAt) + " IS NULL ASC",
+			eLink.FieldName(&eLink.ExpiresAt) + " ASC",
+		}
 	}
 
 	qb := squirrel.Select(eLink.QueryFields()...).
 		From(eLink.TableName()).
 		Where(sqlWhere).
-		OrderBy(orderBys.Query()).
+		OrderBy(orderByQuery...).
 		PlaceholderFormat(squirrel.Dollar)
 
 	if r.queryOptions.Limit != nil && *r.queryOptions.Limit > 0 {

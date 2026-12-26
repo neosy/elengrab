@@ -41,6 +41,10 @@ func SortByWithAlias(field string, direction OrderDirection, alias string) Order
 // It returns a slice of strings, each representing a sorting criterion in the format "field direction".
 // If the list is empty, it returns an empty slice.
 func QueryOrderByList(list ...OrderBy) []string {
+	if len(list) == 0 {
+		return nil
+	}
+
 	queryOrderList := make([]string, 0, len(list))
 
 	for _, orderBy := range list {

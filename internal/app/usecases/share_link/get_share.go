@@ -60,6 +60,7 @@ func (u *shareLink) GetByOwnerID(ctx context.Context, ownerID uuid.UUID) ([]*dto
 		}
 
 		shareLink.InitFromLink(link, now)
+		shareLink.LinkURL = u.linkURL(shareLink.ShortCode, share.IsShort)
 
 		shareLinks = append(shareLinks, shareLink)
 	}

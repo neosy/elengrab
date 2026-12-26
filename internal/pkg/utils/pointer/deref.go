@@ -1,4 +1,4 @@
-package uptr
+package ptrx
 
 // Deref returns the value from the given pointer (dereference),
 // or the zero value of T if the pointer is nil.

@@ -1,6 +1,6 @@
 // Package uptr provides utility functions for working with pointers.
 // It includes functions to return pointers to different integer types.
-package uptr
+package ptrx
 
 // Int returns a pointer to the provided int.
 func Int(v int) *int {

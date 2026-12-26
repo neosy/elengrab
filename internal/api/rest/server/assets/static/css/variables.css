@@ -25,6 +25,9 @@
     --text-orange: #f59e0b;
     --text-red: #ef5350;
     --text-red-muted: #e57373;
+
+    --color-red: #c81e1e;
+    --color-red-soft: rgb(200 30 30 / 12%);
     
     --icon-visibility-color: #6B7280;
 
@@ -68,11 +71,6 @@
     --spinner-dl-finish: #4a90e2;
     --server-status-offline: #555;
     --server-status-online: #4caf50;
-
-    --action-button-bg: #f2f2f2;
-    --action-button-color: #0f0f0f;
-    --action-button-hover-bg: #e5e5e5;
-    --action-button-active-bg: #d9d9d9;
 
     --row-block-hover-bg: rgba(80, 140, 255, 0.10);
 
@@ -132,6 +130,9 @@
     --text-light: #cfd8e3;
     --text-blue: #60a5fa;
 
+    --color-red: #f87171;
+    --color-red-soft: rgb(248 113 113 / 16%);
+
     --icon-visibility-color: #94A3B8;
 
     --main-header-border-color: rgba(255, 255, 255, 0.2);
@@ -170,12 +171,7 @@
     --spinner-accent: #58a6ff;
     --server-status-offline: #8b949e;
     --server-status-online: #58d660;
-
-    --action-button-bg: #3f3f3f;
-    --action-button-color: #f1f1f1;
-    --action-button-hover-bg: #4f4f4f;
-    --action-button-active-bg: #5a5a5a;
-    
+ 
     --row-block-hover-bg: rgba(80, 140, 255, 0.16);
 
     --row-menu-button: #6b7280;
@@ -241,6 +237,23 @@
     --content-type-indicator-bg: #fff;
     --content-type-border-color: rgba(255, 255, 255, 0.2);
     --content-type-focus: #3ea6ff;
+}
+
+/* ==================== Action buttons ==================== */
+
+:root {
+
+    --action-button-bg: #f2f2f2;
+    --action-button-color: #0f0f0f;
+    --action-button-hover-bg: #e5e5e5;
+    --action-button-active-bg: #d9d9d9;
+}
+
+.dark {
+    --action-button-bg: #3f3f3f;
+    --action-button-color: #f1f1f1;
+    --action-button-hover-bg: #4f4f4f;
+    --action-button-active-bg: #5a5a5a;
 }
 
 /* ==================== Menu ==================== */

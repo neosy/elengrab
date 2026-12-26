@@ -1,5 +1,7 @@
 package pages
 
+import "html/template"
+
 // Share links page
 type ShareLinksPageData struct {
 	basePageData
@@ -13,8 +15,18 @@ type ShareLinksPageValues struct {
 }
 
 type ShareLinksPageValueLink struct {
-	Title        string
-	LinkURL      string
+	Title string
+
+	LinkURL     string
+	ExpiresText string
+	Expired     bool
+
 	ThumbnailURL string
-	Expired      bool
+
+	TypeLabel string
+
+	EditIcon   template.HTML
+	CopyIcon   template.HTML
+	CopiedIcon template.HTML
+	DeleteIcon template.HTML
 }

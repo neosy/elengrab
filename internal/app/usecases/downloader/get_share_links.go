@@ -2,6 +2,7 @@ package downloader
 
 import (
 	"context"
+	"sort"
 	"uuid"
 
 	"github.com/neosy/elengrab/internal/app/usecases/consts"
@@ -29,16 +30,19 @@ func (u *downloader) GetShareLinks(
 	}
 
 	shareLinksByDownloadID := make(map[uuid.UUID][]*dto.ShareLinkInfo)
-	downloadIDs := make([]uuid.UUID, 0, len(retrievedShareLinks))
+	var downloadIDs []uuid.UUID
+
 	for _, link := range retrievedShareLinks {
 		if link.ResourceType != dtypes.ShareResourceTypeMediaDownload {
 			continue
 		}
 
-		downloadIDs = append(downloadIDs, link.ResourceID)
-
 		links := shareLinksByDownloadID[link.ResourceID]
 		shareLinksByDownloadID[link.ResourceID] = append(links, link)
+	}
+
+	for id := range shareLinksByDownloadID {
+		downloadIDs = append(downloadIDs, id)
 	}
 
 	if len(downloadIDs) == 0 {
@@ -77,6 +81,26 @@ func (u *downloader) GetShareLinks(
 			}
 		}
 	}
+
+	sort.SliceStable(shareLinks,
+		func(i, j int) bool {
+			linkI := shareLinks[i]
+			linkJ := shareLinks[j]
+
+			specialI := linkI.Expired || linkI.ExpiresAt.IsZero()
+			specialJ := linkJ.Expired || linkJ.ExpiresAt.IsZero()
+
+			if specialI != specialJ {
+				return !specialI
+			}
+
+			if specialI {
+				return linkI.DownloadInfo.MediaTitle < linkJ.DownloadInfo.MediaTitle
+			}
+
+			return linkI.ExpiresAt.Before(linkJ.ExpiresAt)
+		},
+	)
 
 	return shareLinks, nil
 }

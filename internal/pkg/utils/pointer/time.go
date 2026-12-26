@@ -1,6 +1,6 @@
 // Package uptr provides utility functions for working with pointers.
 // It includes functions to return pointers to different time types.
-package uptr
+package ptrx
 
 import "time"
 

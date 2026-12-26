@@ -17,6 +17,13 @@ function raiseNotificationArea() {
     notificationArea.showPopover();
 }
 
+/**
+ * Displays a notification.
+ *
+ * @param {string} message - Notification message.
+ * @param {string} [type=notifyType.INFO] - Notification type.
+ * @param {number} [duration=durationDefault] - Notification display duration in milliseconds.
+ */
 export function show(message, type = notifyType.INFO, duration = durationDefault) {
     const notification = document.createElement('div');
     notification.className = `notification notification--${type}`;

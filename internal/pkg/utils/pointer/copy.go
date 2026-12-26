@@ -1,4 +1,4 @@
-package uptr
+package ptrx
 
 // Clone returns a new pointer to a copy of v, or nil if v is nil.
 func Clone[T any](v *T) *T {
