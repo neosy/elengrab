@@ -139,7 +139,7 @@ body {
     color: var(--text-secondary);
 }
 
-.list__type::before {
+.list__meta > * + *::before {
     content: "•";
     margin-right: 8px;
 }
@@ -230,6 +230,10 @@ body {
         flex-basis: 4.5rem;
         width: 72px;
         height: 72px;
+    }
+
+    .list__owner {
+        display: none;
     }
         
     .list__content {
