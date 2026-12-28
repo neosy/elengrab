@@ -26,6 +26,7 @@ type ShareLinksPageValueLink struct {
 	ThumbnailURL string
 
 	TypeLabel string
+	OwnerName string
 
 	EditIcon   template.HTML
 	CopyIcon   template.HTML

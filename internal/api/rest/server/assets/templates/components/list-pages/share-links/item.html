@@ -13,11 +13,12 @@
             <div class="list__info">
               <div class="list__meta">
                 {{- if .Expired }}
-                <span class="list__status--expired">Link expired</span>
+                <span class="list__status--expired" title="Link has expired" data-tooltip="Link has expired">Link expired</span>
                 {{- else }}
-                <span class="list__status">{{ .ExpiresText }}</span>
+                <span class="list__status" title="Link expiration" data-tooltip="Link expiration"> {{ .ExpiresText }}</span>
                 {{- end }}
-                <span class="list__type">{{ .TypeLabel }}</span>
+                <span class="list__type" title="Link type" data-tooltip="Link type">{{ .TypeLabel }}</span>
+                <span class="list__owner" title="Link owner" data-tooltip="Link owner">{{ .OwnerName }}</span>                
               </div>
               {{- if .Expired }}
                   <span class="list__name" title="{{ .Title }}">{{ .Title }}</span>

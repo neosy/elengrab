@@ -110,6 +110,26 @@ func (h *DownloaderHandlers) prepareShareLinks(
 			continue
 		}
 
+		var userName string
+		if item.OwnerID != nil && authCtx.UserID == *item.OwnerID {
+			userName = helper.UserDisplayName(
+				authCtx.UserID,
+				authCtx.Login,
+				authCtx.UserType(),
+				authCtx.UserID,
+			)
+		}
+
+		if userName == "" && !authCtx.IsAnonymous() {
+			user, _ := h.authWeb.FindByUserID(ctx, authCtx.UserID)
+			userName = helper.UserDisplayName(
+				user.UserID,
+				user.Login,
+				user.UserType(),
+				user.UserID,
+			)
+		}
+
 		links = append(links,
 			pages.ShareLinksPageValueLink{
 				Title: item.DownloadInfo.MediaTitle,
@@ -121,6 +141,7 @@ func (h *DownloaderHandlers) prepareShareLinks(
 				ThumbnailURL: helper.BuildMediaDownloadImageURL(item.DownloadInfo),
 
 				TypeLabel: item.ShareType.Label(),
+				OwnerName: userName,
 
 				EditIcon:   icons.EditIcon.SpriteHTML(),
 				CopyIcon:   icons.CopyIcon.SpriteHTML(),
