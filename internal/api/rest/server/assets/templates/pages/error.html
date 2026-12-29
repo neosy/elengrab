@@ -9,7 +9,7 @@
 </head>
 <body>
     <a class="header__logo-link" href="{{ .Values.BaseURL }}">
-        <div class="header__logo-image">{{ .BaseValues.LogoIcon }}</div>
+        <div class="header__logo-image">{{ .BaseValues.LogoIconHTML }}</div>
         <h1 class="header__logo-title">{{.Values.Header}}</h1>
     </a>
     <p><b>{{ .Values.ErrorCode }}.</b> <ins>{{ .Values.ErrorTitle }}</ins></p>

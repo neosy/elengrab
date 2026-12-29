@@ -40,7 +40,7 @@ func BuildBasePageValues(
 		},
 
 		ShowNavigationMenu:  true,
-		NavigationMenuItems: menu.NavigationMenuActions(authCtx.Login, hasWriteAccess(authCtx)),
+		NavigationMenuItems: menu.NavigationMenuActions(authCtx.Login, !authCtx.IsAnonymous()),
 
 		HasMediaDownloadCreateAccess: hasMediaDownloadCreateAccess(authCtx),
 		HasWriteAccess:               hasWriteAccess(authCtx),
