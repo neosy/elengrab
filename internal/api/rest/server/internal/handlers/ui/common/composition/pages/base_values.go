@@ -43,7 +43,8 @@ type baseValues struct {
 	AuthRegisterTitle string
 	AuthLoginTitle    string
 
-	LogoIcon template.HTML
+	LogoIcon     template.HTML
+	LogoIconHTML template.HTML
 
 	SVGSymbolsHTML template.HTML
 
@@ -61,7 +62,8 @@ func NewBaseValues() baseValues {
 		Header:     Header,
 		AppVersion: iconfig.AppVersion,
 
-		LogoIcon: icons.ElengrabLogoIcon.SpriteHTML(),
+		LogoIcon:     icons.ElengrabLogoIcon.SpriteHTML(),
+		LogoIconHTML: icons.ElengrabLogoIcon.HTML(),
 
 		SVGSymbolsHTML: icons.BaseSVGSymbols.RenderSVGSymbols(),
 	}
