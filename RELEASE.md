@@ -41,6 +41,11 @@
 - Unified circular action button styles in dialogs.
 - Added an app navigation menu with links to My Downloads and Public Links. [L243]
 
+### 🎨 Style
+- Optimized the header layout for small screens: [L245]
+  - Compact controls and improved space utilization.
+  - Hid unnecessary header elements while search is active.
+
 ### 🔄 Changed
 - Changed duplicate removal to preserve the first registered file and remove subsequent duplicates. [L229]
 - Restricted short link creation to users with full access. [L238]

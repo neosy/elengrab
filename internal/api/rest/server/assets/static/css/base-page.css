@@ -14,6 +14,14 @@ body {
     --header-bg: var(--body-bg);
     --header-border-radius: 0 0 20px 20px;
 
+    --header-container-display: grid;
+    --header-container-grid-template-columns: 1fr auto 1fr;
+    --header-container-justify-content: center;
+    --header-container-gap: 16px;
+    --header-left-display: block;
+    --header-left-justify-self: start;
+    --header-right-width: auto;
+
     --header-logo-image-height: 2.5em;
     --header-title-font-size: 45px;
     --header-link-gap: 10px;
@@ -29,16 +37,6 @@ body {
     --main-border-box-shadow: 0 2px 6px var(--border-shadow);
 }
 
-.header {
-    --header-container-display: grid;
-    --header-container-grid-template-columns: 1fr auto 1fr;
-    --header-container-justify-content: center;
-    --header-container-gap: 16px;
-    --header-left-display: block;
-    --header-left-justify-self: start;
-    --header-right-width: auto;
-}
-
 @media (max-width: 768px) {
     body {
         --header-bg: var(--header-bg-light-transparent);
@@ -47,7 +45,7 @@ body {
         --header-padding-top: 0px;
 
         --header-logo-image-height: 2.1em;
-        --header-title-font-size: 35px;
+        --header-title-font-size: 32px;
 
         --main-content-width: 100%;
         --main-margin-top: calc(var(--header-height) + 0px);
@@ -77,28 +75,27 @@ body {
 @media (max-width: 580px) {
     body {
         --header-height: 40px;
-
         --header-padding-top: 2px;
-
-        --header-logo-image-height: 1.8em;
-        --header-title-font-size: 28px;
-
-        --main-padding-top: 0px;
-        --main-margin-top: calc(var(--header-height) + 5px);
-    }
-
-    .header {
+        --header-logo-image-height: 2em;
         --header-container-display: flex;
         --header-right-width: 100%;
-        --header-container-gap: 4px;
+        --header-container-gap: 10px;
+    }
+
+    body {
+        --main-padding-top: 0px;
+        --main-margin-top: calc(var(--header-height) + 5px);
     }
 }
 
 @media (max-width: 480px) {
     body {
-        --main-padding-size: 10px;
+        --header-title-font-size: 24px;
+        --header-link-gap: 4px;
+    }
 
-        --header-link-gap: 8px;
+    body {
+        --main-padding-size: 10px;
     }
 }
 
@@ -216,10 +213,17 @@ body.ui-blocking-active {
 }
 
 .header__title {
+    display: var(--header-title-display, block);
+
+    margin: 0;
+
     color: var(--text-header);
+
     font-size: var(--header-title-font-size);
     font-family: 'Cinzel', serif;
-    margin: 0;
+
+    transform: var(--header-title-transform, scaleX(1));
+    transform-origin: var(--header-title-transform-origin, center);
 }
 
 .main {

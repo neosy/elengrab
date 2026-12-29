@@ -34,6 +34,16 @@ export function initSearching() {
 
     if (!searchBtn || !header || !backBtn) return;
 
+    DOM_ELEMENTS.searchInput.addEventListener("input", () => {
+        const isEmpty = DOM_ELEMENTS.searchInput.value === "";
+
+        if (!isEmpty) {
+            activateSearchMode(header);
+        } else if (!isMobileScreen()) {
+            deactivateSearchMode(header);
+        }
+    });
+
     searchBtn.addEventListener('click', () => {
         openSearching(header, DOM_ELEMENTS.searchInput);
     });    
@@ -44,7 +54,7 @@ export function initSearching() {
         });
     }
 
-    if (isMobileScreen() && DOM_ELEMENTS.searchInput.value !== "") {
+    if (DOM_ELEMENTS.searchInput.value !== "") {
         header.classList.toggle(CLASS_NAMES.isSearch, true);
     }
 
@@ -163,13 +173,21 @@ export function setSearchParametersInUrl(event) {
     window.history.replaceState(null, '', url);
 }
 
-function openSearching(header, input) {
+function activateSearchMode(header) {
     header.classList.toggle(CLASS_NAMES.isSearch, true);
+}
+
+function deactivateSearchMode(header) {
+    header.classList.toggle(CLASS_NAMES.isSearch, false);
+}
+
+function openSearching(header, input) {
+    activateSearchMode(header);
     input.focus();
 }
 
 function closeSearching(header, clear) {
-    header.classList.toggle(CLASS_NAMES.isSearch, false);
+    deactivateSearchMode(header);
     clear();
 }
 

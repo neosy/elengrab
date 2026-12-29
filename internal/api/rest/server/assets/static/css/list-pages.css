@@ -40,12 +40,6 @@ body:is(.list-view) {
     }
 }
 
-.header.is-search .header__container {
-    .header__link {
-        display: none;
-    }
-}
-
 .main {
     border-radius: var(--main-border-radius);
     box-shadow: var(--main-border-box-shadow);
