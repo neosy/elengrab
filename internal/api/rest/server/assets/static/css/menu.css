@@ -40,6 +40,12 @@ body {
     }
 }
 
+@media (max-width: 480px) {
+    .navigation-menu-overlay {
+        --navigation-menu-title-font-size: var(--header-title-font-size, 24px);
+    }
+}
+
 .menu {
     width: var(--menu-width);
     max-width: 420px;
@@ -280,7 +286,7 @@ body.ui-blocking-active .menu-overlay--show {
 }
 
 .navigation-menu-header {
-    --header-logo-image-height: 1.8em;
+    --header-logo-image-height: 2em;
 }
 
 .navigation-menu-header {
@@ -294,7 +300,7 @@ body.ui-blocking-active .menu-overlay--show {
 }
 
 .navigation-menu-header .header__title {
-    font-size: 28px;
+    font-size: var(--navigation-menu-title-font-size, 28px);
 }
 
 .navigation-menu-items {
