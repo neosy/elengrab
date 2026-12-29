@@ -3,6 +3,7 @@ package paths
 import (
 	"context"
 	"path/filepath"
+	"slices"
 
 	"github.com/neosy/elengrab/internal/api/rest/server/assets"
 	"github.com/neosy/elengrab/internal/pkg/assetx"
@@ -33,7 +34,7 @@ var (
 	}
 
 	pagesListCssPaths = append(
-		basePageCssPaths,
+		slices.Clone(basePageCssPaths),
 
 		cssFileNames{
 			"base-page.css",
@@ -48,7 +49,7 @@ var (
 	)
 
 	indexPageCssPaths = append(
-		pagesListCssPaths,
+		slices.Clone(pagesListCssPaths),
 
 		cssFileNames{
 			"index-page.css",
@@ -58,7 +59,7 @@ var (
 	)
 
 	channelPageCssPaths = append(
-		pagesListCssPaths,
+		slices.Clone(pagesListCssPaths),
 
 		cssFileNames{
 			"channel-page.css",
@@ -66,7 +67,7 @@ var (
 	)
 
 	userDownloadsPageCssPaths = append(
-		pagesListCssPaths,
+		slices.Clone(pagesListCssPaths),
 
 		cssFileNames{
 			"user-downloads-page.css",
@@ -76,7 +77,7 @@ var (
 	)
 
 	shareLinksPageCssPaths = append(
-		basePageCssPaths,
+		slices.Clone(basePageCssPaths),
 
 		cssFileNames{
 			"base-page.css",
@@ -132,7 +133,7 @@ var (
 	}
 
 	watchPageCssPaths = append(
-		pagesDetailCssPaths,
+		slices.Clone(pagesDetailCssPaths),
 
 		cssFileNames{
 			"watch-page.css",
@@ -140,7 +141,7 @@ var (
 	)
 
 	editMediaPageCssPaths = append(
-		pagesDetailCssPaths,
+		slices.Clone(pagesDetailCssPaths),
 
 		cssFileNames{
 			"edit-media-page.css",
