@@ -20,7 +20,7 @@ Config contains the application configuration.
  - `ELENGRAB_BASE_URL` - Base URL used to build absolute application links.
  - `ELENGRAB_SHORT_LINK_PREFIX` (default: `/s`) - Prefix used for generated short links.
  - `ELENGRAB_SHORT_LINK_LENGTH` (default: `6`) - Length of generated short link identifiers.
- - `ELENGRAB_SHORT_LINK_TTL_DAYS` (default: `180`) - Lifetime of generated short links in days.
+ - `ELENGRAB_SHORT_LINK_TTL_DAYS` (default: `0`) - Lifetime of generated short links in days (0 = unlimited).
  - `ELENGRAB_ADMIN_LOGIN` - AdminLogin is used to create the default administrator at first startup
  - `ELENGRAB_ADMIN_PASSWORD` - AdminPassword is used to create the default administrator at first startup
  - `ELENGRAB_DOWNLOADER_BIN_DIR` (default: `/usr/local/bin`) - Directory containing downloader binaries such as yt-dlp.
