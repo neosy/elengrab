@@ -1,6 +1,6 @@
 # Releases
 
-## v0.30.0 — 2026-12-18
+## v0.30.0 — 2026-12-29
 
 ### ✨ Features
 - Added support for sharing media files with Elengrab PWA on Android. [L225]
