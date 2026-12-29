@@ -7,30 +7,36 @@
 {{- define "index-header-actions" }}
       <div class="header-actions">
         {{- template "header-actions-search" . }}
-        {{- if .Values.UploadMenuContent }}
-          {{- template "header-actions-upload-menu" . }}
-        {{- end }}
-        {{- template "theme-switcher" . }}
-        {{- template "header-actions-user-avatar" . }}
+        <div class="header-actions__menu">
+          {{- if .Values.UploadMenuContent }}
+            {{- template "header-actions-upload-menu" . }}
+          {{- end }}
+          {{- template "theme-switcher" . }}
+          {{- template "header-actions-user-avatar" . }}
+        </div>
       </div>
 {{- end }}
 
 {{- define "channel-header-actions" }}
       <div class="header-actions">
         {{- template "header-actions-search" . }}
-        {{- template "theme-switcher" . }}
-        {{- template "header-actions-user-avatar" . }}
+        <div class="header-actions__menu">
+          {{- template "theme-switcher" . }}
+          {{- template "header-actions-user-avatar" . }}
+        </div>
       </div>
 {{- end }}
 
 {{- define "user-downloads-header-actions" }}
       <div class="header-actions">
         {{- template "header-actions-search" . }}
-        {{- if .Values.UploadMenuContent }}
-          {{- template "header-actions-upload-menu" . }}
-        {{- end }}
-        {{- template "theme-switcher" . }}
-        {{- template "header-actions-user-avatar" . }}
+        <div class="header-actions__menu">
+          {{- if .Values.UploadMenuContent }}
+            {{- template "header-actions-upload-menu" . }}
+          {{- end }}
+          {{- template "theme-switcher" . }}
+          {{- template "header-actions-user-avatar" . }}
+        </div>
       </div>
 {{- end }}
 
