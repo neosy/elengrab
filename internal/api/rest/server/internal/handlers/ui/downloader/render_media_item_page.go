@@ -193,10 +193,13 @@ func (h *DownloaderHandlers) renderMediaItemPage(
 	metaNameItems.Add("twitter:image", imageData.FullURL(helper.GetBaseURL(ctx)))
 	metaNameItems.Add("application-title", iconfig.AppName)
 
+	systemInfo := h.downloader.SystemInfo()
+
 	baseValues := pages.NewBaseValues()
 	baseValues.Title = downloadInfo.MediaTitle
 	baseValues.MetaOgItems = metaOgItems
 	baseValues.MetaNameItems = metaNameItems
+	baseValues.Dialogs.About = h.mappers.MapAboutDialogValues(systemInfo)
 
 	cssPaths, err := h.assetPaths.WatchPageCssPaths()
 	if err != nil {
@@ -257,8 +260,6 @@ func (h *DownloaderHandlers) renderMediaItemPage(
 
 	mediaStartPosition, _ := h.downloader.GetLastWatchPosition(ctx, req.authCtx, req.downloadID)
 
-	systemInfo := h.downloader.SystemInfo()
-
 	pageData := pages.WatchPageData{
 		BasePaths:  paths.NewHttpPaths(),
 		BaseValues: baseValues,
@@ -279,7 +280,6 @@ func (h *DownloaderHandlers) renderMediaItemPage(
 			ContentType:          contentType,
 			MediaTitleImageURL:   titleImageURL,
 			MediaStartPositionMs: uint32(mediaStartPosition.Milliseconds()),
-			AboutDialog:          h.mappers.MapAboutDialogValues(systemInfo),
 		},
 	}
 

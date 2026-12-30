@@ -1,4 +1,4 @@
-:root {
+.upload-file-dialog {
     --dialog-text-primary: #333;
     --dialog-text-secondary: #555;
     --dialog-text-title-secondary: #aaaaaa;
@@ -11,7 +11,7 @@
     --dialog-muted-color: var(--dialog-text-secondary);
 }
 
-.dark {
+.dark .upload-file-dialog {
     --dialog-text-primary: #fff;
     --dialog-text-secondary: #cfd8e3;
 

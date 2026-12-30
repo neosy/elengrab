@@ -47,8 +47,6 @@ type (
 		MediaIsPortrait   bool
 		MediaIsShort      bool
 		MediaLoopPlayback bool
-
-		AboutDialog AboutDialogValues
 	}
 
 	MediaParameter struct {
