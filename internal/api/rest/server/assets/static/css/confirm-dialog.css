@@ -1,9 +1,9 @@
-:root {
+.confirm-dialog {
     --dialog-button-primary-color: #2563c7;
     --dialog-button-primary-hover-bg: rgb(77 141 255 / 15%);
 }
 
-.dark {
+.dark .confirm-dialog {
     --dialog-button-primary-color: #3ea6ff;
     --dialog-button-primary-hover-bg: rgb(63 125 255 / 22%);
 }
