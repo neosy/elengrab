@@ -19,7 +19,7 @@
         <dt class="modal-dialog__label">Elengrab</dt>
         <dd class="modal-dialog__value">
           {{- if .VersionLinkEnabled }}
-          <a href="https://github.com/neosy/elengrab/releases/tag/v{{ .Version }}" target="_blank" rel="noopener noreferrer">v{{ .Version }}</a>
+          <a class="modal-dialog__link" href="https://github.com/neosy/elengrab/releases/tag/v{{ .Version }}" target="_blank" rel="noopener noreferrer">v{{ .Version }}</a>
           {{- else }}
           <span>v{{ .Version }}</span>
           {{- end }}
@@ -44,7 +44,7 @@
       <div class="modal-dialog__item">
         <dt class="modal-dialog__label">Repository</dt>
         <dd class="modal-dialog__value">
-          <a href="https://github.com/neosy/elengrab" target="_blank" rel="noopener noreferrer">neosy/elengrab</a>
+          <a class="modal-dialog__link" href="https://github.com/neosy/elengrab" target="_blank" rel="noopener noreferrer">neosy/elengrab</a>
         </dd>
       </div>
 
@@ -58,7 +58,7 @@
       <div class="modal-dialog__item">
         <dt class="modal-dialog__label">License</dt>
         <dd class="modal-dialog__value">
-          <a href="https://github.com/neosy/elengrab/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">AGPL-3.0</a>
+          <a class="modal-dialog__link" href="https://github.com/neosy/elengrab/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">AGPL-3.0</a>
         </dd>
       </div>
 
@@ -69,7 +69,7 @@
           <span class="modal-dialog__label-icon label-icon--donate">{{ .DonateIcon }}</span>
         </dt>
         <dd class="modal-dialog__value">
-          <a href="https://n-hub.ru/donate" target="_blank" rel="noopener noreferrer">Support my work</a>
+          <a class="modal-dialog__link" href="https://n-hub.ru/donate" target="_blank" rel="noopener noreferrer">Support my work</a>
         </dd>
       </div>
       {{- end }}
@@ -80,7 +80,7 @@
     A simple downloader for video and audio.<br>
     {{- if .ShowDeveloperInAbout }}
     Created by 
-    <a href="https://n-hub.ru/" target="_blank" rel="noopener noreferrer">
+    <a class="modal-dialog__link" href="https://n-hub.ru/" target="_blank" rel="noopener noreferrer">
         <strong>Neosy</strong>
     </a>
     {{- end }}

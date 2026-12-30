@@ -1,5 +1,14 @@
 # Releases
 
+## v0.30.1 — 2027-01-03
+
+### 🖥️ UI / Frontend
+- Fixed dialog issues: [L248]
+  - Restored missing information in the About dialog when accessing the application via a share link.
+  - Scoped color overrides to individual dialog classes to prevent unintended overrides across dialogs.
+
+---
+
 ## v0.30.0 — 2026-12-29
 
 ### ✨ Features

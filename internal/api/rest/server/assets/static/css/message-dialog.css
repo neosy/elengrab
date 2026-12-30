@@ -1,10 +1,10 @@
-:root {
+.message-dialog {
     --dialog-text-color: var(--text-primary);
     --dialog-button-primary-color: #2563c7;
     --dialog-button-primary-bg: rgb(77 141 255 / 15%);
 }
 
-.dark {
+.dark .message-dialog {
     --dialog-button-primary-color: #3ea6ff;
     --dialog-button-primary-bg: rgb(63 125 255 / 22%);
 }
