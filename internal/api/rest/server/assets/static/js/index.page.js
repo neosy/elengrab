@@ -156,6 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const lazyObservers= [
                 thumbnailLazyImages,
+                thumbnailBgLazyImages,
                 avatarLazyImages,
             ];
 
