@@ -156,7 +156,7 @@ func (h *DownloaderHandlers) resolveShortLink(ctx *fasthttp.RequestCtx, clickLin
 		return nil, err
 	}
 
-	shareLink.prefixPath = httppaths.ShareGroup
+	shareLink.prefixPath = h.shortLinkPrefix
 
 	return shareLink, err
 }
@@ -167,7 +167,7 @@ func (h *DownloaderHandlers) resolveShareLink(ctx *fasthttp.RequestCtx, clickLin
 		return nil, err
 	}
 
-	shareLink.prefixPath = h.shortLinkPrefix
+	shareLink.prefixPath = httppaths.ShareGroup
 
 	return shareLink, err
 }
