@@ -9,6 +9,7 @@
 
 ### 🐛 Fix
 - Fixed incorrect navigation when opening shared and short links. [L249]
+- Fixed background thumbnails not loading when switching content types. [L250]
 
 ---
 
