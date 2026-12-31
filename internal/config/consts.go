@@ -5,5 +5,5 @@ const (
 	AppName = "Elengrab"
 
 	// Application version.
-	AppVersion = "0.30.1b"
+	AppVersion = "0.30.1"
 )
